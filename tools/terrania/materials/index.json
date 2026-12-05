@@ -1,0 +1,99 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_LIBRARY_V1",
+  "profile": "terrania",
+  "studio": "TERRANIA_CREATURE_STUDIO_V1",
+  "blender": "5.3.0",
+  "colorSpace": "scene-linear RGB",
+  "entries": [
+    {
+      "id": "snow-hare.fur",
+      "kind": "fur",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "snow-hare.ear",
+      "kind": "fur",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "arctic-fox.fur",
+      "kind": "fur",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "arctic-fox.dark",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "arctic-fox.eye",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "blizzard-crow.fea",
+      "kind": "feather",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "blizzard-crow.beak",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "glacial-wolf.fur",
+      "kind": "fur",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "glacial-wolf.crystal",
+      "kind": "crystal",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "glacial-wolf.tooth",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "glacial-wolf.eye",
+      "kind": "glow",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "coral-crab.shell",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "coral-crab.coral",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "coral-crab.dark",
+      "kind": "plain",
+      "status": "game-recipe-reference"
+    },
+    {
+      "id": "storm-serpent.scales",
+      "kind": "plain",
+      "status": "candidate-render-reference"
+    },
+    {
+      "id": "storm-serpent.belly",
+      "kind": "plain",
+      "status": "candidate-render-reference"
+    },
+    {
+      "id": "storm-serpent.crystal",
+      "kind": "crystal",
+      "status": "candidate-render-reference"
+    },
+    {
+      "id": "storm-serpent.eye",
+      "kind": "glow",
+      "status": "candidate-render-reference"
+    }
+  ]
+}

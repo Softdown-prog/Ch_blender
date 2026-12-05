@@ -1,0 +1,30 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "arctic-fox.eye",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "game-recipe-reference",
+  "source": {
+    "repository": "Softdown-prog/Terrania",
+    "commit": "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
+    "path": "scripts/sprites3d/recipes/arctic-fox.recipe.json",
+    "key": "eye"
+  },
+  "spec": {
+    "kind": "plain",
+    "color": [
+      0.85,
+      0.55,
+      0.12
+    ],
+    "rough": 0.08,
+    "spec": 1,
+    "coat": 1,
+    "emit": [
+      0.9,
+      0.55,
+      0.1
+    ],
+    "emit_s": 0.5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "storm-serpent.crystal",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "candidate-render-reference",
+  "source": {
+    "repository": "Softdown-prog/Ch_blender",
+    "commit": "38a6b961471c143a16fdccaf24f95fec6bbecbdb",
+    "path": "tools/terrania/handoffs/storm-serpent/storm-serpent.recipe.json",
+    "key": "crystal"
+  },
+  "spec": {
+    "kind": "crystal",
+    "color": [
+      0.57,
+      0.22,
+      0.76
+    ],
+    "glow": 0.45
+  }
+}

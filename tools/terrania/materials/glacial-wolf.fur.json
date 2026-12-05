@@ -1,0 +1,32 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "glacial-wolf.fur",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "game-recipe-reference",
+  "source": {
+    "repository": "Softdown-prog/Terrania",
+    "commit": "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
+    "path": "scripts/sprites3d/recipes/glacial-wolf.recipe.json",
+    "key": "fur"
+  },
+  "spec": {
+    "kind": "fur",
+    "base": [
+      0.19,
+      0.31,
+      0.47
+    ],
+    "tip": [
+      0.4,
+      0.56,
+      0.74
+    ],
+    "scale": 18,
+    "patch": 1.5,
+    "bump": [
+      130,
+      0.35
+    ]
+  }
+}

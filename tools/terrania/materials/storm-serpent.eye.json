@@ -1,0 +1,22 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "storm-serpent.eye",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "candidate-render-reference",
+  "source": {
+    "repository": "Softdown-prog/Ch_blender",
+    "commit": "38a6b961471c143a16fdccaf24f95fec6bbecbdb",
+    "path": "tools/terrania/handoffs/storm-serpent/storm-serpent.recipe.json",
+    "key": "eye"
+  },
+  "spec": {
+    "kind": "glow",
+    "color": [
+      1,
+      0.74,
+      0.13
+    ],
+    "strength": 1.2
+  }
+}

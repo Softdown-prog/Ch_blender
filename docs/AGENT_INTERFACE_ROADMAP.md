@@ -8,7 +8,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Testes aprovados — CI 47549351445; execução real pendente |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Implementado para Terrania; testes e validação real pendentes |
-| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Pendente |
+| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo Terrania implementado; calibração medida pendente |
 | P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Pendente |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
@@ -34,3 +34,7 @@ Run 47548266707: 24 quadros, 130.84 s, 659.7 MiB RSS, PNG 147547 bytes, SHA256 2
 ## Checkpoints de render
 
 Cache por fingerprint estrito de inputs e ambiente CPU, checkpoints atômicos por quadro, restauração com hash e validação PNG, workflow sem disparar renders históricos. O loop preserva a ordem do kit oficial e atualiza todas as poses, pulando apenas render de pixels válidos. Resultados permanecem candidatos; cache parcial depende de salvamento no CI. Testes de PNG sintético não provam equivalência artística. Validação em render real e hit de cache ainda pendentes.
+
+## Biblioteca de materiais
+
+18 referências com fonte exata em receitas do jogo e do candidato serpente. Uma entrada JSON por material, índice leve, consulta por tipo/ID e conversão sRGB → RGB linear explícita. Não confundir conversão de encoding com a resposta AgX sob luz. Nenhuma receita existente alterada. Calibração de aparência no estúdio, revisão visual e catálogo City Horizon ainda pendentes.

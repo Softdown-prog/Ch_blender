@@ -1,0 +1,33 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "snow-hare.ear",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "game-recipe-reference",
+  "source": {
+    "repository": "Softdown-prog/Terrania",
+    "commit": "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
+    "path": "scripts/sprites3d/recipes/snow-hare.recipe.json",
+    "key": "ear"
+  },
+  "spec": {
+    "kind": "fur",
+    "base": [
+      0.9,
+      0.78,
+      0.8
+    ],
+    "tip": [
+      0.98,
+      0.9,
+      0.92
+    ],
+    "scale": 10,
+    "patch": 1.2,
+    "bump": [
+      80,
+      0.2
+    ],
+    "sss": 0.35
+  }
+}

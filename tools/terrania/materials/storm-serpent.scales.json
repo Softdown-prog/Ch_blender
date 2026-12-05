@@ -1,0 +1,27 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "storm-serpent.scales",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "candidate-render-reference",
+  "source": {
+    "repository": "Softdown-prog/Ch_blender",
+    "commit": "38a6b961471c143a16fdccaf24f95fec6bbecbdb",
+    "path": "tools/terrania/handoffs/storm-serpent/storm-serpent.recipe.json",
+    "key": "scales"
+  },
+  "spec": {
+    "kind": "plain",
+    "color": [
+      0.08,
+      0.105,
+      0.34
+    ],
+    "rough": 0.52,
+    "coat": 0.16,
+    "bump": [
+      85,
+      0.35
+    ]
+  }
+}

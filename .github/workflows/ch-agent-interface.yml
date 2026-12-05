@@ -23,6 +23,9 @@ on:
       - 'tools/terrania/test_bake_result.py'
       - 'tools/terrania/frame_cache.py'
       - 'tools/terrania/test_frame_cache.py'
+      - 'tools/terrania/material_library.py'
+      - 'tools/terrania/test_material_library.py'
+      - 'tools/terrania/materials/**'
       - 'tools/terrania/handoffs/**'
       - '.github/workflows/terrania-sheet.yml'
       - '.github/workflows/ch-agent-interface.yml'
@@ -52,6 +55,8 @@ jobs:
           /tmp/ch-cache-tests/bin/pip install 'Pillow==13.0.0'
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_frame_cache.py -v
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_runtime_contract.py -v
+      - name: Canonical material library and color encoding
+        run: python3 -m unittest discover -s tools/terrania -p test_material_library.py -v
       - name: Compact capability report
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities

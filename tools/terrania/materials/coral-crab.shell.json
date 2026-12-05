@@ -1,0 +1,26 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "coral-crab.shell",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "game-recipe-reference",
+  "source": {
+    "repository": "Softdown-prog/Terrania",
+    "commit": "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
+    "path": "scripts/sprites3d/recipes/coral-crab.recipe.json",
+    "key": "shell"
+  },
+  "spec": {
+    "kind": "plain",
+    "color": [
+      0.43,
+      0.14,
+      0.07
+    ],
+    "rough": 0.55,
+    "bump": [
+      55,
+      0.25
+    ]
+  }
+}

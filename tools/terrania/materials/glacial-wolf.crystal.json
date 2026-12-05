@@ -1,0 +1,22 @@
+{
+  "contract": "CH_TERRANIA_MATERIAL_V1",
+  "id": "glacial-wolf.crystal",
+  "profile": "terrania",
+  "colorSpace": "scene-linear RGB",
+  "status": "game-recipe-reference",
+  "source": {
+    "repository": "Softdown-prog/Terrania",
+    "commit": "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
+    "path": "scripts/sprites3d/recipes/glacial-wolf.recipe.json",
+    "key": "crystal"
+  },
+  "spec": {
+    "kind": "crystal",
+    "color": [
+      0.5,
+      0.85,
+      1
+    ],
+    "glow": 0.6
+  }
+}
