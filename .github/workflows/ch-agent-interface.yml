@@ -11,6 +11,10 @@ on:
       - 'tools/ch_blender/ch_blender_cli.py'
       - 'tools/ch_blender/ch_blender_manifest.json'
       - 'tools/ch_blender/tests/test_agent_capabilities.py'
+      - 'tools/ch_blender/tests/test_agent_worker.py'
+      - 'tools/ch_blender/agent_worker.py'
+      - 'tools/ch_blender/jobs/**'
+      - 'tools/ch_blender/retired_jobs/**'
       - '.github/workflows/ch-agent-interface.yml'
   workflow_dispatch:
 permissions:

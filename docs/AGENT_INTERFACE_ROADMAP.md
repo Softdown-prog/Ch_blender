@@ -18,3 +18,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 
 ## Critérios da próxima fatia
 Unificar apenas o bake canônico de Terrania (caranguejo e serpente) por um entrypoint validado, manter o modelo e receita por espécie. Testar resolução de modelo/receita e perfil antes de baixar a imagem. Preservar os hashes e a revisão do que já foi renderizado; não disparar render histórico em massa. Nenhuma alteração artística global.
+
+## Regression discovered by the first CI
+
+Run 47546704139: all six discovery tests passed. The existing queue test failed on 15 historical jobs with absent authoring scripts, confirmed absent at the audited base commit and unchanged in the discovery commit. The 15 jobs are preserved byte-for-byte under retired_jobs with reasons. Validator unchanged; active queue revalidation required. No render requested. Full recursive reorganization remains pending.

@@ -125,5 +125,140 @@
     "file": "vehicle.steam_train.cab_7coaches.final.001.job.json",
     "reason": "Quality-stage arguments are owned by the CH Blender worker",
     "details": {}
+  },
+  {
+    "file": "character.clown_01.turntable.proxy.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/ch_character_studio/blender_clown_turntable.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.probe.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_probe.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.003.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.visitor.walk.south.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_system_asset_visitor_walk_south.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.visitor.002.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_stylized_visitor_v2.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.005.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "attraction.park_viking_ship.master.proxy.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/tycoon_photo_studio/build_swinging_ship_master.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.004.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.006.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.002.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.visitor.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_stylized_visitor.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.visitor.system.002.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_system_asset_visitor.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.visitor.system.001.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_system_asset_visitor.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
+  },
+  {
+    "file": "character.forge.mpfb.human.007.job.json",
+    "reason": "Required path does not exist",
+    "details": {
+      "path": "tools/character_forge/mpfb_create_basic_human.py",
+      "sourceCommit": "92a61eca6e5b54ebf19483501bf4f02863af755a",
+      "validationRun": 47546704139
+    }
   }
 ]
