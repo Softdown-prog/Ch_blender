@@ -1,5 +1,7 @@
 # CH Blender — perfil Terrania V1 (candidato)
 
+> **Atualização após ADR 0225/0226:** o pipeline abaixo é experimental e não gera o formato oficial do jogo. A main do Terrania consolidou câmera 28° e folha 8×3. Ver [handoff e contrato de compatibilidade](../tools/terrania/handoffs/coral-crab/README.md). Não promover os atlas experimentais.
+
 Primeira fatia isolada da adaptação. O Terrania mantém Phaser/Canvas 2D, tiles de 32×32 e colisão autoritativa independente da arte. City Horizon permanece com os contratos atuais. Não alterar câmera, estúdio, validadores ou jobs existentes.
 
 ## Interface funcional
@@ -80,3 +82,7 @@ python tools/ch_blender/ch_blender_cli.py run-job --job tools/terrania/examples/
 Pillow necessário no Python externo do worker, tal como para as outras revisões de proxy. Para execução pelo runner Windows, copiar o exemplo com ID e saída únicos para `tools/ch_blender/jobs/` e usar o fluxo existente (push na main ou workflow_dispatch com job_path). A operação rejeita estágio final inclusive se houver campos de aprovação; só habilitar após validar o Blender real, fixar a calibração e implementar vinculação da aprovação ao proxy e aos hashes, bake completo e validação de atlas. A caixa não valida anatomia de criaturas. Nenhum job foi submetido ou executado no runner nesta entrega.
 
 Validação local: 21 testes unitários dos módulos Terrania (4 novos de contrato da fila); entrypoint e builder compilados com py_compile. Sem execução da integração completa do worker, dos testes gerais City Horizon nem do Blender, pois não há checkout completo/executável disponíveis. O relatório de prévia é candidato, não promoção ou aprovação de arte.
+
+## Alinhamento ao Terrania real — fatia 06 (2026-12-05)
+
+A main avançou para `fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5`. Registrada a divergência entre o perfil experimental CH e o kit oficial. Adicionado validador estrutural do runtime e proposta inicial de modelo/receita coral-crab em handoff separado. Quatro testes Python sintéticos passaram; nenhum render real. A integração da fila ao kit oficial e equivalência Blender 4.2.3/5.3.0 continuam pendentes. Manter final bloqueado e não modificar o Terrania.

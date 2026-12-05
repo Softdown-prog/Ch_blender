@@ -1,6 +1,6 @@
 {
   "contract": "CH_TERRANIA_PROFILE_V1",
-  "status": "candidate",
+  "status": "experimental-not-runtime-compatible",
   "game": "Terrania",
   "runtime": {
     "tilePixels": 32,
@@ -90,5 +90,23 @@
     "finalEnabled": false,
     "contract": "CH_TERRANIA_ACTOR_RECIPE_V1",
     "example": "tools/terrania/examples/terrania.calibration.proxy.001.job.json"
+  },
+  "runtimeCompatibility": {
+    "authority": "Softdown-prog/Terrania",
+    "sourceCommit": "fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5",
+    "studio": "TERRANIA_CREATURE_STUDIO_V1",
+    "elevationDegrees": 28,
+    "views": [
+      "front",
+      "back",
+      "side"
+    ],
+    "columns": 8,
+    "rows": 3,
+    "walkFrames": 6,
+    "windupFrames": 2,
+    "canonicalKit": "scripts/sprites3d/kit.py",
+    "validator": "tools/terrania/runtime_contract.py",
+    "note": "Earlier candidate pipeline (60 degrees, eight directions) is experimental; do not promote its atlas into Terrania."
   }
 }
