@@ -1,0 +1,105 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "storm-serpent",
+  "region": "east",
+  "adr": "pending",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/east/storm_serpent.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "slither",
+    "pose": "Espiras e pescoço deformam uma curva contínua; cristais acompanham a coluna. Quadro 0 parado; preparo estende pescoço e abre mandíbula."
+  },
+  "stage": {
+    "box": 6.2,
+    "targetZ": 1.75
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "3x célula; LANCZOS do kit oficial"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 120,
+    "shadowRadius": 25,
+    "barY": -64
+  },
+  "scale": {
+    "oldDrawingWidthUnits": null,
+    "growth": 1.7204301075268817,
+    "rule": "Candidato; medir desenho antigo e folha real no renderer e ao lado do herói antes de fechar."
+  },
+  "materials": {
+    "scales": {
+      "kind": "plain",
+      "color": [
+        0.08,
+        0.105,
+        0.34
+      ],
+      "rough": 0.52,
+      "coat": 0.16,
+      "bump": [
+        85,
+        0.35
+      ]
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.42,
+        0.53
+      ],
+      "rough": 0.56,
+      "bump": [
+        70,
+        0.19
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.045,
+        0.027,
+        0.085
+      ],
+      "rough": 0.62
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.57,
+        0.22,
+        0.76
+      ],
+      "glow": 0.45
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1,
+        0.74,
+        0.13
+      ],
+      "strength": 1.2
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.76,
+        0.83,
+        0.82
+      ],
+      "rough": 0.38
+    }
+  },
+  "lessons": [
+    "Paleta azul-violeta e crista condutora do painter original; não copiar anatomia de outras espécies.",
+    "Receita candidata baseada no estúdio e na experiência de albedo do lobo glacial. Escala e animação ainda precisam de captura real."
+  ]
+}
