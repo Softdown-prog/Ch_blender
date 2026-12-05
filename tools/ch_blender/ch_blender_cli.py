@@ -214,6 +214,12 @@ def cmd_contract(_: argparse.Namespace) -> int:
         },
         "parametricAuthoring": parametric_contract_summary(),
         "operations": {
+            "terrania_actor": {
+                "required": ["contract", "jobId", "operation", "qualityStage", "recipe", "outputDir"],
+                "qualityStages": ["preflight", "proxy"],
+                "profile": "CH_TERRANIA_PROFILE_V1",
+                "finalEnabled": False,
+            },
             "guarded_blender_script": {
                 "preferredForNewAssets": True,
                 "required": ["contract", "jobId", "operation", "script", "qualityStage"],

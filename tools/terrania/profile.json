@@ -80,5 +80,15 @@
     "pivotTolerancePx": 0.01,
     "groundToleranceUnits": 0.05,
     "maxFramesPerDirection": 32
+  },
+  "queue": {
+    "operation": "terrania_actor",
+    "stages": [
+      "preflight",
+      "proxy"
+    ],
+    "finalEnabled": false,
+    "contract": "CH_TERRANIA_ACTOR_RECIPE_V1",
+    "example": "tools/terrania/examples/terrania.calibration.proxy.001.job.json"
   }
 }

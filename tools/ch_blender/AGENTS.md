@@ -216,3 +216,7 @@ Do not add independent Blender download/cache blocks to new workflows.
 The CLI exposes the exact map through `print-contract`. Stable categories include invalid job/contract, Blender missing/version mismatch, quality-gate approval required, Blender execution failure, postprocess failure, expected-output failure and `PACKAGE_INVALID` (23).
 
 An agent should stop on a non-zero code, inspect the JSON `error.code`, make one targeted correction, and rerun the same job contract rather than improvising a parallel pipeline.
+
+## Terrania candidate jobs (separate profile)
+
+Use the `terrania_actor` operation documented in [Terrania profile](../../docs/TERRANIA_PROFILE_V1.md). It has its own recipe, camera, preflight and proxy contracts; never label them as City Horizon contracts. Only preflight/proxy are enabled initially. Do not bypass the disabled final stage with an unguarded script. The calibration example lives outside the active queue and must not be presented as a production creature.

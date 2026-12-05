@@ -273,6 +273,7 @@ def _validate_job(job: dict[str, Any]) -> None:
         "canonical_bake",
         "blender_script",
         "guarded_blender_script",
+        "terrania_actor",
     }:
         raise WorkerError("JOB_INVALID", "Unsupported operation", {"operation": job.get("operation")})
     if job.get("operation") == "guarded_blender_script":
@@ -285,6 +286,10 @@ def validate_job(job_path: Path) -> dict[str, Any]:
     job = _load_json(job_path)
     _validate_job(job)
     operation = job["operation"]
+    if operation == "terrania_actor":
+        from terrania_queue import validate_terrania_job
+        validate_terrania_job(job)
+        return job
     output_root = _repo_path(str(job.get("outputDir", f"out/ch_blender_agent/{job['jobId']}")), must_exist=False)
     if output_root == REPO_ROOT or output_root.is_file():
         raise WorkerError("JOB_INVALID", "outputDir must be a directory below the repository root")
@@ -646,6 +651,9 @@ def run_job(job_path: Path, blender_exe: Path) -> dict[str, Any]:
         output_root, inputs, quality = _canonical_bake(job, blender_exe, started_ns)
     elif job["operation"] == "guarded_blender_script":
         output_root, inputs, quality = _guarded_blender_script(job, blender_exe, started_ns)
+    elif job["operation"] == "terrania_actor":
+        from terrania_queue import run_terrania_job
+        output_root, inputs, quality = run_terrania_job(job, blender_exe, started_ns)
     else:
         output_root, inputs, quality = _blender_script(job, blender_exe, started_ns)
 

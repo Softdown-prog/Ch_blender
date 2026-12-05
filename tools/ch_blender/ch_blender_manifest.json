@@ -81,7 +81,8 @@
     "operations": [
       "guarded_blender_script",
       "canonical_bake",
-      "blender_script"
+      "blender_script",
+      "terrania_actor"
     ]
   },
   "internalBuild": {

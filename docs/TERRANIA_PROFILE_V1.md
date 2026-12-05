@@ -67,3 +67,16 @@ if report["status"] != "pass":
 ```
 
 Testes locais: 17 aprovados (3 atlas, 4 câmera, 4 estúdio, 6 geometria), em Python 3.13. O adaptador foi compilado sintaticamente com py_compile, mas não executado em Blender; o ambiente não possui o executável. Não houve render, job enfileirado nem promoção. Os limiares são candidatos, sujeitos a avaliação visual. Nenhuma alteração nos contratos City Horizon.
+
+## Integração com a fila — fatia 05 (2026-12-05)
+
+Nova operação `terrania_actor` no worker existente e no contrato do CLI. Job CH_BLENDER_AGENT_JOB_V1 com ID exclusivo prefixado por `terrania.`, receita JSON versionada em `tools/terrania/recipes/` e diretório de saída exclusivo sob `out/ch_blender_agent/`. Não aceita script/args arbitrários. Builders são registrados explicitamente em `queue_contract.py`; primeiro builder é apenas uma caixa de calibração, não um monstro. O worker valida a receita antes de iniciar o Blender, coleta hashes dos módulos e receita, chama o entrypoint dedicado e exige relatórios frescos de preflight. Para proxy, renderiza SOUTH no primeiro quadro com até oito amostras, verifica PNG RGBA, dimensões, bordas, hash e correspondência com a receita. O studio candidato não foi alterado. Os contratos City Horizon continuam usando seu próprio caminho. Não há modificação no workflow.
+
+Exemplo fora da fila ativa (não dispara o runner por push):
+```bash
+python tools/ch_blender/ch_blender_cli.py validate-job --job tools/terrania/examples/terrania.calibration.proxy.001.job.json
+python tools/ch_blender/ch_blender_cli.py run-job --job tools/terrania/examples/terrania.calibration.proxy.001.job.json --report out/ch_blender_agent/reports/terrania.calibration.proxy.001.report.json
+```
+Pillow necessário no Python externo do worker, tal como para as outras revisões de proxy. Para execução pelo runner Windows, copiar o exemplo com ID e saída únicos para `tools/ch_blender/jobs/` e usar o fluxo existente (push na main ou workflow_dispatch com job_path). A operação rejeita estágio final inclusive se houver campos de aprovação; só habilitar após validar o Blender real, fixar a calibração e implementar vinculação da aprovação ao proxy e aos hashes, bake completo e validação de atlas. A caixa não valida anatomia de criaturas. Nenhum job foi submetido ou executado no runner nesta entrega.
+
+Validação local: 21 testes unitários dos módulos Terrania (4 novos de contrato da fila); entrypoint e builder compilados com py_compile. Sem execução da integração completa do worker, dos testes gerais City Horizon nem do Blender, pois não há checkout completo/executável disponíveis. O relatório de prévia é candidato, não promoção ou aprovação de arte.
