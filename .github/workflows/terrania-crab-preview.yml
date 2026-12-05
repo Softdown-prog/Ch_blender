@@ -1,0 +1,90 @@
+name: Terrania - render coral crab preview
+on:
+  push:
+    branches: [feat/terrania-profile]
+    paths:
+      - '.github/workflows/terrania-crab-preview.yml'
+      - 'tools/terrania/handoffs/coral-crab/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: terrania-crab-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+      TERRANIA_REF: fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5
+    steps:
+      - name: Checkout CH Blender
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout canonical Terrania kit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5
+          path: canonical-terrania
+          persist-credentials: false
+          sparse-checkout: scripts/sprites3d
+      - name: Prepare isolated source and output
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical-terrania rev-parse HEAD)" = "$TERRANIA_REF"
+          mkdir -p preview-src/recipes preview-src/studio out/coral-crab-preview
+          cp canonical-terrania/scripts/sprites3d/kit.py preview-src/
+          cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json preview-src/studio/
+          cp tools/terrania/handoffs/coral-crab/coral_crab.py preview-src/
+          cp tools/terrania/handoffs/coral-crab/coral-crab.recipe.json preview-src/recipes/
+          cp tools/terrania/handoffs/coral-crab/render_preview.py preview-src/
+          # Writable only in this disposable job; no host secrets or project directories mounted.
+          chmod 0777 out/coral-crab-preview
+          sha256sum preview-src/kit.py preview-src/studio/*.json preview-src/coral_crab.py preview-src/recipes/*.json preview-src/render_preview.py > out/coral-crab-preview/inputs.sha256
+      - name: Pull previously tested image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Render genuine Blender preview
+        run: |
+          set -euo pipefail
+          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
+          docker run --name terrania-crab-preview --pull=never --init \
+            --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 \
+            --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD/preview-src,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/coral-crab-preview,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 600s python -u /src/render_preview.py \
+            2>&1 | tee out/coral-crab-preview/render.log
+          docker inspect terrania-crab-preview --format '{{json .State}}' > out/coral-crab-preview/state.json
+          python3 -c 'import json; s=json.load(open("out/coral-crab-preview/state.json")); assert s["ExitCode"]==0 and s["OOMKilled"] is False'
+          test -s out/coral-crab-preview/coral-crab-480.png
+          test -s out/coral-crab-preview/coral-crab-160.png
+          cat out/coral-crab-preview/report.json
+      - name: Save render files and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coral-crab-real-blender-preview
+          path: out/coral-crab-preview/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Cleanup disposable render
+        if: always()
+        run: |
+          if docker inspect terrania-crab-preview >/dev/null 2>&1; then
+            docker rm -f terrania-crab-preview
+          fi
