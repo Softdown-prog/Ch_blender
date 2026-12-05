@@ -24,6 +24,9 @@ def bounded_stage(*args, **kwargs):
     scene.render.threads_mode = 'FIXED'
     scene.render.threads = 2
     scene.cycles.seed = 7
+    # The kit's RNA enum inspection can select Standard even with AgX installed.
+    # Set the canonical preset explicitly; Blender raises if it is unavailable.
+    scene.view_settings.view_transform = kit.STUDIO['render']['viewTransform']
     if scene.view_settings.view_transform != 'AgX':
         raise RuntimeError('Canonical AgX not available')
     if not scene.cycles.use_denoising or scene.cycles.denoiser != 'OPENIMAGEDENOISE':
