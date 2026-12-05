@@ -1,4 +1,4 @@
-"""Read-only visual diagnostics for Terrania 8x3 sheets. Never approves artwork."""
+"""Read-only visual diagnostics for explicit Terrania 8x3 or 8x4 sheets. Never approves artwork."""
 import argparse
 import hashlib
 import json
@@ -7,10 +7,11 @@ import statistics
 from pathlib import Path
 
 from PIL import Image
-from runtime_contract import check
+from runtime_contract import check, sheet_layout, VIEWS_V1
 
-VIEWS = ("front", "back", "side")
+VIEWS = VIEWS_V1  # legacy API
 CONTRACT = "CH_TERRANIA_VISUAL_AUDIT_V1"
+CONTRACT_V2 = "CH_TERRANIA_VISUAL_AUDIT_V2"
 
 
 def quantile(values, q):
@@ -50,14 +51,15 @@ def difference(a,b):
     return {"silhouetteChange":round(1-intersection/union,4),"visibleChange":round(delta,4)}
 
 
-def analyze(sheet, recipe):
-    evidence = check(recipe,sheet)
+def analyze(sheet, recipe, layout_version=1):
+    evidence = check(recipe,sheet,layout_version)
+    directions,_ = sheet_layout(layout_version)
     reg = recipe["registry"]
     c, ppu = reg["cell"], reg["pxPerUnit"]
     foot = (reg["footX"],reg["footY"])
     views, flags = {}, []
     with Image.open(sheet) as image:
-        for row,view in enumerate(VIEWS):
+        for row,view in enumerate(directions):
             frames = [image.crop((i*c,row*c,(i+1)*c,(row+1)*c)) for i in range(8)]
             metrics = [frame_metrics(f,ppu,foot) for f in frames]
             walk = [difference(frames[i],frames[(i+1)%6]) for i in range(6)]
@@ -75,12 +77,12 @@ def analyze(sheet, recipe):
             views[view] = {"frames":metrics,"walkTransitions":walk,"windupFromIdle":attack,
                            "maxWalkChange":change,"idleWidthUnits":metrics[0]["widthUnits"],
                            "idleHeightUnits":metrics[0]["heightUnits"]}
-    return {"contract":CONTRACT,"assetId":recipe["assetId"],"sheet":evidence,"views":views,
+    return {"contract":CONTRACT if layout_version==1 else CONTRACT_V2,"assetId":recipe["assetId"],"sheet":evidence,"views":views,
             "flags":flags,"status":"review-required","promotion":"candidate-not-approved"}
 
 
 def summary(report):
-    return {"contract":CONTRACT,"assetId":report["assetId"],"status":report["status"],
+    return {"contract":report["contract"],"assetId":report["assetId"],"status":report["status"],
             "sha256":report["sheet"]["sha256"],"flags":report["flags"],
             "idle":{v:{"widthUnits":d["idleWidthUnits"],"heightUnits":d["idleHeightUnits"],
                        "maxWalkChange":d["maxWalkChange"]} for v,d in report["views"].items()}}
@@ -92,17 +94,18 @@ def main():
     p.add_argument("--recipe",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--expected-sha256")
+    p.add_argument("--layout-version",type=int,choices=(1,2),default=1)
     a=p.parse_args()
     try:
         if a.expected_sha256 and hashlib.sha256(a.sheet.read_bytes()).hexdigest()!=a.expected_sha256:
             raise ValueError("Source PNG SHA256 mismatch")
         if a.out.resolve() in (a.sheet.resolve(),a.recipe.resolve()):
             raise ValueError("Output must not overwrite input")
-        result=analyze(a.sheet,json.loads(a.recipe.read_text()))
+        result=analyze(a.sheet,json.loads(a.recipe.read_text()),a.layout_version)
         a.out.write_text(json.dumps(result,indent=2)+"\n")
         print("CH_VISUAL_AUDIT "+json.dumps(summary(result),separators=(",",":")))
     except (OSError,ValueError,KeyError,TypeError) as exc:
-        print(json.dumps({"contract":CONTRACT,"status":"error","code":"CH_VISUAL_INPUT_INVALID","message":str(exc)[:180]}))
+        print(json.dumps({"contract":CONTRACT if a.layout_version==1 else CONTRACT_V2,"status":"error","code":"CH_VISUAL_INPUT_INVALID","message":str(exc)[:180]}))
         return 11
     return 0
 

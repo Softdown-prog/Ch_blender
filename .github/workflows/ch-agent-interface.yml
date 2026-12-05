@@ -23,6 +23,7 @@ on:
       - 'tools/terrania/bake_request.py'
       - 'tools/terrania/render_sheet.py'
       - 'tools/terrania/runtime_contract.py'
+      - 'tools/terrania/test_layout_v2.py'
       - 'tools/terrania/test_bake_request.py'
       - 'tools/terrania/bake_result.py'
       - 'tools/terrania/test_bake_result.py'
@@ -69,6 +70,7 @@ jobs:
           /tmp/ch-cache-tests/bin/pip install 'Pillow==13.0.0'
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_frame_cache.py -v
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_runtime_contract.py -v
+          /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_layout_v2.py -v
       - name: Canonical material library and color encoding
         run: python3 -m unittest discover -s tools/terrania -p test_material_library.py -v
       - name: Test measured color extraction
@@ -90,3 +92,42 @@ jobs:
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities
           python3 tools/ch_blender/ch_blender_cli.py capabilities --profile terrania
+  four-view-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          path: terrania-reference
+          persist-credentials: false
+          sparse-checkout: |
+            public/creatures
+            scripts/sprites3d/recipes
+      - run: |
+          python3 -m venv /tmp/ch-v2-reference
+          /tmp/ch-v2-reference/bin/pip install 'Pillow==13.0.0'
+      - name: Read actual four-direction crab and verify stamped bytes
+        run: |
+          test "$(git -C terrania-reference rev-parse HEAD)" = fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          PYTHONPATH=tools/terrania /tmp/ch-v2-reference/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          from runtime_contract import check
+          from visual_audit import analyze,summary
+          root=Path('terrania-reference')
+          recipe=json.loads((root/'scripts/sprites3d/recipes/coral-crab.recipe.json').read_text())
+          sheet=root/'public/creatures/coral-crab.png'
+          result=check(recipe,sheet,2)
+          assert result['poses']==32 and result['sha256']==recipe['outputs']['sha256']
+          assert result['bytes']==recipe['outputs']['bytes']
+          assert result['size']==[recipe['outputs']['width'],recipe['outputs']['height']]
+          assert result['bytes']<=250000  # current game studio limit; candidate budget is not publication permission
+          audit=summary(analyze(sheet,recipe,2))
+          assert set(audit['idle'])=={'front','back','side','west'}
+          print('CH_V2_REFERENCE '+json.dumps({'sheet':result,'audit':audit},separators=(',',':')))
+          PY

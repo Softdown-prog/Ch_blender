@@ -1,6 +1,6 @@
 # Terrania canonical bake — agent quick start
 
-> **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Implementação e limites finais pendentes.
+> **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Leitura/auditoria V2 implementada (layout explícito); execução e limites finais pendentes.
 
 Profile `terrania` (bpy 5.3.0), not experimental `terrania_actor`.
 
@@ -35,3 +35,7 @@ Auditoria visual pós-render (sem Blender): `python tools/terrania/visual_audit.
 Preflight geométrico V1: antes de Cycles, container separado avalia 24 poses e projeta geometria avaliada na câmera ortográfica. Erro CH_BAKE_GEOMETRY impede render; relatório `geometry-preflight.json` indica pose e causa. Inclui instâncias avaliadas em suas próprias matrizes; divergências viewport/render de modificadores continuam proibidas. Não substitui validação de pixels. `visual-audit.json` após render é diagnóstico, nunca aprovação. Manifesto vincula ambos ao relatório da folha. Cache anterior invalida pela mudança de executor. Nenhum ajuste no modelo ou iluminação.
 
 Correção após run 47552670687: a primeira pose do caranguejo encontrou uma instância avaliada. O preflight agora mede a geometria de cada instância com sua matriz própria; não ignora sua silhueta. Nova validação real necessária.
+
+## Auditoria de referência 8×4 (somente leitura)
+
+`python tools/terrania/visual_audit.py --layout-version 2 --sheet /path/to/candidate.png --recipe /path/to/recipe.json --out /tmp/audit-v2.json`. V2 usa nomes front/back/side/west e orçamento candidato 350000 bytes. V1 continua padrão; não passa folha 8×4 como V1. A receita estrutural atual do jogo ainda tem ID V1 (ADR 0237); não inferir versão pelo ID. Sem nova fila, cache, promoção ou render V2 neste passo.

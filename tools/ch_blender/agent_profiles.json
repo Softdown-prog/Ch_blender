@@ -53,7 +53,7 @@
       "limitations": [
         "No canonical Terrania CLI job yet",
         "No automatic game promotion",
-        "8x4 V2 required for new production; not implemented; see spriteMigration"
+        "8x4 explicit read-only audit available; V2 bake not implemented; see spriteMigration"
       ]
     },
     "terrania-experimental": {
