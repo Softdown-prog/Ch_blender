@@ -43,7 +43,8 @@
         "runner": "tools/terrania/render_sheet.py",
         "result": "tools/terrania/bake_result.py",
         "checkpoint": "tools/terrania/frame_cache.py",
-        "materials": "tools/terrania/material_library.py"
+        "materials": "tools/terrania/material_library.py",
+        "calibration": ".github/workflows/terrania-material-calibration.yml"
       },
       "limitations": [
         "No canonical Terrania CLI job yet",

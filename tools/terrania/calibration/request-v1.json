@@ -1,0 +1,7 @@
+{
+  "contract": "CH_TERRANIA_CALIBRATION_REQUEST_V1",
+  "profile": "terrania",
+  "samples": 32,
+  "resolution": 240,
+  "count": 18
+}

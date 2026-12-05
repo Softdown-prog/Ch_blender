@@ -1,0 +1,102 @@
+name: Terrania - controlled material calibration
+on:
+  push:
+    branches: [main]
+    paths: ['tools/terrania/calibration/request-v1.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: terrania-material-calibration
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KIT_REF: b14bdcdd94a40a6081cc00de6802f7dfd9397ea0
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate explicit calibration request
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path('tools/terrania/calibration/request-v1.json').read_text()) == {"contract":"CH_TERRANIA_CALIBRATION_REQUEST_V1","profile":"terrania","samples":32,"resolution":240,"count":18}
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: ${{ env.KIT_REF }}
+          path: canonical-terrania
+          sparse-checkout: scripts/sprites3d
+          persist-credentials: false
+      - name: Prepare isolated inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical-terrania rev-parse HEAD)" = "$KIT_REF"
+          mkdir -p calibration-src/studio calibration-src/materials out/calibration
+          cp canonical-terrania/scripts/sprites3d/kit.py calibration-src/
+          cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json calibration-src/studio/
+          cp tools/terrania/material_library.py tools/terrania/calibration/{render_swatches,measure_swatches}.py calibration-src/
+          cp tools/terrania/materials/*.json calibration-src/materials/
+          chmod 0777 out/calibration
+          sha256sum calibration-src/*.py calibration-src/studio/*.json calibration-src/materials/*.json > out/calibration/inputs.sha256
+          printf '%s\n' "$KIT_REF" > out/calibration/kit-commit.txt
+          printf '%s\n' "$PROBE_IMAGE" > out/calibration/image.txt
+      - name: Pull pinned image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Render real samples with bounded CPU and memory
+        run: |
+          set -euo pipefail
+          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
+          set +e
+          docker run --name terrania-calibration --pull=never --init \
+            --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 \
+            --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD/calibration-src,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/calibration,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 600s python -u /src/render_swatches.py > out/calibration/render.log 2>&1
+          rc=$?
+          set -e
+          docker inspect terrania-calibration --format '{{json .State}}' > out/calibration/state.json
+          if [[ "$rc" -ne 0 ]]; then tail -n 30 out/calibration/render.log; exit "$rc"; fi
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path('out/calibration')
+          s=json.loads((root/'state.json').read_text())
+          r=json.loads((root/'calibration.json').read_text())
+          assert s['ExitCode']==0 and s['OOMKilled'] is False
+          assert r['status']=='pass' and r['promotion']=='reference-only' and r['viewTransform']=='AgX'
+          ids={x['id'] for x in json.loads(Path('tools/terrania/materials/index.json').read_text())['entries']}
+          assert len(r['materials'])==18 and {m['id'] for m in r['materials']}==ids
+          for m in r['materials']:
+              assert hashlib.sha256((root/(m['id']+'.png')).read_bytes()).hexdigest()==m['measured']['sha256']
+          assert hashlib.sha256((root/'comparison.png').read_bytes()).hexdigest()==r['comparisonSha256']
+          PY
+          grep '^CH_MATERIAL_CALIBRATION ' out/calibration/render.log
+      - name: Save real swatches and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terrania-material-calibration-v1
+          path: out/calibration/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Cleanup
+        if: always()
+        run: |
+          if docker inspect terrania-calibration >/dev/null 2>&1; then docker rm -f terrania-calibration; fi

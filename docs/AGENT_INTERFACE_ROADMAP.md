@@ -8,7 +8,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Render e armazenamento aprovados; recuperação entre execuções pendente |
-| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo Terrania aprovado — CI 47550683989; calibração medida pendente |
+| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo Terrania aprovado; calibração real V1 submetida |
 | P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Pendente |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
@@ -42,3 +42,7 @@ Cache por fingerprint estrito de inputs e ambiente CPU, checkpoints atômicos po
 ## Evidência real do checkpoint
 
 Run 47550380495: 24 renderizados, 0 recuperados, 77.943 s, 549.02 MiB RSS, 169034 bytes, SHA256 542c4ce5236984278879c1d4e467ccb02ddd2462a5cfbf34d2c34f8464c4e27e (idêntico à folha original publicada). Cache completo salvo com fingerprint cfc4b8836771081403cd3981f01c94e0c4d9884638a7260103603592bc1bea1a. Relatório compacto OK e artefato 15945601275. Esta execução não demonstra recuperação nem determinismo universal. Novo pedido de validação de cache com entradas iguais; CPU diferente pode causar miss. Não promove asset.
+
+## Calibração AgX V1
+
+18 esferas de geometria idêntica, kit fixado b14bdcd, bpy 5.3.0, CPU 2 threads, 240², 32 samples. Medição de RGB codificado nos pixels com alfa >=250 (mediana por canal e quantis de luminância codificada); não é transformação inversa de AgX. Folha comparativa e PNGs individuais, relatório com SHA256 e proveniência. Sem alterações no estúdio/receitas nem promoção. CI de extração e execução real pendentes. Calibração de materiais muito translúcidos pode exigir outra métrica; V1 rejeita amostras com poucos pixels opacos. City Horizon separado.

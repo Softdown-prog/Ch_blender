@@ -26,6 +26,8 @@ on:
       - 'tools/terrania/material_library.py'
       - 'tools/terrania/test_material_library.py'
       - 'tools/terrania/materials/**'
+      - 'tools/terrania/calibration/**'
+      - '.github/workflows/terrania-material-calibration.yml'
       - 'tools/terrania/handoffs/**'
       - '.github/workflows/terrania-sheet.yml'
       - '.github/workflows/ch-agent-interface.yml'
@@ -57,6 +59,10 @@ jobs:
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_runtime_contract.py -v
       - name: Canonical material library and color encoding
         run: python3 -m unittest discover -s tools/terrania -p test_material_library.py -v
+      - name: Test measured color extraction
+        run: |
+          /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania/calibration -p test_measure_swatches.py -v
+          python3 -m py_compile tools/terrania/calibration/render_swatches.py
       - name: Compact capability report
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities

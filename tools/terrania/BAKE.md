@@ -25,3 +25,5 @@ Use a linha `CH_BAKE_RESULT` ou o resumo do workflow; contrato `CH_TERRANIA_BAKE
 ## Materiais reutilizáveis
 
 `python tools/terrania/material_library.py list --kind fur` ou `describe glacial-wolf.crystal`. As entradas guardam o material exato e sua origem; `game-recipe-reference` significa proveniência de receita do jogo, não aprovação para outra criatura. `candidate-render-reference` não promove o candidato. Copie `spec` para a receita individual (sem referências dinâmicas durante o bake). `linearize '#808080'` converte sRGB para RGB linear; `inputSwatchSRGB` é somente amostra de entrada sem luz, não previsão de AgX. Não substitua paletas publicadas nem altere o estúdio. Veja [guia de materiais](materials/README.md).
+
+Calibração de aparência: consulte o artefato do workflow `terrania-material-calibration.yml` para PNGs reais, amostras medidas e origem. O resultado só vale para a geometria e estúdio da calibração; não substitui revisão no jogo.
