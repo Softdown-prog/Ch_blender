@@ -16,10 +16,24 @@
   },
   "studio": {
     "baseline": "CH_TYCOON_STUDIO_V1",
-    "camera": "calibrate-against-terrania-reference",
+    "camera": "CH_TERRANIA_CAMERA_CANDIDATE_V1",
     "projection": "orthographic",
     "transparent": true,
-    "format": "RGBA"
+    "format": "RGBA",
+    "calibration": {
+      "status": "unapproved",
+      "module": "tools/terrania/camera.py",
+      "yawDegrees": 0,
+      "elevationDegrees": 60,
+      "horizontalPixelsPerBlenderUnit": 32,
+      "worldAxes": {
+        "east": "+X",
+        "north": "+Y",
+        "up": "+Z"
+      },
+      "groundDepthProjection": "foreshortened; actor-only, not a terrain tile projection",
+      "probe": "tools/terrania/probe_camera_blender.py"
+    }
   },
   "directions": [
     "south",
