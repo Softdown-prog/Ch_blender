@@ -19,6 +19,8 @@ on:
       - 'tools/terrania/render_sheet.py'
       - 'tools/terrania/runtime_contract.py'
       - 'tools/terrania/test_bake_request.py'
+      - 'tools/terrania/bake_result.py'
+      - 'tools/terrania/test_bake_result.py'
       - 'tools/terrania/handoffs/**'
       - '.github/workflows/terrania-sheet.yml'
       - '.github/workflows/ch-agent-interface.yml'
@@ -40,6 +42,7 @@ jobs:
       - name: Canonical bake routing (no Blender)
         run: |
           python3 -m unittest discover -s tools/terrania -p test_bake_request.py -v
+          python3 -m unittest discover -s tools/terrania -p test_bake_result.py -v
           python3 -m py_compile tools/terrania/render_sheet.py tools/terrania/bake_request.py tools/terrania/runtime_contract.py
       - name: Compact capability report
         run: |

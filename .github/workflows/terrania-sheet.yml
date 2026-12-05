@@ -52,6 +52,7 @@ jobs:
           fi
           python3 tools/terrania/bake_request.py --job-id "$job" --github-output "$GITHUB_OUTPUT"
       - name: Checkout pinned canonical Terrania kit
+        id: kit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
@@ -62,6 +63,7 @@ jobs:
             scripts/sprites3d
             public/creatures
       - name: Prepare isolated source and output
+        id: prepare
         env:
           ASSET: ${{ steps.plan.outputs.asset }}
           MODEL: ${{ steps.plan.outputs.model }}
@@ -84,6 +86,7 @@ jobs:
           printf '%s\n' "$PROBE_IMAGE" > out/candidate/image.txt
           cp "tools/terrania/bake_jobs/$JOB_ID.job.json" out/candidate/request.json
       - name: Pull previously tested image
+        id: image
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -92,12 +95,15 @@ jobs:
           trap 'docker logout ghcr.io >/dev/null' EXIT
           docker pull "$PROBE_IMAGE"
           test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Check host capacity
+        id: host
+        run: python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
       - name: Render selected candidate
+        id: render
         env:
           ASSET: ${{ steps.plan.outputs.asset }}
         run: |
           set -euo pipefail
-          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
           set +e
           docker run --name terrania-candidate --pull=never --init \
             --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
@@ -118,7 +124,14 @@ jobs:
           test -s "out/candidate/$ASSET.png"
           test "$(find out/candidate/frames -name '*.png' | wc -l)" -eq 24
           grep '^CH_CANDIDATE_SHEET ' out/candidate/render.log
+      - name: Verify candidate bytes and create transfer manifest
+        id: verify
+        env:
+          JOB_ID: ${{ steps.plan.outputs.job_id }}
+          ASSET: ${{ steps.plan.outputs.asset }}
+        run: python3 tools/terrania/bake_result.py verify --root out/candidate --job "$JOB_ID" --asset "$ASSET"
       - name: Save actual reference sprites if available
+        id: references
         run: |
           set -euo pipefail
           mkdir -p out/candidate/reference
@@ -128,6 +141,7 @@ jobs:
             fi
           done
       - name: Save render files and evidence
+        id: upload
         if: always() && steps.plan.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -136,6 +150,31 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Cleanup disposable render
+        id: cleanup
         if: always()
         run: |
           if docker inspect terrania-candidate >/dev/null 2>&1; then docker rm -f terrania-candidate; fi
+      - name: Report compact result to agents
+        if: always()
+        env:
+          JOB_ID: ${{ steps.plan.outputs.job_id }}
+          ASSET: ${{ steps.plan.outputs.asset }}
+          PLAN: ${{ steps.plan.outcome }}
+          KIT: ${{ steps.kit.outcome }}
+          PREPARE: ${{ steps.prepare.outcome }}
+          IMAGE: ${{ steps.image.outcome }}
+          HOST: ${{ steps.host.outcome }}
+          RENDER: ${{ steps.render.outcome }}
+          VERIFY: ${{ steps.verify.outcome }}
+          REFERENCES: ${{ steps.references.outcome }}
+          UPLOAD: ${{ steps.upload.outcome }}
+          CLEANUP: ${{ steps.cleanup.outcome }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          set -uo pipefail
+          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
+          rc=$?
+          printf 'CH_BAKE_RESULT %s\n' "$result"
+          printf '### CH Blender candidate result\n\n```json\n%s\n```\n' "$result" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

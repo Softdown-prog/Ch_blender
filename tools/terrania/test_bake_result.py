@@ -1,0 +1,119 @@
+"""Package integrity and compact results, without Blender or network."""
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from bake_result import FRAMES, STAGES, verify, compact_result
+from bake_request import KIT_REFS, CONTRACT
+
+
+class BakeResultTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.job = "crab.test.001"
+        self.asset = "coral-crab"
+        kit = sorted(KIT_REFS)[0]
+        self.json("request.json", {"contract": CONTRACT, "profile": "terrania", "jobId": self.job,
+                                   "assetId": self.asset, "kitCommit": kit})
+        self.json("state.json", {"ExitCode": 0, "OOMKilled": False})
+        (self.root / "kit-commit.txt").write_text(kit)
+        (self.root / "image.txt").write_text("ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:" + "a"*64)
+        (self.root / "inputs.sha256").write_text("test input hashes")
+        (self.root / "frames").mkdir()
+        frames = {}
+        for f in sorted(FRAMES):
+            raw = f.encode()
+            (self.root / f).write_bytes(raw)
+            frames[f.split("/")[1]] = hashlib.sha256(raw).hexdigest()
+        data = b"synthetic sheet bytes, not a real render"
+        (self.root / (self.asset + ".png")).write_bytes(data)
+        self.report = {"contract": "CH_TERRANIA_CANDIDATE_SHEET_V1", "status": "pass",
+                       "assetId": self.asset, "promotion": "candidate-not-approved",
+                       "sheet": {"status": "candidate", "poses": 24, "bytes": len(data),
+                                 "sha256": hashlib.sha256(data).hexdigest()},
+                       "frameSha256": frames, "seconds": 1.2}
+        self.json("report.json", self.report)
+        self.json("artifact-manifest.json", verify(self.root, self.job, self.asset))
+        self.outcomes = {k: "success" for k, _ in STAGES}
+
+    def json(self, file, value):
+        (self.root / file).write_text(json.dumps(value))
+
+    def summary(self, artifact="123"):
+        return compact_result(self.root, self.outcomes, artifact,
+                              "https://github.com/Softdown-prog/Ch_blender/actions/runs/456/artifacts/" + artifact,
+                              self.job, self.asset)
+
+    def test_success_bounded_and_artifact_link(self):
+        result = self.summary()
+        self.assertEqual(result["status"], "pass")
+        self.assertEqual(result["frames"], 24)
+        self.assertEqual(result["artifact"]["id"], "123")
+        self.assertLess(len(json.dumps(result).encode()), 900)
+        self.assertEqual(len(verify(self.root)["files"]), 31)
+
+    def test_sheet_tamper(self):
+        (self.root / (self.asset + ".png")).write_bytes(b"corrupt")
+        self.assertEqual(self.summary()["code"], "CH_BAKE_INTEGRITY")
+
+    def test_frame_tamper(self):
+        (self.root / sorted(FRAMES)[0]).write_bytes(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "SHA256"):
+            verify(self.root)
+
+    def test_missing_frame(self):
+        (self.root / sorted(FRAMES)[0]).unlink()
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            verify(self.root)
+
+    def test_wrong_job(self):
+        with self.assertRaisesRegex(ValueError, "Job mismatch"):
+            verify(self.root, "different")
+
+    def test_oom(self):
+        self.outcomes["render"] = "failure"
+        self.json("state.json", {"ExitCode": 137, "OOMKilled": True})
+        self.assertEqual(self.summary()["code"], "CH_BAKE_OOM")
+
+    def test_timeout(self):
+        self.outcomes["render"] = "failure"
+        self.json("state.json", {"ExitCode": 124, "OOMKilled": False})
+        self.assertEqual(self.summary()["code"], "CH_BAKE_TIMEOUT")
+
+    def test_first_failed_stage(self):
+        self.outcomes.update(plan="failure", render="skipped")
+        self.assertEqual(self.summary()["code"], "CH_BAKE_REQUEST_INVALID")
+
+    def test_upload_failure(self):
+        self.outcomes["upload"] = "failure"
+        self.assertEqual(self.summary()["code"], "CH_BAKE_UPLOAD")
+
+    def test_no_artifact_no_success(self):
+        self.assertEqual(self.summary("")["code"], "CH_BAKE_INTEGRITY")
+
+    def test_manifest_mismatch(self):
+        self.json("artifact-manifest.json", {})
+        self.assertEqual(self.summary()["code"], "CH_BAKE_INTEGRITY")
+
+    def test_download_check_does_not_overwrite_manifest(self):
+        path = self.root / "artifact-manifest.json"
+        path.write_text("{}")
+        run = subprocess.run([sys.executable, str(Path(__file__).with_name("bake_result.py")),
+                              "check", "--root", str(self.root)], capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(json.loads(run.stdout)["code"], "CH_BAKE_INTEGRITY")
+        self.assertEqual(path.read_text(), "{}")
+
+    def test_host_rejection(self):
+        self.outcomes["host"] = "failure"
+        self.assertEqual(self.summary()["code"], "CH_BAKE_HOST_CAPACITY")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,150 @@
+"""Verify a canonical candidate package and report bounded, machine-readable status."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from bake_request import ASSET, JOB, KIT_REFS, CONTRACT as REQUEST_CONTRACT, safe_id
+
+CONTRACT = "CH_TERRANIA_BAKE_RESULT_V1"
+MANIFEST = "CH_TERRANIA_ARTIFACT_V1"
+SHA = re.compile(r"[0-9a-f]{64}", re.ASCII)
+FRAMES = {f"frames/{view}_{i}.png" for view in ("front", "back", "side") for i in range(8)}
+STAGES = (
+    ("plan", "CH_BAKE_REQUEST_INVALID"),
+    ("kit", "CH_BAKE_KIT_CHECKOUT"),
+    ("prepare", "CH_BAKE_INPUT_PREPARE"),
+    ("image", "CH_BAKE_IMAGE"),
+    ("host", "CH_BAKE_HOST_CAPACITY"),
+    ("render", "CH_BAKE_RENDER"),
+    ("verify", "CH_BAKE_INTEGRITY"),
+    ("references", "CH_BAKE_REFERENCES"),
+    ("upload", "CH_BAKE_UPLOAD"),
+    ("cleanup", "CH_BAKE_CLEANUP"),
+)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_json(root, name):
+    return json.loads(safe_file(root, name).read_text(encoding="utf-8"))
+
+
+def safe_file(root, name):
+    root = root.resolve()
+    path = root / name
+    require(not Path(name).is_absolute() and path.resolve().is_relative_to(root)
+            and not path.is_symlink() and path.is_file(), f"Missing or unsafe file: {name}")
+    return path
+
+
+def record(root, name, sha=None, size=None):
+    path = safe_file(root, name)
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    require(sha is None or (isinstance(sha, str) and SHA.fullmatch(sha) and digest == sha),
+            f"SHA256 mismatch: {name}")
+    require(size is None or (type(size) is int and size == len(raw)), f"Size mismatch: {name}")
+    require(len(raw) > 0, f"Empty file: {name}")
+    return {"path": name, "bytes": len(raw), "sha256": digest}
+
+
+def verify(root, expected_job=None, expected_asset=None):
+    req = read_json(root, "request.json")
+    job = safe_id(req["jobId"], JOB)
+    asset = safe_id(req["assetId"], ASSET)
+    require(req["contract"] == REQUEST_CONTRACT and req["profile"] == "terrania", "Wrong request contract")
+    require(expected_job is None or job == expected_job, "Job mismatch")
+    require(expected_asset is None or asset == expected_asset, "Asset mismatch")
+    kit = safe_file(root, "kit-commit.txt").read_text().strip()
+    image = safe_file(root, "image.txt").read_text().strip()
+    require(kit == req["kitCommit"] and kit in KIT_REFS, "Kit mismatch")
+    require(re.fullmatch(r"ghcr\.io/softdown-prog/ch_blender-terrania-probe@sha256:[0-9a-f]{64}", image), "Unpinned image")
+    state = read_json(root, "state.json")
+    require(state.get("ExitCode") == 0 and state.get("OOMKilled") is False, "Container did not exit cleanly")
+    report = read_json(root, "report.json")
+    require(report.get("contract") == "CH_TERRANIA_CANDIDATE_SHEET_V1"
+            and report.get("status") == "pass" and report.get("assetId") == asset
+            and report.get("promotion") == "candidate-not-approved", "Invalid render report")
+    sheet = report["sheet"]
+    require(sheet["status"] == "candidate" and sheet["poses"] == 24
+            and type(sheet["bytes"]) is int and 0 < sheet["bytes"] <= 250000
+            and isinstance(sheet["sha256"], str) and SHA.fullmatch(sheet["sha256"]), "Invalid sheet evidence")
+    require(set(report["frameSha256"]) == {p.split("/")[1] for p in FRAMES}
+            and all(isinstance(x, str) and SHA.fullmatch(x) for x in report["frameSha256"].values()),
+            "Expected exactly 24 frame hashes")
+    require({f"frames/{p.name}" for p in (root / "frames").iterdir()} == FRAMES, "Unexpected frame inventory")
+    files = [record(root, f"{asset}.png", sheet["sha256"], sheet["bytes"])]
+    files += [record(root, p, report["frameSha256"][p.split("/")[1]]) for p in sorted(FRAMES)]
+    files += [record(root, p) for p in ("request.json", "report.json", "state.json",
+                                       "kit-commit.txt", "image.txt", "inputs.sha256")]
+    return {"contract": MANIFEST, "jobId": job, "assetId": asset, "kitCommit": kit,
+            "image": image, "promotion": "candidate-not-approved", "files": files}
+
+
+def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asset=""):
+    result = {"contract": CONTRACT, "status": "error", "jobId": job or None, "assetId": asset or None}
+    for stage, code in STAGES:
+        if outcomes.get(stage) != "success":
+            result.update(stage=stage, code=code, outcome=outcomes.get(stage) or "unknown")
+            if stage == "render":
+                try:
+                    state = read_json(root, "state.json")
+                    if state.get("OOMKilled") is True:
+                        result["code"] = "CH_BAKE_OOM"
+                    elif state.get("ExitCode") == 124:
+                        result["code"] = "CH_BAKE_TIMEOUT"
+                    elif type(state.get("ExitCode")) is int:
+                        result["exitCode"] = state["ExitCode"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+            return result
+    try:
+        manifest = verify(root, job, asset)
+        require(read_json(root, "artifact-manifest.json") == manifest, "Artifact manifest mismatch")
+        require(re.fullmatch(r"[1-9][0-9]*", artifact_id), "Missing artifact ID")
+        require(re.fullmatch(r"https://github\.com/Softdown-prog/Ch_blender/actions/runs/[0-9]+/artifacts/" + artifact_id, artifact_url),
+                "Invalid artifact URL")
+        report = read_json(root, "report.json")
+        result.update(status="pass", stage="complete", code="OK", sheet=manifest["files"][0],
+                      frames=24, seconds=report["seconds"], artifact={"id": artifact_id, "url": artifact_url},
+                      promotion="candidate-not-approved")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result.update(stage="verify", code="CH_BAKE_INTEGRITY", message=str(exc)[:200])
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("mode", choices=("verify", "check", "summary"))
+    p.add_argument("--root", required=True, type=Path)
+    p.add_argument("--job", default="")
+    p.add_argument("--asset", default="")
+    p.add_argument("--artifact-id", default="")
+    p.add_argument("--artifact-url", default="")
+    for stage, _ in STAGES:
+        p.add_argument("--" + stage, default="")
+    a = p.parse_args()
+    if a.mode in ("verify", "check"):
+        try:
+            manifest = verify(a.root, a.job or None, a.asset or None)
+            if a.mode == "check":
+                require(read_json(a.root, "artifact-manifest.json") == manifest, "Artifact manifest mismatch")
+            else:
+                (a.root / "artifact-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            result = {"contract": MANIFEST, "status": "pass", "files": len(manifest["files"]), "sheet": manifest["files"][0]}
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            result = {"contract": MANIFEST, "status": "error", "code": "CH_BAKE_INTEGRITY", "message": str(exc)[:200]}
+    else:
+        result = compact_result(a.root, {stage: getattr(a, stage) for stage, _ in STAGES},
+                                a.artifact_id, a.artifact_url, a.job, a.asset)
+    print(json.dumps(result, ensure_ascii=True, separators=(",", ":")))
+    return 0 if result["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
