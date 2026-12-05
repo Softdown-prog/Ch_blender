@@ -1,5 +1,7 @@
 # CH Blender — perfil Terrania V1 (candidato)
 
+> **Nova decisão do dono:** a evolução canônica será 8×4 (32 quadros, quatro direções reais sem espelhamento). [Plano V2](TERRANIA_SPRITES_V2.md). V1 permanece em execução até migração homologada. Este perfil de oito direções continua experimental.
+
 > **Atualização após ADR 0225/0226:** o pipeline abaixo é experimental e não gera o formato oficial do jogo. A main do Terrania consolidou câmera 28° e folha 8×3. Ver [handoff e contrato de compatibilidade](../tools/terrania/handoffs/coral-crab/README.md). Não promover os atlas experimentais.
 
 Primeira fatia isolada da adaptação. O Terrania mantém Phaser/Canvas 2D, tiles de 32×32 e colisão autoritativa independente da arte. City Horizon permanece com os contratos atuais. Não alterar câmera, estúdio, validadores ou jobs existentes.

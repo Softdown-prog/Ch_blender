@@ -29,7 +29,7 @@
       "blender": "5.3.0",
       "execution": "GitHub Actions / pinned GHCR image; VPS not installed",
       "operations": [],
-      "authoringPolicy": "canonical game kit; candidate sheet, explicit visual and runtime review before promotion",
+      "authoringPolicy": "V1 legacy bake; migrate to 8x4 independent views per V2 guide; explicit visual/runtime review",
       "authority": "Softdown-prog/Terrania",
       "runtimeContractSource": "scripts/sprites3d/studio/terrania_creature_studio_v1.json",
       "kitSource": "scripts/sprites3d/kit.py",
@@ -47,12 +47,13 @@
         "materials": "tools/terrania/material_library.py",
         "calibration": ".github/workflows/terrania-material-calibration.yml",
         "visualAudit": "tools/terrania/visual_audit.py",
-        "geometry": "tools/terrania/geometry_preflight.py"
+        "geometry": "tools/terrania/geometry_preflight.py",
+        "spriteMigration": "docs/TERRANIA_SPRITES_V2.md"
       },
       "limitations": [
         "No canonical Terrania CLI job yet",
         "No automatic game promotion",
-        "Explicit bake job; homologated kit ref; no automatic promotion"
+        "8x4 V2 required for new production; not implemented; see spriteMigration"
       ]
     },
     "terrania-experimental": {

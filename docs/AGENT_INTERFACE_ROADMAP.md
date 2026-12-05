@@ -4,6 +4,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 
 | Prioridade | Entrega | Estado |
 |---|---|---|
+| P0 | **Terrania V2: 4 direções reais, 8×4, sem espelhamento; migrar todos os sprites e revisar orçamentos** | Requisito do dono registrado; implementação e homologação pendentes — [plano](TERRANIA_SPRITES_V2.md) |
 | P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Concluída — CI 47546910235 aprovado |
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
@@ -11,7 +12,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo e calibração Terrania aprovados — CI 47551031155 |
 | P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Preflight e auditoria real aprovados — CI 47553184378 |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Concluída — CI 47553496304; planner 47553496366 selecionou zero |
-| P2 | MCP restrito de consulta/validação | Implementado; CI de protocolo pendente |
+| P2 | MCP restrito de consulta/validação | CI de protocolo 47554806029 aprovado (V1); adaptar ao V2 |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão | Pendente |
 
 ## Contrato da descoberta
@@ -67,3 +68,7 @@ Run 47552670687 bloqueou antes do Cycles por instância avaliada na primeira pos
 ## MCP V1
 
 Servidor local stdio com SDK oficial mcp 1.30.0, sete ferramentas de consulta/validação. Reutiliza catálogo, biblioteca, contratos e auditoria existentes. Sem escrita, shell, render, rede ou deploy. Limite de 4096 bytes por resposta, PNG local com SHA esperado e receita atual; não confundir medição com aprovação ou proveniência histórica. Teste real de protocolo com cliente SDK e PNG sintético. Instalação/configuração por cliente ainda necessária; dependências transitivas sem lock por hash. Sem alteração da VPS ou dos jogos.
+
+## Prioridade atual — quatro vistas reais
+
+Decisão do dono: parar novas conversões definitivas no formato espelhado, coordenar Terrania e CH Blender para V2 e atualizar o catálogo/fila do Painel antes de liberar renderização remota de criaturas. [Contrato de migração](TERRANIA_SPRITES_V2.md). A fila/instalador do Painel continuam independentes e a prova sintética ainda depende de homologação da VPS. Documentação apenas; sem novos jobs nem alterações de pixels.

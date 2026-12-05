@@ -1,5 +1,7 @@
 # Terrania canonical bake — agent quick start
 
+> **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Implementação e limites finais pendentes.
+
 Profile `terrania` (bpy 5.3.0), not experimental `terrania_actor`.
 
 Keep one model and recipe under `tools/terrania/handoffs/<asset-id>/`. Request a candidate via a NEW uniquely named `tools/terrania/bake_jobs/<job-id>.job.json`:

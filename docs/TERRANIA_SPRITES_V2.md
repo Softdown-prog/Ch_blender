@@ -1,0 +1,48 @@
+# Terrania — migração obrigatória para quatro direções reais (V2)
+
+**Decisão do dono — 2026-12-05.** Todo monstro pré-renderizado do Terrania deve passar a ter quatro linhas com quatro direções renderizadas independentemente no Blender. A vista oeste (esquerda) não pode ser derivada do espelhamento da vista leste (direita). Este documento é requisito de evolução aprovado pelo dono, **não declaração de implementação ou de aprovação artística**. O runtime atual permanece V1 (8×3); V2 só será ativado depois de homologação coordenada. City Horizon e o perfil experimental de oito direções não entram nesta migração.
+
+## 1. Novo layout obrigatório
+
+Uma folha PNG por espécie, células quadradas de lado C, **8 colunas × 4 linhas (32 quadros)**. Preservar as três primeiras linhas para facilitar a transição; acrescentar oeste como linha 3. Direções de tela, não a região de nascimento da criatura.
+
+| Linha (índice) | Direção / vista | Colunas 0–5 | Coluna 6 | Coluna 7 |
+|---|---|---|---|---|
+| 0 | Sul / frente, descendo | caminhada; 0 parado | preparo médio | preparo máximo |
+| 1 | Norte / costas, subindo | idem | idem | idem |
+| 2 | Leste / direita | idem | idem | idem |
+| 3 | Oeste / esquerda | idem | idem | idem |
+
+Manter a fase de caminhada n/6 e os dois preparos do golpe. Renderizar cada combinação de direção e pose em geometria 3D real: girar o modelo para a direção oposta com a câmera ortográfica a 28°, luzes e estúdio fixos. Não usar flip horizontal de PNG, escala X negativa da imagem, cópia de quadro ou duplicação artificial de linhas. Usar nomes distintos (proposta: front_N, back_N, east_N, west_N, N=0..7); compatibilidade de nomes antigos side_N fica restrita ao leitor V1. Verificar a correspondência da rotação com direção de tela no piloto; não presumir ângulos por nome.
+
+A luz, armas, marcas, garras, caudas, cristais e outros detalhes assimétricos devem permanecer coerentes com o modelo e o mundo. Não exigir que todos os pares leste/oeste sejam diferentes byte a byte: modelos simétricos podem produzir semelhança natural. Provar a renderização independente com registros de direção/pose, hashes e revisão de uma criatura assimétrica, não somente pela desigualdade dos hashes.
+
+## 2. Escala, dimensões e limites — revisão necessária
+
+Revisão de referência: Terrania main [4dda657](https://github.com/Softdown-prog/Terrania/commit/4dda657debb0d3e0fc1d72854186382a99df367f). A função spriteCell.ts usa mirror para oeste no V1. O validador CH usa 250000 bytes, mas o teste do jogo usa 250×1024 = 256000 bytes por folha e 12×1024×1024 = 12582912 bytes no total; essa divergência deve acabar no V2. Inventário da revisão: 25 PNGs em public/creatures, 3502640 bytes comprimidos somados, maior boreal-yeti.png com 249963 bytes. A contagem é fotografia desta revisão; recensear o registro inteiro no início da migração.
+
+| Célula C | Folha V1 | Folha V2 | RGBA V2 decodificado (bytes) |
+|---:|---:|---:|---:|
+| 112 | 896×336 | 896×448 | 1605632 |
+| 128 | 1024×384 | 1024×512 | 2097152 |
+| 160 | 1280×480 | 1280×640 | 3276800 |
+| 192 | 1536×576 | 1536×768 | 4718592 |
+| 256 | 2048×768 | 2048×1024 | 8388608 |
+
+Fórmula V2: largura=8C, altura=4C, 32 células, memória bruta RGBA=128C² bytes por folha. Mantendo C, há 33,33% mais pixels/quadros; não é promessa de aumento proporcional de tamanho comprimido, tempo ou pico de RAM. Manter inicialmente C=64..256, escala pxPerUnit, pivô footX/footY, sombra, barY, render 3C, 64 samples, AgX/OIDN e enquadramento do jogo; qualquer ajuste de escala exige comparação no runtime. Não diminuir célula, qualidade de cor ou transparência para esconder estouro do orçamento.
+
+**Proposta inicial para medir e homologar, não limite já em vigor:** teto uniforme de 350000 bytes por PNG (350 kB decimais, ≈341,8 KiB; 40% acima dos 250000 bytes do CH V1) e 16777216 bytes de download total (16 MiB). O simples fator 4/3 do limite CH daria 333334 bytes arredondados para cima; a margem inicial de 350000 permite avaliar compressão e detalhes sem aceitar aumentos ilimitados. Medir PNGs reais (incluindo maiores/assimétricos), tamanho total previsto para todo bestiário, memória decodificada/residente, decodificação, carregamento, FPS e desempenho desktop/Android. Usar bytes inteiros no contrato e mostrar kB ou KiB corretamente. Fixar os valores finais no ADR do Terrania e nos contratos CH/Painel/MCP antes de produção. Não confundir 16 MiB de download comprimido com memória decodificada. Se necessário, avaliar compressão sem perdas, quantização com comparação visual, carregamento sob demanda e descarte de texturas; sem sacrificar identidade artística.
+
+## 3. Migração integral, em microtarefas
+
+1. Terrania: criar ADR V2 e atualizar docs/CRIATURAS_3D.md; versionar formato/layout por espécie, receita, estúdio/kit e registro. Manter leitor V1 para os assets existentes durante transição; leitor V2 escolhe linha 3 quando vertical=0 e facing=-1, sem espelhamento de sprite em qualquer direção. Testar mudança de heading, caminhada, parada, preparo e fallback procedural. Sem mudança de IA, hitbox, combate, spawn, loot ou gameplay.
+2. Kit e empacotador: gerar as 32 poses com as mesmas fases, câmera, luzes, pivôs e escala. Suportar o piloto antigo ice_giant.py que não usa kit comum. Contrato V2 explícito, sem reetiquetar V1; rejeitar linha ausente, 8×3 indevido, dimensões, alpha, clipping, peso e nomes errados. Receitas e carimbo de SHA/bytes devem acompanhar o formato.
+3. CH Blender: atualizar em conjunto bake_request.py, render_sheet.py, runtime_contract.py, geometry_preflight.py, frame_cache.py, visual_audit.py, bake_result.py, workflows e documentação de capacidade. Preflight de 32 poses, quatro direções na auditoria visual, pacote de 32 quadros, manifesto com prova de cada vista e checagem de integridade. Novo namespace/versão de cache, fingerprint inclui layout; não completar V2 com frames reaproveitados de V1 ou espelho. MCP valida/relata versão, linhas, poses, orçamento e hashes; V1 continua identificável como histórico. Evitar Base64 e manter relatórios compactos.
+4. Painel: revisar catálogo de fontes, digests, identidade da tarefa, fila, admissão, orçamento de tempo/RAM/disco, transporte e verificadores. Jobs V1 bloqueados não viram V2 automaticamente. Nenhum worker de criaturas na VPS antes de homologação real e reserva de recursos. Não aumentar limites da VPS por simples proporção; medir.
+5. Piloto real: caranguejo de coral e uma criatura assimétrica/complexa; comparar as quatro vistas com painter antigo e lado a lado com herói no jogo. Checar cores, nitidez, escala, pivô e animações, incluindo frente/costas e leste/oeste em movimento. Capturas reais em jogo, build/CI/Playwright desktop e Android emulado; validar memória e desempenho.
+6. Inventariar **todas** as folhas existentes e candidatos, regenerar 32 quadros de cada criatura (incluindo as já publicadas, piloto antigo e pendentes). Um asset por modelo/receita/job; migrar em lotes pequenos e não disparar a fila histórica em massa. Atualizar registro, carimbo e testes apenas com evidência real. Manter fallback e arte V1 até o V2 daquele asset passar revisão e ser promovido explicitamente. Arquivos e hashes antigos permanecem evidência histórica, não aprovação V2.
+7. Fechar migração somente quando todo o registro de criaturas 3D estiver 8×4 V2, nenhum sprite depender de espelhamento, todos os limites finais forem conferidos nos dois repositórios e os checks estiverem verdes. Remover compatibilidade V1 em tarefa separada após inventário e confirmação de zero consumidores, não antes.
+
+## 4. Estado e aceite
+
+Requisito registrado; implementação V2, ADR no jogo, orçamento final, piloto, renders e integração **pendentes**. Até a migração coordenada, não iniciar novas conversões definitivas de criaturas no layout 8×3; apenas manter o sistema existente ou executar testes legados explicitamente identificados. Não promover arte V1 como nova V2. Não alterar ou publicar sprites automaticamente por este documento. A produção de criaturas V2 depende de aprovação do piloto e checks de integração. Esta mudança tem prioridade sobre habilitar o worker de render de criaturas na VPS; a prova sintética de capacidade permanece independente.

@@ -22,3 +22,7 @@ A prévia de frente foi aceita como base pelo dono; não mudar o modelo neste ba
 ## Executor atual
 
 O workflow antigo acima é histórico; para novos bakes use [executor compartilhado](../../BAKE.md). O run 47539061672 e sua folha permanecem evidência histórica; a integração do caranguejo ao Terrania foi publicada no commit b14bdcd, CI 47541078010. Refinamento lateral pendente.
+
+## Migração obrigatória V2
+
+A folha 8×3 acima é histórica. O dono exige quatro direções renderizadas de verdade, sem espelhamento: [plano V2](../../../../docs/TERRANIA_SPRITES_V2.md). Refazer todos os 32 quadros do caranguejo quando o kit V2 estiver homologado; preservar o PNG publicado até revisão e promoção. Não disparar o bake V1 por esta nota.

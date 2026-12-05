@@ -4,3 +4,5 @@ Modelo separado do caranguejo, com espira contínua e crista de cristais. Usa ki
 
 
 O run 47545669786 produziu os 24 quadros (241469 bytes); integração ao jogo pendente. Novas execuções pelo [executor compartilhado](../../BAKE.md), não pelo workflow histórico.
+
+Requisito novo: [migração V2](../../../../docs/TERRANIA_SPRITES_V2.md), 8×4, 32 quadros e oeste independente. O candidato 8×3 é histórico e deve ser regenerado após homologação. Nenhum bake acionado.
