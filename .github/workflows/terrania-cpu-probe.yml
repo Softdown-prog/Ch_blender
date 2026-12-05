@@ -1,0 +1,65 @@
+name: Terrania - CPU container capacity probe
+on:
+  push:
+    branches: [feat/terrania-profile]
+    paths:
+      - 'tools/terrania/vps/**'
+      - '.github/workflows/terrania-cpu-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terrania-cpu-probe
+  cancel-in-progress: false
+
+jobs:
+  capacity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: tools/terrania/vps/compose.yaml
+      COMPOSE_PROFILES: probe
+      COMPOSE_PROJECT_NAME: terrania-probe-ci
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests and Compose validation
+        run: |
+          python3 -m unittest discover -s tools/terrania/vps -v
+          docker compose config --quiet
+          mkdir -p out/terrania-vps-probe
+      - name: Build candidate on disposable GitHub runner
+        run: |
+          set -o pipefail
+          docker build -t ch-blender-terrania-probe:5.3.0 tools/terrania/vps 2>&1 | tee out/terrania-vps-probe/build.log
+      - name: Check host resources and run with VPS limits
+        run: |
+          set -o pipefail
+          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')" | tee out/terrania-vps-probe/admission.json
+          docker compose up --no-build --pull never --abort-on-container-exit --exit-code-from ch-blender-worker 2>&1 | tee out/terrania-vps-probe/render.log
+      - name: Verify real exit status and resource evidence
+        run: |
+          docker inspect ch-blender-terrania-probe --format '{{json .State}}' > out/terrania-vps-probe/state.json
+          python3 tools/terrania/vps/verify_result.py out/terrania-vps-probe/render.log out/terrania-vps-probe/state.json | tee out/terrania-vps-probe/result.json
+      - name: Collect final state even if the render failed
+        if: always()
+        run: |
+          mkdir -p out/terrania-vps-probe
+          if docker inspect ch-blender-terrania-probe >/dev/null 2>&1; then
+            docker inspect ch-blender-terrania-probe --format '{{json .State}}' > out/terrania-vps-probe/state.json
+            docker logs ch-blender-terrania-probe > out/terrania-vps-probe/container.log 2>&1
+          fi
+      - name: Remove only the disposable probe
+        if: always()
+        run: docker compose down
+      - name: Retain benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terrania-cpu-probe-evidence
+          path: out/terrania-vps-probe/
+          if-no-files-found: warn
+          retention-days: 7

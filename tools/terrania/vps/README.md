@@ -29,3 +29,11 @@ O teste renderiza uma esfera sintética de 480×480, oito amostras, CPU e OIDN; 
 ## Validação da entrega
 
 Cinco testes unitários de admissão passaram em Python 3.13.5, e host_check.py/smoke.py compilaram sintaticamente. Docker e bpy não disponíveis no ambiente da conversa: imagem não construída, Compose não validado pelo Docker, nenhum acesso ao host, nenhuma medição real, nenhuma implantação ou alteração de produção. Não abrir portas nem registrar runner adicional automaticamente.
+
+## CI de homologação isolada
+
+O workflow `.github/workflows/terrania-cpu-probe.yml` roda em Ubuntu hospedado pelo GitHub (não no runner da VPS ou no PC). Constrói a imagem, valida Compose e executa o probe com os mesmos limites de CPU/RAM/rede. Exige saída limpa, sem OOM, relatório único, métricas válidas e pico cgroup v2 dentro de 1536 MiB. Guarda logs e estado por 7 dias. O workflow não publica imagens nem instala na VPS; sucesso nesse runner é apenas evidência de viabilidade sob limites, não de capacidade real da VPS.
+
+O importador do Painel (main 84b95c31834322e5182bf6571fac63765234e3e1, docs/ghcr-import-and-recovery.md e server/image-import.ts) está voltado a releases de aplicações com HEALTHCHECK. O probe é descartável e termina por design, portanto não publicar como aplicação saudável nem criar healthcheck fictício. Próxima fase: definir operação restrita de importação e execução one-shot por digest, com admissão e auditoria no Painel, após resultado real do CI. Não alterar política atual para aceitar exec arbitrário.
+
+Validação local adicional: 10 testes de admissão e verificação de resultado passaram; CI e VPS não presumidos aprovados.
