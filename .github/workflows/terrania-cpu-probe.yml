@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: terrania-cpu-probe
@@ -22,6 +23,7 @@ jobs:
       COMPOSE_FILE: tools/terrania/vps/compose.yaml
       COMPOSE_PROFILES: probe
       COMPOSE_PROJECT_NAME: terrania-probe-ci
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -34,7 +36,7 @@ jobs:
       - name: Build candidate on disposable GitHub runner
         run: |
           set -o pipefail
-          docker build -t ch-blender-terrania-probe:5.3.0 tools/terrania/vps 2>&1 | tee out/terrania-vps-probe/build.log
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -t ch-blender-terrania-probe:5.3.0 tools/terrania/vps 2>&1 | tee out/terrania-vps-probe/build.log
       - name: Check host resources and run with VPS limits
         run: |
           set -o pipefail
@@ -44,6 +46,26 @@ jobs:
         run: |
           docker inspect ch-blender-terrania-probe --format '{{json .State}}' > out/terrania-vps-probe/state.json
           python3 tools/terrania/vps/verify_result.py out/terrania-vps-probe/render.log out/terrania-vps-probe/state.json | tee out/terrania-vps-probe/result.json
+      - name: Publish only the tested candidate image by digest
+        if: github.ref == 'refs/heads/feat/terrania-profile' && github.repository == 'Softdown-prog/Ch_blender'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Bind publication to the immutable image actually used by the stopped test container.
+          tested="$(docker inspect ch-blender-terrania-probe --format '{{.Image}}')"
+          built="$(docker image inspect ch-blender-terrania-probe:5.3.0 --format '{{.Id}}')"
+          test "$tested" = "$built"
+          tag="$PROBE_IMAGE:sha-$GITHUB_SHA"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker tag "$tested" "$tag"
+          docker push "$tag" 2>&1 | tee out/terrania-vps-probe/push.log
+          digest="$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}) size:.*/\1/p' out/terrania-vps-probe/push.log)"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          docker manifest inspect "$PROBE_IMAGE@$digest" >/dev/null
+          python3 -c 'import json,sys; print(json.dumps({"contract":"CH_TERRANIA_PROBE_IMAGE_V1","image":sys.argv[1]+"@"+sys.argv[2],"sourceCommit":sys.argv[3],"testedImageId":sys.argv[4],"promotion":"candidate-not-approved"},indent=2))' "$PROBE_IMAGE" "$digest" "$GITHUB_SHA" "$tested" > out/terrania-vps-probe/image.json
+          cat out/terrania-vps-probe/image.json
       - name: Collect final state even if the render failed
         if: always()
         run: |

@@ -1,5 +1,5 @@
 # Candidate standalone probe, not the City Horizon 4.2.3 worker.
-FROM python:3.13-slim-bookworm
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 libegl1 libglib2.0-0 libgomp1 libx11-6 libxext6 libxi6 \
     libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 libxrandr2 libxcursor1 \
