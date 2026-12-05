@@ -15,6 +15,7 @@ from PIL import Image
 from runtime_contract import check
 from bake_request import asset_names, read_recipe
 from frame_cache import Checkpoint, NAMES
+from visual_audit import analyze, summary as visual_summary
 
 SRC = Path('/src')
 OUT = Path('/out')
@@ -86,6 +87,9 @@ def main():
         raise RuntimeError('Unexpected Blender version')
     if not model.is_file():
         raise ValueError('Model missing')
+    geometry = json.loads((OUT/'geometry-preflight.json').read_text())
+    if geometry.get('status') != 'pass' or geometry.get('assetId') != asset or set(geometry.get('poses', {})) != set(NAMES):
+        raise ValueError('Missing successful geometry preflight')
     frames = OUT / 'frames'
     frames.mkdir()
     started = time.monotonic()
@@ -124,6 +128,9 @@ def main():
             distinct[view] = len(set(cells))
             if len(set(cells[:6])) < 4 or len(set(cells[6:])) != 2 or cells[0] in cells[6:]:
                 raise ValueError(f'Insufficient motion/windup variation: {view}')
+    audit = analyze(sheet, recipe)
+    (OUT/'visual-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
+    print('CH_VISUAL_AUDIT '+json.dumps(visual_summary(audit),separators=(',', ':')),flush=True)
     peak = Path('/sys/fs/cgroup/memory.peak')
     report = {'contract':'CH_TERRANIA_CANDIDATE_SHEET_V1','status':'pass','assetId':asset,
               'blender':bpy.app.version_string,'samples':samples,'threads':2,
@@ -133,7 +140,7 @@ def main():
               'seconds':round(time.monotonic()-started,3),
               'processPeakRSSMiB':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
               'cgroupPeakBytes':int(peak.read_text()) if peak.is_file() else None,
-              'promotion':'candidate-not-approved', 'cache':{'fingerprint':args.fingerprint, 'reused':checkpoint.reused, 'rendered':checkpoint.rendered}}
+              'promotion':'candidate-not-approved', 'reviewEvidence':{'geometrySha256':digest(OUT/'geometry-preflight.json'), 'visualSha256':digest(OUT/'visual-audit.json')}, 'cache':{'fingerprint':args.fingerprint, 'reused':checkpoint.reused, 'rendered':checkpoint.rendered}}
     (OUT / 'report.json').write_text(json.dumps(report,indent=2)+'\n')
     summary = {k: v for k, v in report.items() if k not in ('frameSha256', 'frameBounds')}
     print('CH_CANDIDATE_SHEET '+json.dumps(summary,sort_keys=True,separators=(',', ':')),flush=True)

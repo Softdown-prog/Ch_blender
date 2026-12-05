@@ -45,7 +45,8 @@
         "checkpoint": "tools/terrania/frame_cache.py",
         "materials": "tools/terrania/material_library.py",
         "calibration": ".github/workflows/terrania-material-calibration.yml",
-        "visualAudit": "tools/terrania/visual_audit.py"
+        "visualAudit": "tools/terrania/visual_audit.py",
+        "geometry": "tools/terrania/geometry_preflight.py"
       },
       "limitations": [
         "No canonical Terrania CLI job yet",

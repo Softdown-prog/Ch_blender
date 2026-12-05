@@ -123,6 +123,26 @@ class BakeResultTests(unittest.TestCase):
         self.json("report.json", self.report)
         self.assertEqual(self.summary()["code"], "CH_BAKE_INTEGRITY")
 
+    def test_review_evidence_bound_to_sheet(self):
+        self.json("geometry-preflight.json",{"contract":"CH_TERRANIA_GEOMETRY_PREFLIGHT_V1","status":"pass",
+                  "assetId":self.asset,"poses":{p.split("/")[1]:{} for p in FRAMES},"promotion":"candidate-not-approved"})
+        self.json("visual-audit.json",{"contract":"CH_TERRANIA_VISUAL_AUDIT_V1","assetId":self.asset,
+                  "sheet":{"sha256":self.report["sheet"]["sha256"]},"status":"review-required",
+                  "promotion":"candidate-not-approved","flags":[]})
+        self.report["reviewEvidence"] = {key:hashlib.sha256((self.root/name).read_bytes()).hexdigest()
+                for name,key in (("geometry-preflight.json","geometrySha256"),("visual-audit.json","visualSha256"))}
+        self.json("report.json",self.report)
+        manifest=verify(self.root)
+        self.assertEqual(len(manifest["files"]),33)
+        self.json("artifact-manifest.json",manifest)
+        self.assertEqual(self.summary()["review"]["geometryPoses"],24)
+        self.json("visual-audit.json",{})
+        self.assertEqual(self.summary()["code"],"CH_BAKE_INTEGRITY")
+
+    def test_preflight_failure(self):
+        self.outcomes["preflight"]="failure"
+        self.assertEqual(self.summary()["code"],"CH_BAKE_GEOMETRY")
+
     def test_host_rejection(self):
         self.outcomes["host"] = "failure"
         self.assertEqual(self.summary()["code"], "CH_BAKE_HOST_CAPACITY")

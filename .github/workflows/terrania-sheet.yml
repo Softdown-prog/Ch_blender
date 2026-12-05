@@ -77,7 +77,7 @@ jobs:
           mkdir -p preview-src/recipes preview-src/studio out/candidate out/frame-cache
           cp canonical-terrania/scripts/sprites3d/{kit,build_atlas}.py preview-src/
           cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json preview-src/studio/
-          cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache}.py preview-src/
+          cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache,visual_audit,geometry_contract,geometry_preflight}.py preview-src/
           cp "$HANDOFF/$MODEL" preview-src/
           cp "$HANDOFF/$RECIPE" preview-src/recipes/
           chmod 0777 out/candidate
@@ -115,6 +115,27 @@ jobs:
           path: out/frame-cache
           key: ch-terrania-frames-v1-${{ steps.fingerprint.outputs.key }}-complete
           restore-keys: ch-terrania-frames-v1-${{ steps.fingerprint.outputs.key }}-partial-
+      - name: Evaluate all 24 poses before Cycles
+        id: preflight
+        env:
+          ASSET: ${{ steps.plan.outputs.asset }}
+        run: |
+          set -euo pipefail
+          set +e
+          docker run --name terrania-preflight --pull=never --init \
+            --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 \
+            --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD/preview-src,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/candidate,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 180s python -u /src/geometry_preflight.py --asset "$ASSET" \
+            > out/candidate/preflight.log 2>&1
+          rc=$?
+          set -e
+          docker inspect terrania-preflight --format '{{json .State}}' > out/candidate/preflight-state.json
+          if [[ "$rc" -ne 0 ]]; then tail -n 20 out/candidate/preflight.log; exit "$rc"; fi
+          python3 -c 'import json; s=json.load(open("out/candidate/preflight-state.json")); r=json.load(open("out/candidate/geometry-preflight.json")); assert s["ExitCode"]==0 and s["OOMKilled"] is False and r["status"]=="pass" and len(r["poses"])==24'
+          grep '^CH_GEOMETRY_PREFLIGHT ' out/candidate/preflight.log
       - name: Render selected candidate
         id: render
         env:
@@ -197,6 +218,7 @@ jobs:
         if: always()
         run: |
           if docker inspect terrania-candidate >/dev/null 2>&1; then docker rm -f terrania-candidate; fi
+          if docker inspect terrania-preflight >/dev/null 2>&1; then docker rm -f terrania-preflight; fi
       - name: Report compact result to agents
         if: always()
         env:
@@ -208,6 +230,7 @@ jobs:
           IMAGE: ${{ steps.image.outcome }}
           HOST: ${{ steps.host.outcome }}
           FINGERPRINT_STATUS: ${{ steps.fingerprint.outcome }}
+          PREFLIGHT: ${{ steps.preflight.outcome }}
           RENDER: ${{ steps.render.outcome }}
           VERIFY: ${{ steps.verify.outcome }}
           REFERENCES: ${{ steps.references.outcome }}
@@ -217,7 +240,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           set -uo pipefail
-          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --fingerprint "$FINGERPRINT_STATUS" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
+          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --fingerprint "$FINGERPRINT_STATUS" --preflight "$PREFLIGHT" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
           rc=$?
           printf 'CH_BAKE_RESULT %s\n' "$result"
           printf '### CH Blender candidate result\n\n```json\n%s\n```\n' "$result" >> "$GITHUB_STEP_SUMMARY"

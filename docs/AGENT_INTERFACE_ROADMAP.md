@@ -9,7 +9,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Render e armazenamento aprovados; recuperação entre execuções pendente |
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo e calibração Terrania aprovados — CI 47551031155 |
-| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Auditoria pós-render V1 implementada; CI pendente |
+| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Auditoria pós-render real aprovada; preflight integrado, validação real pendente |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
 
@@ -50,3 +50,7 @@ Run 47550380495: 24 renderizados, 0 recuperados, 77.943 s, 549.02 MiB RSS, 16903
 ## Auditoria visual V1
 
 Calibração real: run 47551031155, 18/18, 20.442 s, 460.46 MiB RSS, artefato 15945692644. Segunda tentativa de cache 47550778478 passou com fingerprint diferente, 0 recuperados; sem prova de hit entre hosts. Auditoria visual lê PNG e receita, mede silhueta alfa >=128 em unidades do jogo, deslocamento relativo ao pivô, contraste de luma codificada, transições de caminhada e preparo com RGB premultiplicado. Limiares iniciais 1.5% e 25 níveis de luma são avisos de revisão, não portões artísticos universais. Workflow de avaliação usa dois artefatos reais existentes, sem novo render. Comparação com painter antigo, preflight geométrico e incorporação ao bake permanecem pendentes.
+
+## Preflight geométrico V1
+
+CI anterior 47551864537 verde; auditoria real 47551864404 aprovada. Caranguejo 80/80/47.33 unidades de largura; serpente 61.33/61.33/67.33; nenhum aviso heurístico, revisão artística ainda necessária. Novo executor avalia os vértices de meshes/curvas das 24 poses, usando câmera ortográfica e margem de 2px na resolução de render, em container separado antes de Cycles. Rejeita geometria vazia/não finita, clipping, instâncias não suportadas e divergências de modificadores. Limites não garantem equivalência de visibilidade de materiais, deslocamento de shader, efeitos ou qualidade artística. Relatórios geométrico e visual pós-render integram evidência de pacote com hashes. Validação de pixels continua obrigatória. Mudança no executor invalida cache anterior por fingerprint, sem afrouxar proteção. CI unitário e render real pendentes.

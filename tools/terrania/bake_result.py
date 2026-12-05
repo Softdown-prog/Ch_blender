@@ -18,6 +18,7 @@ STAGES = (
     ("image", "CH_BAKE_IMAGE"),
     ("host", "CH_BAKE_HOST_CAPACITY"),
     ("fingerprint", "CH_BAKE_CACHE_FINGERPRINT"),
+    ("preflight", "CH_BAKE_GEOMETRY"),
     ("render", "CH_BAKE_RENDER"),
     ("verify", "CH_BAKE_INTEGRITY"),
     ("references", "CH_BAKE_REFERENCES"),
@@ -92,6 +93,19 @@ def verify(root, expected_job=None, expected_asset=None):
         require(checkpoint == {"contract": "CH_TERRANIA_FRAME_CACHE_V1", "fingerprint": cache["fingerprint"],
                                "frames": report["frameSha256"]}, "Checkpoint does not match report")
         files.append(record(root, "checkpoint.json"))
+    if "reviewEvidence" in report:
+        review = report["reviewEvidence"]
+        for name, key in (("geometry-preflight.json","geometrySha256"),("visual-audit.json","visualSha256")):
+            require(isinstance(review[key], str) and SHA.fullmatch(review[key]), "Invalid review hash")
+            files.append(record(root,name,review[key]))
+        geometry = read_json(root,"geometry-preflight.json")
+        visual = read_json(root,"visual-audit.json")
+        require(geometry["contract"] == "CH_TERRANIA_GEOMETRY_PREFLIGHT_V1" and geometry["status"]=="pass"
+                and geometry["assetId"]==asset and set(geometry["poses"])=={x.split("/")[1] for x in FRAMES}
+                and geometry["promotion"]=="candidate-not-approved", "Invalid geometry evidence")
+        require(visual["contract"]=="CH_TERRANIA_VISUAL_AUDIT_V1" and visual["assetId"]==asset
+                and visual["sheet"]["sha256"]==sheet["sha256"] and visual["status"]=="review-required"
+                and visual["promotion"]=="candidate-not-approved", "Invalid visual evidence")
     return {"contract": MANIFEST, "jobId": job, "assetId": asset, "kitCommit": kit,
             "image": image, "promotion": "candidate-not-approved", "files": files}
 
@@ -125,6 +139,8 @@ def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asse
                       promotion="candidate-not-approved")
         if "cache" in report:
             result["cache"] = report["cache"]
+        if "reviewEvidence" in report:
+            result["review"] = {"geometryPoses":24,"visualWarnings":len(read_json(root,"visual-audit.json")["flags"]),"status":"review-required"}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         result.update(stage="verify", code="CH_BAKE_INTEGRITY", message=str(exc)[:200])
     return result
