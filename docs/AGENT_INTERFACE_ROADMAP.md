@@ -54,3 +54,7 @@ Calibração real: run 47551031155, 18/18, 20.442 s, 460.46 MiB RSS, artefato 15
 ## Preflight geométrico V1
 
 CI anterior 47551864537 verde; auditoria real 47551864404 aprovada. Caranguejo 80/80/47.33 unidades de largura; serpente 61.33/61.33/67.33; nenhum aviso heurístico, revisão artística ainda necessária. Novo executor avalia os vértices de meshes/curvas das 24 poses, usando câmera ortográfica e margem de 2px na resolução de render, em container separado antes de Cycles. Rejeita geometria vazia/não finita, clipping, instâncias não suportadas e divergências de modificadores. Limites não garantem equivalência de visibilidade de materiais, deslocamento de shader, efeitos ou qualidade artística. Relatórios geométrico e visual pós-render integram evidência de pacote com hashes. Validação de pixels continua obrigatória. Mudança no executor invalida cache anterior por fingerprint, sem afrouxar proteção. CI unitário e render real pendentes.
+
+## Regressão de preflight
+
+Run 47552670687 bloqueou antes do Cycles por instância avaliada na primeira pose. Correção: projetar cada instância em sua matriz world própria, incluindo suas bordas na mesma validação; não desabilitar a margem. Nova execução real requisitada. O cache continua estrito.

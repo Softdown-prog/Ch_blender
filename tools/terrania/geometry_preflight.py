@@ -24,9 +24,12 @@ def camera_points(scene):
         raise ValueError("Expected orthographic camera")
     inverse = camera.matrix_world.normalized().inverted()
     for instance in deps.object_instances:
-        if instance.is_instance:
-            raise ValueError("Instanced geometry unsupported by preflight V1")
+        # depsgraph yields ordinary and instanced evaluated objects. Include each
+        # visible instance at its own world transform, not its source transform.
         obj = instance.object
+        world = instance.matrix_world.copy()
+        if instance.is_instance and instance.parent is not None and instance.parent.original.hide_render:
+            continue
         if obj.hide_render or obj.original.hide_render or obj.type in {"EMPTY","LIGHT","CAMERA"}:
             continue
         if obj.type not in {"MESH","CURVE","SURFACE","FONT"}:
@@ -42,7 +45,7 @@ def camera_points(scene):
         if mesh is None:
             raise ValueError(f"Cannot evaluate geometry: {obj.name}")
         try:
-            transform = inverse @ instance.matrix_world
+            transform = inverse @ world
             for vertex in mesh.vertices:
                 yield transform @ vertex.co
         finally:
