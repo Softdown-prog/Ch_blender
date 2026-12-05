@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a validated CH Blender image every fifteen minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Unit=ch-blender-render-update.service
+
+[Install]
+WantedBy=timers.target

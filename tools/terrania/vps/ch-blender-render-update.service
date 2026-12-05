@@ -1,0 +1,15 @@
+[Unit]
+Description=Update stopped CH Blender worker from a successful GitHub main build
+After=network-online.target docker.service
+Wants=network-online.target
+ConditionPathExists=/usr/local/libexec/ch-blender-render-update.py
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/libexec/ch-blender-render-update.py
+TimeoutStartSec=8min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full

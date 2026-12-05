@@ -43,3 +43,14 @@ Validação local adicional: 10 testes de admissão e verificação de resultado
 O [run 47535772093](https://github.com/Softdown-prog/Ch_blender/actions/runs/47535772093) do commit `a5c4ee8a3ac1ec3427eda401ce689b48aa4e1cf0` concluiu todos os passos, incluindo dez testes, build, Compose, render e validação. Resultado transcrito dos logs em `evidence/hosted-probe-47535772093.json`: 2,576 s, RSS máximo do processo 648,74 MiB e pico de cgroup 364773376 bytes (~347,88 MiB). São métricas distintas, não uma estimativa de consumo total da VPS. Sem OOM; esfera sintética em 8 samples, não criatura em 64. Imagem base agora fixada no digest observado nesse build; dependências transitivas continuam sem lock completo.
 
 O workflow passa a publicar **somente** a imagem efetivamente executada e validada, no pacote separado `ghcr.io/softdown-prog/ch_blender-terrania-probe` (tag sha-commit). Na branch de homologação e na main, o workflow publica a imagem testada com tag sha-commit, sem tag flutuante. A autenticação usa o GITHUB_TOKEN de Actions, sem credenciais da VPS. Uma alteração no GitHub ainda não atualiza o container na VPS. O manifest é verificado por digest e `image.json` registra digest, SHA e ID da imagem testada. Não alterar visibilidade do pacote. A publicação da nova revisão ainda depende de CI e permissão GHCR; não reutilizar o digest de uma revisão anterior. O pacote não é uma aplicação HTTP nem está preparado para o fluxo de releases do Painel. A importação e execução one-shot no Painel permanecem pendentes; não publicar revisão por engano. Nenhuma implantação ou alteração da VPS.
+
+## Atualização restrita do worker sob demanda
+
+O timer local é opcional: não abre porta nem precisa dar acesso Docker ou Shell ao GitHub.
+A consulta só aceita a revisão atual da main após a etapa de publicar por digest concluir
+com sucesso no workflow autorizado. O atualizador confere pacote, SHA e digest, não inicia
+render, não interrompe um job e preserva o mesmo volume de trabalhos e um container anterior
+para recuperação. Se a main avançar sem disparar o workflow, rode o workflow manualmente nessa
+revisão; o worker não troca para uma imagem sem evidência. A instalação do timer é uma ação
+administrativa explícita; o CI não instala serviço no host. A validação local do código não prova
+que o acesso público ao GHCR ou ao GitHub está disponível na VPS.
