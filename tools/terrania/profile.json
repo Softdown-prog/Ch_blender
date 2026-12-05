@@ -1,0 +1,52 @@
+{
+  "contract": "CH_TERRANIA_PROFILE_V1",
+  "status": "candidate",
+  "game": "Terrania",
+  "runtime": {
+    "tilePixels": 32,
+    "axes": {
+      "east": "+x",
+      "south": "+y"
+    },
+    "renderer": "Canvas2D",
+    "anchor": "ground-origin",
+    "shadow": "runtime",
+    "maxAtlasSide": 2048,
+    "maxDecodedBytes": 16777216
+  },
+  "studio": {
+    "baseline": "CH_TYCOON_STUDIO_V1",
+    "camera": "calibrate-against-terrania-reference",
+    "projection": "orthographic",
+    "transparent": true,
+    "format": "RGBA"
+  },
+  "directions": [
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+    "north",
+    "northeast",
+    "east",
+    "southeast"
+  ],
+  "clips": {
+    "idle": {
+      "loop": true
+    },
+    "walk": {
+      "loop": true
+    },
+    "attack": {
+      "loop": false
+    },
+    "hurt": {
+      "loop": false
+    },
+    "death": {
+      "loop": false
+    }
+  },
+  "promotion": "explicit-visual-review-and-runtime-validation"
+}
