@@ -35,3 +35,5 @@ The workflow:
 The existing `.github/actions/setup-ch-blender` action remains for Linux compatibility. It is intentionally not used by the Windows self-hosted workflow because it downloads a Linux Blender build and uses Linux system dependencies.
 
 Heavy rendering therefore runs on the registered Windows PC rather than on a GitHub-hosted compute runner.
+
+The hosted selection step now skips Windows entirely when there are no new or changed jobs. The active queue is recursive by category; old flat job paths can be resolved for explicit requests.

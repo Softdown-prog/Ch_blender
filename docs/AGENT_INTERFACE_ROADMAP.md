@@ -10,7 +10,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Render e armazenamento aprovados; recuperação entre execuções pendente |
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo e calibração Terrania aprovados — CI 47551031155 |
 | P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Auditoria pós-render real aprovada; preflight integrado, validação real pendente |
-| P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
+| P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Migrados 351 jobs; CI a confirmar |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
 
 ## Contrato da descoberta
@@ -58,3 +58,7 @@ CI anterior 47551864537 verde; auditoria real 47551864404 aprovada. Caranguejo 8
 ## Regressão de preflight
 
 Run 47552670687 bloqueou antes do Cycles por instância avaliada na primeira pose. Correção: projetar cada instância em sua matriz world própria, incluindo suas bordas na mesma validação; não desabilitar a margem. Nova execução real requisitada. O cache continua estrito.
+
+## Organização de jobs V1
+
+351 jobs ativos movidos sem modificar blobs, por categoria do nome. Maior categoria coaster: 109 jobs. Descoberta recursiva na CLI, pool e testes. Planner Linux usa Git trees para distinguir conteúdo novo/editado de realocação byte-idêntica; Windows não é solicitado se seleção vazia. Caminhos flat legados resolvidos pela CLI/pool para nome único. Histórico retired_jobs e jobs_ground intactos. Testes com repositório Git temporário e inventário real. Sem execução de fila histórica. Teste Windows real ainda depende do runner.

@@ -52,7 +52,7 @@ The stable machine interface is:
 - agent rules: `tools/ch_blender/AGENTS.md`
 - shared GitHub setup/cache: `.github/actions/setup-ch-blender/action.yml`
 - generic queue worker: `.github/workflows/ch-blender-agent-worker.yml`
-- queued jobs: `tools/ch_blender/jobs/*.job.json`
+- queued jobs: `tools/ch_blender/jobs/**/*.job.json`
 
 Agents should communicate with CH Blender through versioned JSON jobs and JSON reports. Prompts are not part of the execution contract.
 

@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
+from job_discovery import discover, resolve_job_path
 from agent_worker import (
     EXIT,
     REPO_ROOT,
@@ -246,7 +247,7 @@ def run_pool(
 
 def _collect_jobs(args: argparse.Namespace) -> list[Path]:
     if args.job:
-        return [_repo_path(item, must_exist=True) for item in args.job]
+        return [_repo_path(resolve_job_path(REPO_ROOT,item), must_exist=True) for item in args.job]
     if args.jobs_file:
         list_path = Path(args.jobs_file).expanduser().resolve()
         if not list_path.is_file():
@@ -255,12 +256,12 @@ def _collect_jobs(args: argparse.Namespace) -> list[Path]:
         for raw in list_path.read_text(encoding="utf-8").splitlines():
             value = raw.strip()
             if value and not value.startswith("#"):
-                jobs.append(_repo_path(value, must_exist=True))
+                jobs.append(_repo_path(resolve_job_path(REPO_ROOT,value), must_exist=True))
         return jobs
     root = _repo_path(args.dir, must_exist=True)
     if not root.is_dir():
         raise WorkerError("JOB_INVALID", "--dir must be a directory", {"path": _display(root)})
-    return sorted(root.glob("*.job.json"))
+    return discover(root)
 
 
 def parser() -> argparse.ArgumentParser:

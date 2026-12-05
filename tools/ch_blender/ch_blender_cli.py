@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from agent_capabilities import capabilities, CapabilityError, CONTRACT as CAPABILITIES_CONTRACT
+from job_discovery import discover, resolve_job_path
 
 from agent_worker import (
     EXIT,
@@ -131,7 +132,7 @@ def _resolve_path(value: str | None) -> Path | None:
 
 
 def cmd_run_job(args: argparse.Namespace) -> int:
-    job_path = _resolve_path(args.job)
+    job_path = resolve_job_path(REPO_ROOT, args.job)
     report_path = _resolve_path(args.report)
     try:
         validate_job(job_path)
@@ -155,10 +156,10 @@ def _display_path(path: Path) -> str:
 def cmd_validate_jobs(args: argparse.Namespace) -> int:
     """Validate many jobs without Blender; every job is checked even if earlier ones fail."""
     if args.job:
-        paths = [_resolve_path(value) for value in args.job]
+        paths = [resolve_job_path(REPO_ROOT, value) for value in args.job]
     else:
         root = _resolve_path(args.dir)
-        paths = sorted(root.glob("*.job.json")) if root and root.is_dir() else []
+        paths = discover(root) if root and root.is_dir() else []
     report_path = _resolve_path(args.report)
     if not paths:
         emit({
@@ -197,7 +198,7 @@ def cmd_validate_jobs(args: argparse.Namespace) -> int:
 
 
 def cmd_validate_job(args: argparse.Namespace) -> int:
-    job_path = _resolve_path(args.job)
+    job_path = resolve_job_path(REPO_ROOT, args.job)
     report_path = _resolve_path(args.report)
     try:
         job = validate_job(job_path)
@@ -331,7 +332,7 @@ def parser() -> argparse.ArgumentParser:
 
     validate_many = sub.add_parser(
         "validate-jobs",
-        help="Check many jobs without Blender (default: every tools/ch_blender/jobs/*.job.json)",
+        help="Check many jobs without Blender (default: every tools/ch_blender/jobs/**/*.job.json)",
     )
     validate_many.add_argument("--job", action="append", default=None,
                                help="Job file to check; repeatable. Overrides --dir.")

@@ -1,0 +1,5 @@
+# CH Blender — active job catalog
+
+Jobs organized by the first filename component (asset category). Keep one JSON per request, globally unique filename, maximum 200 direct entries per directory. New requests go under `jobs/<category>/`. No historical jobs were re-created or re-approved by the relocation. `validate-jobs --dir tools/ch_blender/jobs` and pool directory discovery are recursive. Explicit `--job` old flat paths resolve a unique filename for backward compatibility; use real nested paths for direct filesystem consumers.
+
+GitHub Actions compares the before/after Git trees on a hosted Linux planner. Only new/edited content in the active queue selects Windows work; pure relocation of same filename and blob, deletions, and workflow-only changes do not. Missing base or duplicate filenames fail closed. Explicit workflow_dispatch can still request a single job or existing command. Do not use an unfiltered pool run for routine housekeeping. `retired_jobs` and `jobs_ground` remain independent.

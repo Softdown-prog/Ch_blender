@@ -29,8 +29,8 @@ Run explicit jobs:
 
 ```bash
 python tools/ch_blender/worker_pool.py \
-  --job tools/ch_blender/jobs/asset.a.proxy.job.json \
-  --job tools/ch_blender/jobs/asset.b.proxy.job.json \
+  --job tools/ch_blender/jobs/prop/asset.a.proxy.job.json \
+  --job tools/ch_blender/jobs/prop/asset.b.proxy.job.json \
   --workers 2
 ```
 
@@ -74,3 +74,5 @@ Parallel execution never bypasses explicit proxy approval or source fingerprint 
 This standalone repository uses `.github/workflows/ch-blender-windows.yml` and the locally validated Blender 4.2.3 backend. Manual dispatch can run the pool on the connected Windows runner without downloading Blender. The Legacy backend remains selected through the normal `CH_BLENDER_EXE`/`CH_BLENDER_BACKEND` resolution path.
 
 Keep the pool conservative on the Phenom runner. Increasing worker count can improve throughput for lightweight preflight/proxy jobs, but final Cycles renders may become memory- or CPU-bound.
+
+Directory discovery is recursive; GitHub planner excludes pure relocations. Prefer explicit `--job` paths over running all historical jobs.

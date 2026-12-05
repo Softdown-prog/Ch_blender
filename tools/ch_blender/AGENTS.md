@@ -15,9 +15,9 @@ Use:
 ```bash
 python tools/ch_blender/ch_blender_cli.py print-contract
 python tools/ch_blender/ch_blender_cli.py doctor
-python tools/ch_blender/ch_blender_cli.py validate-job --job tools/ch_blender/jobs/<id>.job.json
+python tools/ch_blender/ch_blender_cli.py validate-job --job tools/ch_blender/jobs/<category>/<id>.job.json
 python tools/ch_blender/ch_blender_cli.py validate-jobs [--job <path> ...] [--dir tools/ch_blender/jobs] [--report <path>]
-python tools/ch_blender/ch_blender_cli.py run-job --job tools/ch_blender/jobs/<id>.job.json --report out/ch_blender_agent/reports/<id>.report.json
+python tools/ch_blender/ch_blender_cli.py run-job --job tools/ch_blender/jobs/<category>/<id>.job.json --report out/ch_blender_agent/reports/<id>.report.json
 ```
 
 The CLI emits JSON. Treat JSON status and process exit code as the machine contract. Do not scrape prose from Blender logs to decide whether the operation succeeded.
@@ -166,10 +166,10 @@ The worker owns `--stage`, `--preflight-profile` and `--approval-proxy-sha`; do 
 For repository-driven execution, create a unique file:
 
 ```text
-tools/ch_blender/jobs/<unique-job-id>.job.json
+tools/ch_blender/jobs/<category>/<unique-job-id>.job.json
 ```
 
-A push to `main` of a direct `tools/ch_blender/jobs/*.job.json` triggers `.github/workflows/ch-blender-windows.yml` (self-hosted Windows). The workflow executes changed jobs and uploads `out/ch_blender_agent` as a review artifact.
+A push to `main` under `tools/ch_blender/jobs/` triggers `.github/workflows/ch-blender-windows.yml`. A hosted Linux selection step compares Git blobs: byte-identical relocation is not a new render. Windows runs only explicit or content-changed jobs and uploads `out/ch_blender_agent` as a review artifact.
 
 Do not reuse one global `active.job.json`: multiple ChatGPT/Claude/other agent sessions may be working concurrently. Unique immutable-ish job files reduce collisions and preserve provenance.
 
@@ -220,3 +220,5 @@ An agent should stop on a non-zero code, inspect the JSON `error.code`, make one
 ## Experimental Terrania candidate jobs (not canonical game sprites)
 
 Use the `terrania_actor` operation documented in [Terrania profile](../../docs/TERRANIA_PROFILE_V1.md). It has its own recipe, camera, preflight and proxy contracts; never label them as City Horizon contracts. Only preflight/proxy are enabled initially. Do not bypass the disabled final stage with an unguarded script. The calibration example lives outside the active queue and must not be presented as a production creature.
+
+Queue discovery is recursive, with unique filenames and at most 200 entries per directory. Historical flat paths still resolve through the CLI/worker pool when exactly one matching filename exists. Do not recreate relocated jobs in the old directory. See [queue guide](jobs/README.md).

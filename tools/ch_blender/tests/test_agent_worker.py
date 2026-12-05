@@ -33,7 +33,7 @@ class JobValidationTests(unittest.TestCase):
         return validate_job(self.job_path)
 
     def test_existing_repository_jobs(self):
-        paths = list((ROOT / "tools/ch_blender/jobs").glob("*.job.json"))
+        paths = list((ROOT / "tools/ch_blender/jobs").rglob("*.job.json"))
         paths += list((ROOT / "tools/ch_blender/jobs_ground").glob("*.ground.job.json"))
         self.assertGreater(len(paths), 50)
         for path in paths:

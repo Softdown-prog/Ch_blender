@@ -20,7 +20,8 @@
         "manifest": "tools/ch_blender/ch_blender_manifest.json",
         "guide": "tools/ch_blender/AGENTS.md",
         "studio": "tools/tycoon_photo_studio/studio_presets/ch_tycoon_studio_v1.json",
-        "workflow": ".github/workflows/ch-blender-windows.yml"
+        "workflow": ".github/workflows/ch-blender-windows.yml",
+        "queue": "tools/ch_blender/jobs/README.md"
       }
     },
     "terrania": {

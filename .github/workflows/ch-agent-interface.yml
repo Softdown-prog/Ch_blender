@@ -13,6 +13,10 @@ on:
       - 'tools/ch_blender/tests/test_agent_capabilities.py'
       - 'tools/ch_blender/tests/test_agent_worker.py'
       - 'tools/ch_blender/agent_worker.py'
+      - 'tools/ch_blender/job_discovery.py'
+      - 'tools/ch_blender/worker_pool.py'
+      - 'tools/ch_blender/tests/test_job_discovery.py'
+      - '.github/workflows/ch-blender-windows.yml'
       - 'tools/ch_blender/jobs/**'
       - 'tools/ch_blender/retired_jobs/**'
       - 'tools/terrania/bake_request.py'
@@ -51,6 +55,8 @@ jobs:
         run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_capabilities.py -v
       - name: Existing agent job contract regressions
         run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_worker.py -v
+      - name: Queue discovery and relocation regressions
+        run: python3 -m unittest discover -s tools/ch_blender/tests -p test_job_discovery.py -v
       - name: Canonical bake routing (no Blender)
         run: |
           python3 -m unittest discover -s tools/terrania -p test_bake_request.py -v
