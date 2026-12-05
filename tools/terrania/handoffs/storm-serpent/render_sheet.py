@@ -13,6 +13,7 @@ from PIL import Image
 from runtime_contract import check
 
 ASSET = 'storm-serpent'
+MODEL = '/src/storm_serpent.py'
 OUT = Path('/out')
 FRAMES = OUT / 'frames'
 FRAMES.mkdir()
@@ -46,8 +47,8 @@ def digest(path):
 
 def main():
     kit.stage = bounded_stage
-    sys.argv = [f'/src/{ASSET.replace(chr(45), chr(95))}.py', '--', str(FRAMES), str(RES), str(SAMPLES), 'all']
-    runpy.run_path('/src/coral_crab.py', run_name='__main__')
+    sys.argv = [MODEL, '--', str(FRAMES), str(RES), str(SAMPLES), 'all']
+    runpy.run_path(MODEL, run_name='__main__')
     views = ('front', 'back', 'side')
     expected = {f'{view}_{i}.png' for view in views for i in range(8)}
     if {p.name for p in FRAMES.iterdir()} != expected:
