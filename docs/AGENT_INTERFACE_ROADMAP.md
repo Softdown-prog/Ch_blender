@@ -8,8 +8,8 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Render e armazenamento aprovados; recuperação entre execuções pendente |
-| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo Terrania aprovado; calibração real V1 submetida |
-| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Pendente |
+| P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo e calibração Terrania aprovados — CI 47551031155 |
+| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Auditoria pós-render V1 implementada; CI pendente |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
 | P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
 
@@ -46,3 +46,7 @@ Run 47550380495: 24 renderizados, 0 recuperados, 77.943 s, 549.02 MiB RSS, 16903
 ## Calibração AgX V1
 
 18 esferas de geometria idêntica, kit fixado b14bdcd, bpy 5.3.0, CPU 2 threads, 240², 32 samples. Medição de RGB codificado nos pixels com alfa >=250 (mediana por canal e quantis de luminância codificada); não é transformação inversa de AgX. Folha comparativa e PNGs individuais, relatório com SHA256 e proveniência. Sem alterações no estúdio/receitas nem promoção. CI de extração e execução real pendentes. Calibração de materiais muito translúcidos pode exigir outra métrica; V1 rejeita amostras com poucos pixels opacos. City Horizon separado.
+
+## Auditoria visual V1
+
+Calibração real: run 47551031155, 18/18, 20.442 s, 460.46 MiB RSS, artefato 15945692644. Segunda tentativa de cache 47550778478 passou com fingerprint diferente, 0 recuperados; sem prova de hit entre hosts. Auditoria visual lê PNG e receita, mede silhueta alfa >=128 em unidades do jogo, deslocamento relativo ao pivô, contraste de luma codificada, transições de caminhada e preparo com RGB premultiplicado. Limiares iniciais 1.5% e 25 níveis de luma são avisos de revisão, não portões artísticos universais. Workflow de avaliação usa dois artefatos reais existentes, sem novo render. Comparação com painter antigo, preflight geométrico e incorporação ao bake permanecem pendentes.

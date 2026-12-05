@@ -1,0 +1,54 @@
+name: Terrania - visual audit of existing renders
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/terrania/visual_audit.py'
+      - 'tools/terrania/test_visual_audit.py'
+      - '.github/workflows/terrania-visual-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test visual metrics
+        run: |
+          python3 -m venv /tmp/ch-audit
+          /tmp/ch-audit/bin/pip install Pillow==13.0.0
+          /tmp/ch-audit/bin/python -m unittest discover -s tools/terrania -p test_visual_audit.py -v
+      - name: Retrieve known real artifacts (no rerender)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/audits
+          gh run download 47550380495 --repo Softdown-prog/Ch_blender --name coral-crab.cache-validation.001 --dir crab
+          gh run download 47545669786 --repo Softdown-prog/Ch_blender --name storm-serpent-directional-sheet --dir serpent
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for root, asset in [('crab','coral-crab'),('serpent','storm-serpent')]:
+              report=json.loads(Path(root,'report.json').read_text())
+              assert report['status']=='pass' and report['assetId']==asset
+              Path(root,'expected-sha.txt').write_text(report['sheet']['sha256'])
+          assert Path('crab/expected-sha.txt').read_text()=='542c4ce5236984278879c1d4e467ccb02ddd2462a5cfbf34d2c34f8464c4e27e'
+          PY
+      - name: Analyze real PNGs at game scale
+        run: |
+          set -euo pipefail
+          for pair in 'crab coral-crab' 'serpent storm-serpent'; do
+            read -r dir asset <<< "$pair"
+            /tmp/ch-audit/bin/python tools/terrania/visual_audit.py --sheet "$dir/$asset.png" --recipe "tools/terrania/handoffs/$asset/$asset.recipe.json" --expected-sha256 "$(cat "$dir/expected-sha.txt")" --out "out/audits/$asset.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terrania-visual-audit-v1
+          path: out/audits/
+          retention-days: 14

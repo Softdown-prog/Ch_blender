@@ -26,6 +26,8 @@ on:
       - 'tools/terrania/material_library.py'
       - 'tools/terrania/test_material_library.py'
       - 'tools/terrania/materials/**'
+      - 'tools/terrania/visual_audit.py'
+      - 'tools/terrania/test_visual_audit.py'
       - 'tools/terrania/calibration/**'
       - '.github/workflows/terrania-material-calibration.yml'
       - 'tools/terrania/handoffs/**'
@@ -63,6 +65,8 @@ jobs:
         run: |
           /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania/calibration -p test_measure_swatches.py -v
           python3 -m py_compile tools/terrania/calibration/render_swatches.py
+      - name: Visual audit metrics
+        run: /tmp/ch-cache-tests/bin/python -m unittest discover -s tools/terrania -p test_visual_audit.py -v
       - name: Compact capability report
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities
