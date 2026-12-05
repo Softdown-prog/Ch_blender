@@ -87,6 +87,10 @@ Validação local: 21 testes unitários dos módulos Terrania (4 novos de contra
 
 A main avançou para `fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5`. Registrada a divergência entre o perfil experimental CH e o kit oficial. Adicionado validador estrutural do runtime e proposta inicial de modelo/receita coral-crab em handoff separado. Quatro testes Python sintéticos passaram; nenhum render real. A integração da fila ao kit oficial e equivalência Blender 4.2.3/5.3.0 continuam pendentes. Manter final bloqueado e não modificar o Terrania.
 
+## Referência atualizada ao Terrania (2026-12-05)
+
+`runtimeCompatibility.sourceCommit` passou para `1d507e5650761572fdef0266e1ac237178ea3bce` (main do Terrania com o lote 2 do Norte aprovado pelo dono: Yeti Boreal, Mamute Blindado da Tundra, Urso Polar Rúnico e Lobo de Cristal Glacial, ADR 0227). O formato oficial não mudou (28°, folha 8x3). O kit ganhou `quad_legs()`, `trot_pose()` e os materiais `glow` e `crystal`; receitas novas em `scripts/sprites3d/recipes/` do Terrania. O pin do workflow `terrania-crab-preview.yml` (fcf46d2) foi mantido de propósito, para a prévia continuar reprodutível.
+
 ## Prova de capacidade da VPS
 
 Ver [prova isolada de capacidade](../tools/terrania/vps/README.md). Primeiro validar bpy 5.3.0/Cycles CPU/OIDN em 2 vCPUs e 1536 MiB, sem tocar no worker legado ou no Painel. Ainda não instalada nem executada; nenhuma promoção.
