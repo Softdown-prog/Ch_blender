@@ -1,7 +1,7 @@
 name: Terrania - CPU container capacity probe
 on:
   push:
-    branches: [feat/terrania-profile]
+    branches: [main, feat/terrania-profile]
     paths:
       - 'tools/terrania/vps/**'
       - '.github/workflows/terrania-cpu-probe.yml'
@@ -47,7 +47,7 @@ jobs:
           docker inspect ch-blender-terrania-probe --format '{{json .State}}' > out/terrania-vps-probe/state.json
           python3 tools/terrania/vps/verify_result.py out/terrania-vps-probe/render.log out/terrania-vps-probe/state.json | tee out/terrania-vps-probe/result.json
       - name: Publish only the tested candidate image by digest
-        if: github.ref == 'refs/heads/feat/terrania-profile' && github.repository == 'Softdown-prog/Ch_blender'
+        if: github.repository == 'Softdown-prog/Ch_blender' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/terrania-profile')
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
