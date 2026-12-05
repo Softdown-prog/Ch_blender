@@ -38,3 +38,16 @@ blender --background --factory-startup --python-exit-code 1 --python tools/terra
 ```
 
 Validação da entrega: quatro testes matemáticos locais passaram (Python 3.13). O probe Blender não foi executado; Blender e clone integral não estavam disponíveis no ambiente. Nenhum ativo foi aprovado. A referência consultada no Terrania foi a main `3847d572554e6fe0391f13b0031fce20b6b83ff2`, anterior à entrada dos novos monstros 3D. A elevação escolhida é experimental, não uma decisão estética definitiva.
+
+## Estúdio e materiais candidatos — fatia 03 (2026-12-05)
+
+O estúdio de atores do Terrania agora possui preset próprio (`studio.json`) e construtor (`studio.py`) que exige cena vazia. Não modifica o mundo, câmera, luzes ou materiais do City Horizon. As luzes ficam fixas enquanto o modelo deverá girar: principal quente (450 W, noroeste), preenchimento frio (140 W, sudeste), recorte suave (100 W, norte). Ambiente frio discreto, Cycles CPU, 24 amostras, seed fixa 17, denoising desligado para compatibilidade com o backend legado; valores experimentais, sujeitos a render real. Fundo RGBA, sem plano de chão: a sombra de contato continua no runtime.
+
+`material.py` cria materiais Principled BSDF novos por papel (pele, carapaça, pedra, metal, tecido), com cor linear RGB fornecida pela ficha de cada ativo. As cinco famílias fixam rugosidade/metalicidade candidatas; não são texturas completas nem substituem a identidade individual. O hash de configuração é determinístico e permite detectar mudanças na receita; não comprova que a cena não sofreu alterações posteriores. A etapa seguinte deverá verificar o estado real da cena e enquadramento durante todas as poses.
+
+```bash
+python -m unittest discover -s tools/terrania -p 'test_*.py' -v
+blender --background --factory-startup --python-exit-code 1 --python tools/terrania/probe_studio_blender.py
+```
+
+Validação local: 11 testes Python (3 atlas, 4 câmera, 4 estúdio) aprovados, usando cópia dos módulos anteriores e novos arquivos; nenhum Blender disponível neste ambiente. O probe de criação de cena e materiais foi escrito, mas não executado. Não houve render de criatura, aprovação estética, mudança no City Horizon, fila de produção ou importação no jogo. Referência da main do Terrania permanece `3847d572554e6fe0391f13b0031fce20b6b83ff2`, sem novos sprites 3D.

@@ -33,6 +33,14 @@
       },
       "groundDepthProjection": "foreshortened; actor-only, not a terrain tile projection",
       "probe": "tools/terrania/probe_camera_blender.py"
+    },
+    "lighting": {
+      "contract": "CH_TERRANIA_STUDIO_CANDIDATE_V1",
+      "status": "unapproved",
+      "preset": "tools/terrania/studio.json",
+      "module": "tools/terrania/studio.py",
+      "materials": "tools/terrania/material.py",
+      "probe": "tools/terrania/probe_studio_blender.py"
     }
   },
   "directions": [
