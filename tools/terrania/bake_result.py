@@ -17,6 +17,7 @@ STAGES = (
     ("prepare", "CH_BAKE_INPUT_PREPARE"),
     ("image", "CH_BAKE_IMAGE"),
     ("host", "CH_BAKE_HOST_CAPACITY"),
+    ("fingerprint", "CH_BAKE_CACHE_FINGERPRINT"),
     ("render", "CH_BAKE_RENDER"),
     ("verify", "CH_BAKE_INTEGRITY"),
     ("references", "CH_BAKE_REFERENCES"),
@@ -82,6 +83,15 @@ def verify(root, expected_job=None, expected_asset=None):
     files += [record(root, p, report["frameSha256"][p.split("/")[1]]) for p in sorted(FRAMES)]
     files += [record(root, p) for p in ("request.json", "report.json", "state.json",
                                        "kit-commit.txt", "image.txt", "inputs.sha256")]
+    if "cache" in report:
+        cache = report["cache"]
+        require(isinstance(cache["fingerprint"], str) and SHA.fullmatch(cache["fingerprint"])
+                and all(type(cache[k]) is int and 0 <= cache[k] <= 24 for k in ("reused", "rendered"))
+                and cache["reused"] + cache["rendered"] == 24, "Invalid cache counts")
+        checkpoint = read_json(root, "checkpoint.json")
+        require(checkpoint == {"contract": "CH_TERRANIA_FRAME_CACHE_V1", "fingerprint": cache["fingerprint"],
+                               "frames": report["frameSha256"]}, "Checkpoint does not match report")
+        files.append(record(root, "checkpoint.json"))
     return {"contract": MANIFEST, "jobId": job, "assetId": asset, "kitCommit": kit,
             "image": image, "promotion": "candidate-not-approved", "files": files}
 
@@ -113,6 +123,8 @@ def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asse
         result.update(status="pass", stage="complete", code="OK", sheet=manifest["files"][0],
                       frames=24, seconds=report["seconds"], artifact={"id": artifact_id, "url": artifact_url},
                       promotion="candidate-not-approved")
+        if "cache" in report:
+            result["cache"] = report["cache"]
     except (OSError, ValueError, KeyError, TypeError) as exc:
         result.update(stage="verify", code="CH_BAKE_INTEGRITY", message=str(exc)[:200])
     return result

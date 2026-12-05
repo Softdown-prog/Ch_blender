@@ -6,8 +6,8 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 |---|---|---|
 | P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Concluída — CI 47546910235 aprovado |
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
-| P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Implementado para Terrania; CI a confirmar |
-| P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Pendente |
+| P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Testes aprovados — CI 47549351445; execução real pendente |
+| P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Implementado para Terrania; testes e validação real pendentes |
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Pendente |
 | P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Pendente |
 | P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Pendente |
@@ -30,3 +30,7 @@ Um pedido explícito por job, [guia](../tools/terrania/BAKE.md). Substitui os do
 ## Evidência de regressão e transporte
 
 Run 47548266707: 24 quadros, 130.84 s, 659.7 MiB RSS, PNG 147547 bytes, SHA256 24d8c5a5015ff4e984bb947aa730ea95ea09fe4045765854ac0e79c7036b4794. Artefato 15944945457. A folha antiga publicada tem SHA diferente e 169034 bytes; equivalência binária NÃO demonstrada. Não promover nem substituir o arquivo no jogo sem nova revisão. O novo verificador de transporte compara hashes de todos os 24 quadros e da folha, registra manifesto de 31 arquivos, e o resumo final inclui o ID e URL do artefato somente após upload aprovado. Não verifica qualidade artística nem substitui o validador estrutural. O resumo de falha identifica a primeira etapa que não passou; OOM e timeout (124) quando o estado do container prova a causa. Execução interrompida antes da etapa final pode não produzir resumo. Transferência permanece por download de artefato, sem publicação automática em outro repo. City Horizon não foi alterado.
+
+## Checkpoints de render
+
+Cache por fingerprint estrito de inputs e ambiente CPU, checkpoints atômicos por quadro, restauração com hash e validação PNG, workflow sem disparar renders históricos. O loop preserva a ordem do kit oficial e atualiza todas as poses, pulando apenas render de pixels válidos. Resultados permanecem candidatos; cache parcial depende de salvamento no CI. Testes de PNG sintético não provam equivalência artística. Validação em render real e hit de cache ainda pendentes.

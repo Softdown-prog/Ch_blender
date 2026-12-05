@@ -41,7 +41,8 @@
         "workflow": ".github/workflows/terrania-sheet.yml",
         "request": "tools/terrania/bake_request.py",
         "runner": "tools/terrania/render_sheet.py",
-        "result": "tools/terrania/bake_result.py"
+        "result": "tools/terrania/bake_result.py",
+        "checkpoint": "tools/terrania/frame_cache.py"
       },
       "limitations": [
         "No canonical Terrania CLI job yet",

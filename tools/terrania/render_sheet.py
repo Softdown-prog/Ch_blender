@@ -1,6 +1,7 @@
 """Candidate 24-frame sheet: reuse the canonical model, studio and packer."""
 import argparse
 import hashlib
+import math
 import json
 import resource
 import runpy
@@ -13,6 +14,7 @@ import kit
 from PIL import Image
 from runtime_contract import check
 from bake_request import asset_names, read_recipe
+from frame_cache import Checkpoint, NAMES
 
 SRC = Path('/src')
 OUT = Path('/out')
@@ -35,6 +37,36 @@ def apply_canonical_stage():
     kit.stage = bounded_stage
 
 
+def install_checkpoint_loop(checkpoint):
+    # Keep the exact canonical pose order and view-layer updates, even for cached frames.
+    # Only skip the expensive render call for verified cached pixels.
+    if tuple(name for name, _ in kit.VIEWS) != ("front", "back", "side"):
+        raise ValueError("Canonical views changed")
+
+    def run(a, root, pose, frames=6):
+        if a.mode != "all" or frames != 6 or a.res != checkpoint.resolution:
+            raise ValueError("Unexpected canonical frame plan")
+        scene = kit.sc
+        scene.cycles.samples = a.samples
+        scene.render.resolution_x = scene.render.resolution_y = a.res
+        for name, yaw in kit.VIEWS:
+            root.rotation_euler.z = yaw
+            for f in range(frames + 2):
+                if f < frames:
+                    pose(2 * math.pi * f / frames, 0.0)
+                else:
+                    pose(0.0, .5 if f == frames else 1.0)
+                bpy.context.view_layer.update()
+                filename = f"{name}_{f}.png"
+                scene.render.filepath = str(checkpoint.output / "frames" / filename)
+                if not checkpoint.restore(filename):
+                    bpy.ops.render.render(write_still=True)
+                    checkpoint.record(filename)
+                    checkpoint.rendered += 1
+
+    kit.run = run
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -42,6 +74,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--asset', required=True)
+    parser.add_argument('--fingerprint', required=True)
     args = parser.parse_args()
     asset = args.asset
     model_name, recipe_name = asset_names(asset)
@@ -57,10 +90,14 @@ def main():
     frames.mkdir()
     started = time.monotonic()
     apply_canonical_stage()
+    checkpoint = Checkpoint(OUT, Path('/cache'), args.fingerprint, res)
+    install_checkpoint_loop(checkpoint)
     sys.argv = [str(model), '--', str(frames), str(res), str(samples), 'all']
     runpy.run_path(str(model), run_name='__main__')
     views = ('front', 'back', 'side')
-    expected = {f'{view}_{i}.png' for view in views for i in range(8)}
+    expected = set(NAMES)
+    if set(checkpoint.hashes) != expected or checkpoint.reused + checkpoint.rendered != 24:
+        raise ValueError('Incomplete checkpoint evidence')
     if {p.name for p in frames.iterdir()} != expected:
         raise ValueError('Expected exactly 24 canonical frames')
     bounds = {}
@@ -96,7 +133,7 @@ def main():
               'seconds':round(time.monotonic()-started,3),
               'processPeakRSSMiB':round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
               'cgroupPeakBytes':int(peak.read_text()) if peak.is_file() else None,
-              'promotion':'candidate-not-approved'}
+              'promotion':'candidate-not-approved', 'cache':{'fingerprint':args.fingerprint, 'reused':checkpoint.reused, 'rendered':checkpoint.rendered}}
     (OUT / 'report.json').write_text(json.dumps(report,indent=2)+'\n')
     summary = {k: v for k, v in report.items() if k not in ('frameSha256', 'frameBounds')}
     print('CH_CANDIDATE_SHEET '+json.dumps(summary,sort_keys=True,separators=(',', ':')),flush=True)

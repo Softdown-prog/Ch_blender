@@ -74,10 +74,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C canonical-terrania rev-parse HEAD)" = "$KIT_REF"
-          mkdir -p preview-src/recipes preview-src/studio out/candidate
+          mkdir -p preview-src/recipes preview-src/studio out/candidate out/frame-cache
           cp canonical-terrania/scripts/sprites3d/{kit,build_atlas}.py preview-src/
           cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json preview-src/studio/
-          cp tools/terrania/{runtime_contract,bake_request,render_sheet}.py preview-src/
+          cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache}.py preview-src/
           cp "$HANDOFF/$MODEL" preview-src/
           cp "$HANDOFF/$RECIPE" preview-src/recipes/
           chmod 0777 out/candidate
@@ -98,10 +98,28 @@ jobs:
       - name: Check host capacity
         id: host
         run: python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
+      - name: Compute exact cache fingerprint
+        id: fingerprint
+        env:
+          KIT_REF: ${{ steps.plan.outputs.kit_ref }}
+        run: |
+          set -euo pipefail
+          key=$(python3 tools/terrania/frame_cache.py fingerprint --src preview-src --image "$PROBE_IMAGE" --kit "$KIT_REF")
+          [[ "$key" =~ ^[0-9a-f]{64}$ ]]
+          printf 'key=%s\n' "$key" >> "$GITHUB_OUTPUT"
+      - name: Restore matching verified frame checkpoint
+        id: cache-restore
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: out/frame-cache
+          key: ch-terrania-frames-v1-${{ steps.fingerprint.outputs.key }}-complete
+          restore-keys: ch-terrania-frames-v1-${{ steps.fingerprint.outputs.key }}-partial-
       - name: Render selected candidate
         id: render
         env:
           ASSET: ${{ steps.plan.outputs.asset }}
+          FINGERPRINT: ${{ steps.fingerprint.outputs.key }}
         run: |
           set -euo pipefail
           set +e
@@ -111,7 +129,8 @@ jobs:
             --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
             --mount "type=bind,src=$PWD/preview-src,dst=/src,readonly" \
             --mount "type=bind,src=$PWD/out/candidate,dst=/out" \
-            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1200s python -u /src/render_sheet.py --asset "$ASSET" \
+            --mount "type=bind,src=$PWD/out/frame-cache,dst=/cache,readonly" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1200s python -u /src/render_sheet.py --asset "$ASSET" --fingerprint "$FINGERPRINT" \
             > out/candidate/render.log 2>&1
           rc=$?
           set -e
@@ -124,6 +143,30 @@ jobs:
           test -s "out/candidate/$ASSET.png"
           test "$(find out/candidate/frames -name '*.png' | wc -l)" -eq 24
           grep '^CH_CANDIDATE_SHEET ' out/candidate/render.log
+      - name: Export completed frame checkpoint
+        id: cache-export
+        if: always() && steps.fingerprint.outcome == 'success' && (steps.render.outcome == 'success' || steps.render.outcome == 'failure')
+        continue-on-error: true
+        env:
+          FINGERPRINT: ${{ steps.fingerprint.outputs.key }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          count=$(python3 tools/terrania/frame_cache.py export --source out/candidate --target out/frame-cache --key "$FINGERPRINT")
+          [[ "$count" =~ ^[0-9]+$ ]]
+          if [[ "$count" == 24 ]]; then
+            printf 'key=ch-terrania-frames-v1-%s-complete\n' "$FINGERPRINT" >> "$GITHUB_OUTPUT"
+          elif [[ "$count" -gt 0 ]]; then
+            printf 'key=ch-terrania-frames-v1-%s-partial-%s-%s\n' "$FINGERPRINT" "$RUN_ID" "$ATTEMPT" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save verified checkpoint
+        if: always() && steps.cache-export.outputs.key != '' && steps.cache-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: out/frame-cache
+          key: ${{ steps.cache-export.outputs.key }}
       - name: Verify candidate bytes and create transfer manifest
         id: verify
         env:
@@ -164,6 +207,7 @@ jobs:
           PREPARE: ${{ steps.prepare.outcome }}
           IMAGE: ${{ steps.image.outcome }}
           HOST: ${{ steps.host.outcome }}
+          FINGERPRINT_STATUS: ${{ steps.fingerprint.outcome }}
           RENDER: ${{ steps.render.outcome }}
           VERIFY: ${{ steps.verify.outcome }}
           REFERENCES: ${{ steps.references.outcome }}
@@ -173,7 +217,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           set -uo pipefail
-          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
+          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --fingerprint "$FINGERPRINT_STATUS" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
           rc=$?
           printf 'CH_BAKE_RESULT %s\n' "$result"
           printf '### CH Blender candidate result\n\n```json\n%s\n```\n' "$result" >> "$GITHUB_STEP_SUMMARY"

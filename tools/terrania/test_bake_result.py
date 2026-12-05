@@ -110,6 +110,19 @@ class BakeResultTests(unittest.TestCase):
         self.assertEqual(json.loads(run.stdout)["code"], "CH_BAKE_INTEGRITY")
         self.assertEqual(path.read_text(), "{}")
 
+    def test_checkpoint_manifest_and_counts(self):
+        self.report["cache"] = {"fingerprint": "a"*64, "rendered": 1, "reused": 23}
+        self.json("report.json", self.report)
+        self.json("checkpoint.json", {"contract": "CH_TERRANIA_FRAME_CACHE_V1", "fingerprint": "a"*64,
+                                      "frames": self.report["frameSha256"]})
+        manifest = verify(self.root)
+        self.assertEqual(len(manifest["files"]), 32)
+        self.json("artifact-manifest.json", manifest)
+        self.assertEqual(self.summary()["cache"]["reused"], 23)
+        self.report["cache"]["rendered"] = 2
+        self.json("report.json", self.report)
+        self.assertEqual(self.summary()["code"], "CH_BAKE_INTEGRITY")
+
     def test_host_rejection(self):
         self.outcomes["host"] = "failure"
         self.assertEqual(self.summary()["code"], "CH_BAKE_HOST_CAPACITY")
