@@ -86,3 +86,7 @@ Validação local: 21 testes unitários dos módulos Terrania (4 novos de contra
 ## Alinhamento ao Terrania real — fatia 06 (2026-12-05)
 
 A main avançou para `fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5`. Registrada a divergência entre o perfil experimental CH e o kit oficial. Adicionado validador estrutural do runtime e proposta inicial de modelo/receita coral-crab em handoff separado. Quatro testes Python sintéticos passaram; nenhum render real. A integração da fila ao kit oficial e equivalência Blender 4.2.3/5.3.0 continuam pendentes. Manter final bloqueado e não modificar o Terrania.
+
+## Prova de capacidade da VPS
+
+Ver [prova isolada de capacidade](../tools/terrania/vps/README.md). Primeiro validar bpy 5.3.0/Cycles CPU/OIDN em 2 vCPUs e 1536 MiB, sem tocar no worker legado ou no Painel. Ainda não instalada nem executada; nenhuma promoção.

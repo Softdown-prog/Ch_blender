@@ -1,0 +1,19 @@
+# Manual, one-shot capacity probe. No service ports, volumes or production networks.
+services:
+  ch-blender-worker:
+    image: ch-blender-terrania-probe:5.3.0
+    profiles: ["probe"]
+    container_name: ch-blender-terrania-probe
+    network_mode: none
+    init: true
+    read_only: true
+    user: "61110:61110"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 2.0
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m
+    restart: "no"
