@@ -1,5 +1,6 @@
 {
   "contract": "CH_BLENDER_INTERNAL_V1",
+  "agentProfileCatalog": "tools/ch_blender/agent_profiles.json",
   "productName": "CH Blender 4.2.3",
   "upstream": {
     "project": "Blender",

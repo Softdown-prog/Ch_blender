@@ -6,7 +6,7 @@ This directory is designed primarily for AI/code agents operating City Horizon t
 
 Agents must read `tools/ch_blender/ch_blender_manifest.json` before changing Blender integration. The repository contracts remain authoritative; do not encode a second copy of camera, studio, style, bake, footprint or direction rules inside an agent prompt.
 
-Frozen base: Blender `v4.2.3`.
+Frozen base for **City Horizon only**: Blender `v4.2.3`. For canonical Terrania, first use `capabilities --profile terrania` (bpy 5.3.0; separate workflows). The experimental `terrania_actor` operation is not compatible with game sheets.
 
 ## Stable CLI
 
@@ -22,7 +22,7 @@ python tools/ch_blender/ch_blender_cli.py run-job --job tools/ch_blender/jobs/<i
 
 The CLI emits JSON. Treat JSON status and process exit code as the machine contract. Do not scrape prose from Blender logs to decide whether the operation succeeded.
 
-Run `validate-job` before queuing a job. It checks the job contract, input files (including recipe/config/preset arguments), profile, output paths, stage and review fields without finding or launching Blender. Guarded jobs must provide exactly one `--output` value that resolves to the declared `outputDir`. This catches a common expensive mistake before rendering. The GitHub agent and ground workflows run this check before setting up Blender, and continue through all selected jobs if one render fails so each gets a report. They still fail the workflow if any job fails.
+Run `validate-job` before queuing a job. It checks the job contract, input files (including recipe/config/preset arguments), profile, output paths, stage and review fields without finding or launching Blender. Guarded jobs must provide exactly one `--output` value that resolves to the declared `outputDir`. This catches a common expensive mistake before rendering. The Windows workflow runs this check before setting up Blender, and continue through all selected jobs if one render fails so each gets a report. They still fail the workflow if any job fails.
 
 Binary resolution order:
 
@@ -169,13 +169,13 @@ For repository-driven execution, create a unique file:
 tools/ch_blender/jobs/<unique-job-id>.job.json
 ```
 
-A push of `*.job.json` triggers `.github/workflows/ch-blender-agent-worker.yml`. The workflow executes changed jobs and uploads `out/ch_blender_agent` as a review artifact.
+A push to `main` of a direct `tools/ch_blender/jobs/*.job.json` triggers `.github/workflows/ch-blender-windows.yml` (self-hosted Windows). The workflow executes changed jobs and uploads `out/ch_blender_agent` as a review artifact.
 
 Do not reuse one global `active.job.json`: multiple ChatGPT/Claude/other agent sessions may be working concurrently. Unique immutable-ish job files reduce collisions and preserve provenance.
 
 After an asset is approved, jobs may be retained for provenance or removed in a later housekeeping commit. Generated `out/` data is not committed by this contract. Invalid historical requests with deleted sources or invalid review records are preserved under `retired_jobs/`, with per-job reasons; never fabricate an approval to reactivate one.
 
-## Shared Blender cache
+## Shared Blender cache (4.2.3 City Horizon executable only)
 
 GitHub workflows should use:
 
@@ -190,7 +190,7 @@ Cache identity changes only when:
 - `upstream.tag` changes; or
 - `cache.revision` changes intentionally.
 
-Do not add independent Blender download/cache blocks to new workflows.
+Do not add independent 4.2.3 Blender download/cache blocks to new City Horizon workflows. The canonical Terrania container has a distinct image digest; never use this cache key for it.
 
 ## Determinism rules
 
@@ -217,6 +217,6 @@ The CLI exposes the exact map through `print-contract`. Stable categories includ
 
 An agent should stop on a non-zero code, inspect the JSON `error.code`, make one targeted correction, and rerun the same job contract rather than improvising a parallel pipeline.
 
-## Terrania candidate jobs (separate profile)
+## Experimental Terrania candidate jobs (not canonical game sprites)
 
 Use the `terrania_actor` operation documented in [Terrania profile](../../docs/TERRANIA_PROFILE_V1.md). It has its own recipe, camera, preflight and proxy contracts; never label them as City Horizon contracts. Only preflight/proxy are enabled initially. Do not bypass the disabled final stage with an unguarded script. The calibration example lives outside the active queue and must not be presented as a production creature.

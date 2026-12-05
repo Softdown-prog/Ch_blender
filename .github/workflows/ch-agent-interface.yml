@@ -1,0 +1,33 @@
+name: CH Blender - agent interface
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'docs/AGENT_INTERFACE_ROADMAP.md'
+      - 'tools/ch_blender/agent_profiles.json'
+      - 'tools/ch_blender/agent_capabilities.py'
+      - 'tools/ch_blender/ch_blender_cli.py'
+      - 'tools/ch_blender/ch_blender_manifest.json'
+      - 'tools/ch_blender/tests/test_agent_capabilities.py'
+      - '.github/workflows/ch-agent-interface.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test discovery and legacy CLI without Blender
+        run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_capabilities.py -v
+      - name: Existing agent job contract regressions
+        run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_worker.py -v
+      - name: Compact capability report
+        run: |
+          python3 tools/ch_blender/ch_blender_cli.py capabilities
+          python3 tools/ch_blender/ch_blender_cli.py capabilities --profile terrania

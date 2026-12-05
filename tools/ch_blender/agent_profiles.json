@@ -1,0 +1,66 @@
+{
+  "contract": "CH_AGENT_PROFILE_CATALOG_V1",
+  "profiles": {
+    "city-horizon": {
+      "status": "established-pipeline",
+      "blender": "4.2.3",
+      "execution": "cli-job / Windows runner",
+      "operations": [
+        "guarded_blender_script",
+        "canonical_bake",
+        "blender_script"
+      ],
+      "authoringPolicy": "guarded preflight -> SOUTH proxy -> explicit review -> final; other operations legacy",
+      "backends": [
+        "official_4_2_3",
+        "legacy_cpu_4_2_3"
+      ],
+      "authority": "local-manifest",
+      "paths": {
+        "manifest": "tools/ch_blender/ch_blender_manifest.json",
+        "guide": "tools/ch_blender/AGENTS.md",
+        "studio": "tools/tycoon_photo_studio/studio_presets/ch_tycoon_studio_v1.json",
+        "workflow": ".github/workflows/ch-blender-windows.yml"
+      }
+    },
+    "terrania": {
+      "status": "validated-candidate-bake",
+      "blender": "5.3.0",
+      "execution": "GitHub Actions / pinned GHCR image; VPS not installed",
+      "operations": [],
+      "authoringPolicy": "canonical game kit; candidate sheet, explicit visual and runtime review before promotion",
+      "authority": "Softdown-prog/Terrania",
+      "runtimeContractSource": "scripts/sprites3d/studio/terrania_creature_studio_v1.json",
+      "kitSource": "scripts/sprites3d/kit.py",
+      "paths": {
+        "guide": "docs/TERRANIA_PROFILE_V1.md",
+        "compatibility": "tools/terrania/profile.json",
+        "validator": "tools/terrania/runtime_contract.py",
+        "crabWorkflow": ".github/workflows/terrania-crab-sheet.yml",
+        "serpentWorkflow": ".github/workflows/terrania-serpent-sheet.yml",
+        "capacityWorkflow": ".github/workflows/terrania-cpu-probe.yml",
+        "vpsGuide": "tools/terrania/vps/README.md"
+      },
+      "limitations": [
+        "No canonical Terrania CLI job yet",
+        "No automatic game promotion",
+        "Read actual workflow for pinned kit/image"
+      ]
+    },
+    "terrania-experimental": {
+      "status": "experimental-not-runtime-compatible",
+      "blender": "4.2.3",
+      "execution": "cli-job (not live validated)",
+      "operations": [
+        "terrania_actor"
+      ],
+      "authoringPolicy": "preflight/proxy only; never use for game sheets",
+      "authority": "local-experimental-profile",
+      "paths": {
+        "profile": "tools/terrania/profile.json",
+        "example": "tools/terrania/examples/terrania.calibration.proxy.001.job.json",
+        "guide": "docs/TERRANIA_PROFILE_V1.md"
+      }
+    }
+  }
+}

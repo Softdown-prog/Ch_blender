@@ -2,6 +2,7 @@
 """Agent-first CLI for CH Blender.
 
 Stable machine-facing interface:
+  capabilities   discover a project profile without launching Blender
   doctor         validate the pinned Blender executable and repository contracts
   validate-job   validate one job without Blender or output files
   validate-jobs  validate many jobs (default: all queued jobs) and report every failure
@@ -17,6 +18,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+from agent_capabilities import capabilities, CapabilityError, CONTRACT as CAPABILITIES_CONTRACT
 
 from agent_worker import (
     EXIT,
@@ -80,6 +83,18 @@ def parametric_contract_summary() -> dict:
         "nativeAutodeskDynamicLink": data["sourceLink"]["nativeDynamicAutodeskLink"],
         "runtimeRepresentation": data["runtimeRepresentation"],
     }
+
+
+def cmd_capabilities(args: argparse.Namespace) -> int:
+    try:
+        payload = capabilities(REPO_ROOT, args.profile)
+        code = EXIT["OK"]
+    except (CapabilityError, OSError, ValueError, KeyError, TypeError) as exc:
+        payload = {"contract": CAPABILITIES_CONTRACT, "status": "error",
+                   "error": {"code": "PROFILE_INVALID", "message": str(exc)}}
+        code = EXIT["CONTRACT_MISMATCH"]
+    sys.stdout.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return code
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:
@@ -290,9 +305,13 @@ def cmd_cache_key(_: argparse.Namespace) -> int:
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(
         prog="ch-blender",
-        description="Deterministic City Horizon Blender interface for agents",
+        description="Deterministic CH Blender interface for agents",
     )
     sub = root.add_subparsers(dest="command", required=True)
+
+    discover = sub.add_parser("capabilities", help="Discover project-specific capabilities without Blender")
+    discover.add_argument("--profile", default=None)
+    discover.set_defaults(func=cmd_capabilities)
 
     doctor = sub.add_parser("doctor")
     doctor.add_argument("--blender", default=None)
