@@ -9,9 +9,10 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Render e armazenamento aprovados; recuperação entre execuções pendente |
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Catálogo e calibração Terrania aprovados — CI 47551031155 |
-| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Auditoria pós-render real aprovada; preflight integrado, validação real pendente |
-| P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Migrados 351 jobs; CI a confirmar |
-| P2 | Admissão e execução one-shot no Painel; homologação de versão; MCP restrito | Pendente |
+| P1 | Preflight das poses, qualidade de movimento, escala, revisão de cores | Preflight e auditoria real aprovados — CI 47553184378 |
+| P1 | Reorganização dos jobs históricos e descoberta recursiva sem disparar renders | Concluída — CI 47553496304; planner 47553496366 selecionou zero |
+| P2 | MCP restrito de consulta/validação | Implementado; CI de protocolo pendente |
+| P2 | Admissão e execução one-shot no Painel; homologação de versão | Pendente |
 
 ## Contrato da descoberta
 `CH_AGENT_CAPABILITIES_V1`: JSON compacto em uma linha, código de saída 0 para sucesso, 11 para catálogo/perfil inválido. Sem Blender, rede ou alterações em arquivos. Sem perfil, lista mínima; com perfil, caminhos e limites daquele pipeline. Catálogo versionado `CH_AGENT_PROFILE_CATALOG_V1`, apontado pelo manifesto anterior. Não substitui o manifesto de render, o kit do jogo ou o doctor. Não consulta status real de jobs, não executa nem promove assets. Os comandos legados mantêm formato.
@@ -62,3 +63,7 @@ Run 47552670687 bloqueou antes do Cycles por instância avaliada na primeira pos
 ## Organização de jobs V1
 
 351 jobs ativos movidos sem modificar blobs, por categoria do nome. Maior categoria coaster: 109 jobs. Descoberta recursiva na CLI, pool e testes. Planner Linux usa Git trees para distinguir conteúdo novo/editado de realocação byte-idêntica; Windows não é solicitado se seleção vazia. Caminhos flat legados resolvidos pela CLI/pool para nome único. Histórico retired_jobs e jobs_ground intactos. Testes com repositório Git temporário e inventário real. Sem execução de fila histórica. Teste Windows real ainda depende do runner.
+
+## MCP V1
+
+Servidor local stdio com SDK oficial mcp 1.30.0, sete ferramentas de consulta/validação. Reutiliza catálogo, biblioteca, contratos e auditoria existentes. Sem escrita, shell, render, rede ou deploy. Limite de 4096 bytes por resposta, PNG local com SHA esperado e receita atual; não confundir medição com aprovação ou proveniência histórica. Teste real de protocolo com cliente SDK e PNG sintético. Instalação/configuração por cliente ainda necessária; dependências transitivas sem lock por hash. Sem alteração da VPS ou dos jogos.

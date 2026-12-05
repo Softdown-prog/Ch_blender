@@ -11,3 +11,5 @@ python tools/ch_blender/ch_blender_cli.py capabilities --profile terrania
 ```
 
 O catálogo distingue pipelines reais e experimentais. O comando não executa jobs nem verifica a saúde do host. Consulte [plano de evolução](docs/AGENT_INTERFACE_ROADMAP.md) para pendências.
+
+Interface MCP local opcional: [configuração e ferramentas](tools/ch_blender/mcp/README.md).

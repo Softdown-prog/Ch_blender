@@ -14,6 +14,7 @@ on:
       - 'tools/ch_blender/tests/test_agent_worker.py'
       - 'tools/ch_blender/agent_worker.py'
       - 'tools/ch_blender/job_discovery.py'
+      - 'tools/ch_blender/mcp/**'
       - 'tools/ch_blender/worker_pool.py'
       - 'tools/ch_blender/tests/test_job_discovery.py'
       - '.github/workflows/ch-blender-windows.yml'
@@ -46,7 +47,7 @@ permissions:
 jobs:
   discovery:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,6 +81,11 @@ jobs:
         run: |
           python3 -m unittest discover -s tools/terrania -p test_geometry_contract.py -v
           python3 -m py_compile tools/terrania/geometry_preflight.py
+      - name: MCP stdio client/server and read-only boundary
+        run: |
+          python3 -m venv /tmp/ch-mcp-tests
+          /tmp/ch-mcp-tests/bin/pip install -r tools/ch_blender/mcp/requirements.txt
+          /tmp/ch-mcp-tests/bin/python -m unittest discover -s tools/ch_blender/mcp -p test_mcp.py -v
       - name: Compact capability report
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities

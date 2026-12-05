@@ -10,3 +10,5 @@ Comece aqui, independentemente do modelo de IA. Não leia todos os jobs ou todos
 6. Trabalhe em microtarefas e respeite a autorização de branch/deploy, sem sobrescrever mudanças de outros agentes. Não agrupe assets nem execute a fila histórica toda por engano.
 
 A descoberta declara capacidades do checkout, não saúde do runner nem disponibilidade da VPS. O manifesto antigo permanece compatível. Não instale ou publique automaticamente.
+
+MCP local opcional e somente leitura: [guia](tools/ch_blender/mcp/README.md). Use os sete comandos especializados quando o cliente estiver configurado; caso contrário, CLI/GitHub continuam válidos. Não habilite HTTP nem execução remota a partir desta V1.
