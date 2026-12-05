@@ -93,7 +93,7 @@
   },
   "runtimeCompatibility": {
     "authority": "Softdown-prog/Terrania",
-    "sourceCommit": "fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5",
+    "sourceCommit": "1d507e5650761572fdef0266e1ac237178ea3bce",
     "studio": "TERRANIA_CREATURE_STUDIO_V1",
     "elevationDegrees": 28,
     "views": [
