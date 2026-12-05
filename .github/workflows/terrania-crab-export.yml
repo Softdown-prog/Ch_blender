@@ -1,0 +1,38 @@
+name: Terrania - export verified coral crab asset
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/terrania-crab-export.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Recover reviewed PNG from successful render
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh run download 47539061672 --repo Softdown-prog/Ch_blender --name coral-crab-directional-sheet --dir render
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          data = Path('render/coral-crab.png').read_bytes()
+          report = json.loads(Path('render/report.json').read_text())
+          expected = '542c4ce5236984278879c1d4e467ccb02ddd2462a5cfbf34d2c34f8464c4e27e'
+          assert hashlib.sha256(data).hexdigest() == expected
+          assert report['status'] == 'pass' and report['sheet']['sha256'] == expected
+          assert len(data) == 169034
+          # This is a public game art candidate, not credentials or runtime data.
+          # Chunk output so the connector can recover the exact binary, not a redrawn sprite.
+          encoded = base64.b64encode(data).decode('ascii')
+          for i in range(0, len(encoded), 4096):
+              print(f'CH_SPRITE_B64 {i//4096:03d} {encoded[i:i+4096]}')
+          print('CH_SPRITE_SHA256 ' + expected)
+          PY
