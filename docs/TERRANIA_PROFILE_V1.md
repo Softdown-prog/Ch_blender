@@ -51,3 +51,19 @@ blender --background --factory-startup --python-exit-code 1 --python tools/terra
 ```
 
 Validação local: 11 testes Python (3 atlas, 4 câmera, 4 estúdio) aprovados, usando cópia dos módulos anteriores e novos arquivos; nenhum Blender disponível neste ambiente. O probe de criação de cena e materiais foi escrito, mas não executado. Não houve render de criatura, aprovação estética, mudança no City Horizon, fila de produção ou importação no jogo. Referência da main do Terrania permanece `3847d572554e6fe0391f13b0031fce20b6b83ff2`, sem novos sprites 3D.
+
+## Preflight de geometria e animação — fatia 04 (2026-12-05)
+
+O gate puro `geometry_gate.py` verifica a sequência completa (oito direções × 1 a 32 quadros), geometria não vazia, limites finitos, margem mínima de 2 px, pivô estável (tolerância 0,01 px), ausência de vértices abaixo do chão além de 0,05 unidade e papéis semânticos obrigatórios declarados por ativo. Contato com o chão é opcional para criaturas aéreas; papéis de malha são propriedades `terrania.role` do objeto (não confundir com papéis de material). O relatório identifica a direção e o índice do quadro com falha, sem aprovar arte.
+
+O adaptador `blender_gate.py` mede a geometria avaliada de malhas descendentes de uma raiz EMPTY sem pai, na cena dedicada, em cada quadro solicitado. Assume modelo base olhando para -Y; gira a raiz em passos de -45° para a ordem do perfil. As animações de pose ficam nos descendentes; sem root motion. Compara projeção real da câmera com quatro pontos de referência matemática, rejeita malha vazia, geometria fora da profundidade da câmera, mudanças de resolução/alpha/pivô e objetos renderizáveis fora da raiz. Não renderiza PNGs. É conservador: instâncias e tipos não-mesh precisam ser convertidos antes da validação; modificadores com visibilidade divergente entre viewport e render são rejeitados. A malha avaliada em viewport ainda pode diferir do render (por exemplo subdivisão com níveis diferentes). O gate não comprova ausência de interpenetração, continuidade artística, orientação semântica do modelo, iluminação sem deriva ou cobertura de quadros intermediários não amostrados. Essas verificações e a validação do Blender real ficam pendentes antes da integração na fila.
+
+Exemplo dentro do Blender, depois de construir cena e modelo:
+```python
+from blender_gate import preflight
+report = preflight(scene, root, spec, range(1, 9), required_roles=("body",), grounded=True)
+if report["status"] != "pass":
+    raise RuntimeError(report)
+```
+
+Testes locais: 17 aprovados (3 atlas, 4 câmera, 4 estúdio, 6 geometria), em Python 3.13. O adaptador foi compilado sintaticamente com py_compile, mas não executado em Blender; o ambiente não possui o executável. Não houve render, job enfileirado nem promoção. Os limiares são candidatos, sujeitos a avaliação visual. Nenhuma alteração nos contratos City Horizon.

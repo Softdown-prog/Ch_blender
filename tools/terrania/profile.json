@@ -70,5 +70,15 @@
       "loop": false
     }
   },
-  "promotion": "explicit-visual-review-and-runtime-validation"
+  "promotion": "explicit-visual-review-and-runtime-validation",
+  "preflight": {
+    "contract": "CH_TERRANIA_PREFLIGHT_V1",
+    "status": "candidate",
+    "validator": "tools/terrania/geometry_gate.py",
+    "blenderAdapter": "tools/terrania/blender_gate.py",
+    "marginPx": 2,
+    "pivotTolerancePx": 0.01,
+    "groundToleranceUnits": 0.05,
+    "maxFramesPerDirection": 32
+  }
 }
