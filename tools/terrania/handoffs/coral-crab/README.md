@@ -18,3 +18,7 @@ O validador `tools/terrania/runtime_contract.py` verifica compatibilidade estrut
 ## Folha direcional candidata
 
 A prévia de frente foi aceita como base pelo dono; não mudar o modelo neste bake. O workflow `.github/workflows/terrania-crab-sheet.yml` usa a imagem GHCR validada por digest, o mesmo kit, preset e empacotador do Terrania fixados em `fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5`, AgX explícito, 64 amostras, OIDN, duas threads, limite 1536 MiB. Renderiza 24 PNGs reais a 480 px, monta a folha a 160 px por célula (1280×480), verifica cada quadro e o orçamento do runtime, e testa diversidade mínima dos quadros. A folha fica em artefato do Actions, não em public/creatures. Inclui as quatro folhas de referência reais e suas receitas para comparar estilo e proporções. Nenhuma promoção, mudança no Terrania ou deploy da VPS; comparação com desenho antigo, captura real do jogo, ADR e registro continuam pendentes. O teste de diversidade não prova qualidade da animação.
+
+## Executor atual
+
+O workflow antigo acima é histórico; para novos bakes use [executor compartilhado](../../BAKE.md). O run 47539061672 e sua folha permanecem evidência histórica; a integração do caranguejo ao Terrania foi publicada no commit b14bdcd, CI 47541078010. Refinamento lateral pendente.

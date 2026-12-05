@@ -1,0 +1,141 @@
+name: Terrania - canonical candidate sprite bake
+on:
+  push:
+    branches: [main]
+    paths: ['tools/terrania/bake_jobs/*.job.json']
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Existing explicit bake request ID (without .job.json)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: terrania-canonical-bake
+  cancel-in-progress: false
+
+jobs:
+  sheet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+    steps:
+      - name: Checkout CH Blender
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Resolve and validate exactly one request
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          REQUESTED: ${{ inputs.job_id }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            job="$REQUESTED"
+          else
+            [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BEFORE^{commit}"
+            mapfile -t files < <(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'tools/terrania/bake_jobs/*.job.json')
+            if [[ ${#files[@]} -ne 1 ]]; then
+              echo "::error::CH_BAKE_REQUEST_COUNT: push exactly one new request; use manual dispatch for a retry"
+              exit 11
+            fi
+            job="$(basename "${files[0]}" .job.json)"
+            test "${files[0]}" = "tools/terrania/bake_jobs/$job.job.json"
+          fi
+          python3 tools/terrania/bake_request.py --job-id "$job" --github-output "$GITHUB_OUTPUT"
+      - name: Checkout pinned canonical Terrania kit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: ${{ steps.plan.outputs.kit_ref }}
+          path: canonical-terrania
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/sprites3d
+            public/creatures
+      - name: Prepare isolated source and output
+        env:
+          ASSET: ${{ steps.plan.outputs.asset }}
+          MODEL: ${{ steps.plan.outputs.model }}
+          RECIPE: ${{ steps.plan.outputs.recipe }}
+          HANDOFF: ${{ steps.plan.outputs.handoff }}
+          KIT_REF: ${{ steps.plan.outputs.kit_ref }}
+          JOB_ID: ${{ steps.plan.outputs.job_id }}
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical-terrania rev-parse HEAD)" = "$KIT_REF"
+          mkdir -p preview-src/recipes preview-src/studio out/candidate
+          cp canonical-terrania/scripts/sprites3d/{kit,build_atlas}.py preview-src/
+          cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json preview-src/studio/
+          cp tools/terrania/{runtime_contract,bake_request,render_sheet}.py preview-src/
+          cp "$HANDOFF/$MODEL" preview-src/
+          cp "$HANDOFF/$RECIPE" preview-src/recipes/
+          chmod 0777 out/candidate
+          sha256sum preview-src/*.py preview-src/studio/*.json preview-src/recipes/*.json > out/candidate/inputs.sha256
+          printf '%s\n' "$KIT_REF" > out/candidate/kit-commit.txt
+          printf '%s\n' "$PROBE_IMAGE" > out/candidate/image.txt
+          cp "tools/terrania/bake_jobs/$JOB_ID.job.json" out/candidate/request.json
+      - name: Pull previously tested image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Render selected candidate
+        env:
+          ASSET: ${{ steps.plan.outputs.asset }}
+        run: |
+          set -euo pipefail
+          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
+          set +e
+          docker run --name terrania-candidate --pull=never --init \
+            --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 \
+            --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD/preview-src,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/candidate,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1200s python -u /src/render_sheet.py --asset "$ASSET" \
+            > out/candidate/render.log 2>&1
+          rc=$?
+          set -e
+          docker inspect terrania-candidate --format '{{json .State}}' > out/candidate/state.json
+          if [[ "$rc" -ne 0 ]]; then
+            tail -n 30 out/candidate/render.log
+            exit "$rc"
+          fi
+          python3 -c 'import json; s=json.load(open("out/candidate/state.json")); assert s["ExitCode"]==0 and s["OOMKilled"] is False'
+          test -s "out/candidate/$ASSET.png"
+          test "$(find out/candidate/frames -name '*.png' | wc -l)" -eq 24
+          grep '^CH_CANDIDATE_SHEET ' out/candidate/render.log
+      - name: Save actual reference sprites if available
+        run: |
+          set -euo pipefail
+          mkdir -p out/candidate/reference
+          for kind in coral-crab ice-giant arctic-fox glacial-wolf; do
+            if [[ -f "canonical-terrania/public/creatures/$kind.png" && -f "canonical-terrania/scripts/sprites3d/recipes/$kind.recipe.json" ]]; then
+              cp "canonical-terrania/public/creatures/$kind.png" "canonical-terrania/scripts/sprites3d/recipes/$kind.recipe.json" out/candidate/reference/
+            fi
+          done
+      - name: Save render files and evidence
+        if: always() && steps.plan.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.plan.outputs.job_id }}
+          path: out/candidate/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Cleanup disposable render
+        if: always()
+        run: |
+          if docker inspect terrania-candidate >/dev/null 2>&1; then docker rm -f terrania-candidate; fi

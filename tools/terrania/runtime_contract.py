@@ -2,10 +2,7 @@
 import hashlib
 import math
 from pathlib import Path
-from PIL import Image
-
-
-def check(recipe, sheet):
+def validate_recipe(recipe):
     if recipe.get('contract') != 'TERRANIA_CREATURE_RECIPE_V1' or recipe.get('studioPreset') != 'TERRANIA_CREATURE_STUDIO_V1':
         raise ValueError('Wrong Terrania recipe/studio')
     reg = recipe['registry']
@@ -23,6 +20,12 @@ def check(recipe, sheet):
         raise ValueError('Invalid production resolution/samples')
     if abs(recipe['scale']['growth'] - cell / ppu / (box * 10)) >= .01:
         raise ValueError('Growth mismatch')
+    return reg
+
+
+def check(recipe, sheet):
+    from PIL import Image
+    cell = validate_recipe(recipe)['cell']
     path = Path(sheet)
     raw = path.read_bytes()
     if len(raw) > 250000:

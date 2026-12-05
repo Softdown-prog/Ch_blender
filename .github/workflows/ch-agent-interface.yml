@@ -15,6 +15,12 @@ on:
       - 'tools/ch_blender/agent_worker.py'
       - 'tools/ch_blender/jobs/**'
       - 'tools/ch_blender/retired_jobs/**'
+      - 'tools/terrania/bake_request.py'
+      - 'tools/terrania/render_sheet.py'
+      - 'tools/terrania/runtime_contract.py'
+      - 'tools/terrania/test_bake_request.py'
+      - 'tools/terrania/handoffs/**'
+      - '.github/workflows/terrania-sheet.yml'
       - '.github/workflows/ch-agent-interface.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +37,10 @@ jobs:
         run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_capabilities.py -v
       - name: Existing agent job contract regressions
         run: python3 -m unittest discover -s tools/ch_blender/tests -p test_agent_worker.py -v
+      - name: Canonical bake routing (no Blender)
+        run: |
+          python3 -m unittest discover -s tools/terrania -p test_bake_request.py -v
+          python3 -m py_compile tools/terrania/render_sheet.py tools/terrania/bake_request.py tools/terrania/runtime_contract.py
       - name: Compact capability report
         run: |
           python3 tools/ch_blender/ch_blender_cli.py capabilities

@@ -4,8 +4,8 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 
 | Prioridade | Entrega | Estado |
 |---|---|---|
-| P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Implementada nesta fatia; CI a confirmar |
-| P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Pendente |
+| P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Concluída — CI 47546910235 aprovado |
+| P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Implementado; validação real pendente |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Pendente |
 | P1 | Cache por inputs/digest e retomada por quadro, sem reutilizar aprovação inválida | Pendente |
 | P1 | Biblioteca de materiais por perfil, calibração AgX, referências reais | Pendente |
@@ -22,3 +22,7 @@ Unificar apenas o bake canônico de Terrania (caranguejo e serpente) por um entr
 ## Regression discovered by the first CI
 
 Run 47546704139: all six discovery tests passed. The existing queue test failed on 15 historical jobs with absent authoring scripts, confirmed absent at the audited base commit and unchanged in the discovery commit. The 15 jobs are preserved byte-for-byte under retired_jobs with reasons. Validator unchanged; active queue revalidation required. No render requested. Full recursive reorganization remains pending.
+
+## Executor compartilhado
+
+Um pedido explícito por job, [guia](../tools/terrania/BAKE.md). Substitui os dois workflows completos de espécie e seus runners duplicados. A prévia antiga do caranguejo permanece independente. Nenhuma mudança de modelo, estúdio, imagem ou aprovação. Sem render histórico automático; CI de roteamento separado. Relatório resumido em logs, detalhado em artefato, sem Base64 na execução genérica; recuperação/transferência de binários e códigos de erro completos continuam pendentes.
