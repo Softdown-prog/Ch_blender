@@ -7,7 +7,7 @@ on:
       - '.github/workflows/terrania-ipe-preview.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   packages: read
 concurrency:
   group: terrania-ipe-static-preview
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
@@ -64,3 +64,11 @@ jobs:
           path: out/ipe/
           retention-days: 14
           if-no-files-found: error
+      - name: Version the candidate PNG on this isolated art branch
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/terrania
+          cp out/ipe/ipe-amarelo-candidate.png artifacts/terrania/ipe-amarelo-3d.png
+          git add artifacts/terrania/ipe-amarelo-3d.png
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "art: versionar PNG candidato do ipê para integração isolada"
+          git push origin HEAD:art/terrania-ipe-amarelo-preview-20261206
