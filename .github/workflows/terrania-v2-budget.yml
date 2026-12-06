@@ -1,0 +1,50 @@
+name: Terrania - V2 browser sprite budget
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/terrania/browser_sprite_budget.mjs'
+      - '.github/workflows/terrania-v2-budget.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          path: game
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coral-crab.full-v2.001
+          run-id: 47587235687
+          github-token: ${{ github.token }}
+          path: candidate
+      - run: |
+          python3 tools/terrania/bake_result.py check --root candidate --job coral-crab.full-v2.001 --asset coral-crab
+          echo '2ae82546986b4142689561cca7c90a5b7162fe0c163f1ec2ed5f99679cc6b822  candidate/coral-crab.png' | sha256sum -c -
+          cp tools/terrania/browser_sprite_budget.mjs game/browser_sprite_budget.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - working-directory: game
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node browser_sprite_budget.mjs ../candidate/coral-crab.png out/v2-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: terrania-v2-browser-budget
+          path: game/out/v2-performance/
+          if-no-files-found: warn
+          retention-days: 14
