@@ -24,7 +24,26 @@ jobs:
   real-map:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - region: pilot
+            chunks: '0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0'
+          - region: center
+            chunks: '5,5 6,5 5,6 6,6 -10,12 -11,12 12,-10 13,-10'
+          - region: north
+            chunks: '20,-400 21,-400 -40,-450 -41,-450 100,-500 101,-500 -120,-550 -121,-550'
+          - region: south
+            chunks: '20,400 21,400 -40,450 -41,450 100,500 101,500 -120,550 -121,550'
+          - region: east
+            chunks: '400,20 401,20 450,-40 451,-40 500,100 501,100 550,-120 551,-120'
+          - region: west
+            chunks: '-400,20 -401,20 -450,-40 -451,-40 -500,100 -501,100 -550,-120 -551,-120'
     env:
+      CHUNKS: ${{ matrix.chunks }}
+      REGION: ${{ matrix.region }}
       PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -43,7 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out/procedural-test
-          node tools/procedural/sample-terrania.mts game 842136 0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0 > out/procedural-test/observations.json
+          read -r -a chunks <<< "$CHUNKS"
+          test "${#chunks[@]}" -eq 8
+          node tools/procedural/sample-terrania.mts game 842136 "${chunks[@]}" > out/procedural-test/observations.json
+          printf '%s\n' "$REGION" > out/procedural-test/region.txt
           python3 tools/procedural/planner.py out/procedural-test/observations.json > out/procedural-test/plan.json
           python3 -c 'import json; p=json.load(open("out/procedural-test/plan.json")); assert p["coverage"]["tiles"] == 2048; assert sum(a["instances"] for a in p["assets"] if "/ground:" in a["id"]) == 2048; print(json.dumps({k:p[k] for k in ("coverage","assets","unresolved")},indent=2))'
       - name: Capture original procedural painter
@@ -85,6 +107,7 @@ jobs:
             --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
             --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/visual_audit.py /out
       - name: Checkout exact new hero review assets
+        if: matrix.region == 'pilot'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
@@ -95,6 +118,7 @@ jobs:
             public/hero-sprites
             scripts/sprites3d/heroes
       - name: Compare new heroes on original and rendered terrain
+        if: matrix.region == 'pilot'
         run: |
           set -euo pipefail
           revision="$(git -C hero-review rev-parse HEAD)"
@@ -108,5 +132,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: procedural-real-map
+          name: procedural-real-map-${{ matrix.region }}
           path: out/procedural-test/
