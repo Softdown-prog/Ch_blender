@@ -73,7 +73,7 @@ for s in (-1,1):
     sphere(f'palm{s}',(s*.65,-.015,1.15),(.105,.083,.125),B,sub=3,parent=grip[s])
     for i in range(4):
         dx=(i-1.5)*.052
-        pts=[(s*.65+dx,-.025,1.13),(s*.65+dx,-.055,1.02),(s*.65+dx,-.12,1.06 if s==1 else .97)]
+        pts=[(s*.65+dx,-.025,1.13),(s*.65+dx,-.055,1.02),(s*.65+dx,-.12,1.06 if s==-1 else .97)]
         line(f'finger{s}_{i}',pts,.025,B,grip[s])
     line(f'thumb{s}',[(s*.65-s*.075,-.02,1.17),(s*.65-s*.13,-.08,1.10),(s*.65-s*.085,-.13,1.08)],.032,B,grip[s])
 
@@ -153,17 +153,17 @@ sphere('flowercenter',(-.39,-.30,3.22),(.035,.025,.035),G,sub=2,parent=head)
 for i in range(3):
     line(f'leaf{i}',[(-.36,-.18,3.23),(-.52-i*.06,-.15,3.30+i*.03),(-.60-i*.06,-.13,3.36+i*.03)],.035,A,head)
 
-# Curved cutlass, in anatomical right hand (+X when facing -Y).
-hand=grip[1]
-cyl('sabre_hilt',(.65,-.055,1.15),.047,.25,L,parent=hand,verts=12)
-line('sabre_guard',[(.51,-.05,1.28),(.76,-.05,1.28),(.82,-.05,1.16),(.77,-.05,1.02),(.65,-.05,1.02)],.042,G,hand)
-panel('sabre_blade',[(.59,-.055,1.29),(.71,-.055,1.29),(.80,-.055,1.67),
-    (.93,-.055,1.98),(1.11,-.055,2.24),(.87,-.055,2.12),(.72,-.055,1.91),
-    (.64,-.055,1.62)],S,hand,.065)
-line('sabre_edge',[(.71,-.065,1.31),(.80,-.065,1.67),(.93,-.065,1.98),(1.11,-.065,2.24)],.017,H,hand)
+# Curved cutlass, in anatomical right hand (-X when facing -Y).
+hand=grip[-1]
+cyl('sabre_hilt',(-.65,-.055,1.15),.047,.25,L,parent=hand,verts=12)
+line('sabre_guard',[(-.51,-.05,1.28),(-.76,-.05,1.28),(-.82,-.05,1.16),(-.77,-.05,1.02),(-.65,-.05,1.02)],.042,G,hand)
+panel('sabre_blade',[(-.59,-.055,1.29),(-.71,-.055,1.29),(-.80,-.055,1.67),
+    (-.93,-.055,1.98),(-1.11,-.055,2.24),(-.87,-.055,2.12),(-.72,-.055,1.91),
+    (-.64,-.055,1.62)],S,hand,.065)
+line('sabre_edge',[(-.71,-.065,1.31),(-.80,-.065,1.67),(-.93,-.065,1.98),(-1.11,-.065,2.24)],.017,H,hand)
 # Deterministic marine encrustations, asymmetric and attached to moving parts.
 for parent, x,y,z in [(shoulder[-1],-.54,-.10,2.22),(head,.46,-.11,3.20),
-                     (knee[1],.24,-.15,.43),(torso,.40,.26,.82),(hand,.82,-.10,1.81)]:
+                     (knee[1],.24,-.15,.43),(torso,.40,.26,.82),(hand,-.82,-.10,1.81)]:
     for i in range(4):
         dx=(i%2)*.075-.04; dz=(i//2)*.07
         sphere(f'barnacle_{parent.name}_{i}',(x+dx,y,z+dz),(.06,.046,.058),H,sub=2,parent=parent)
@@ -184,9 +184,9 @@ def pose(ph, wind=0.0):
         shoulder[s].rotation_euler=(-.30*step,0,-s*.14)
         elbow[s].rotation_euler=(-.20-max(0,step)*.22,0,0)
         grip[s].rotation_euler=(0,0,0)
-    shoulder[1].rotation_euler.x=-.29-.18*q-1.05*wind
-    elbow[1].rotation_euler.x=-.68+.32*wind
-    grip[1].rotation_euler.x=.30-(shoulder[1].rotation_euler.x+elbow[1].rotation_euler.x)-.75*wind
-    shoulder[-1].rotation_euler.x=-.15+.27*q+.15*wind
+    shoulder[-1].rotation_euler.x=-.29+.18*q-1.05*wind
+    elbow[-1].rotation_euler.x=-.68+.32*wind
+    grip[-1].rotation_euler.x=.30-(shoulder[-1].rotation_euler.x+elbow[-1].rotation_euler.x)-.75*wind
+    shoulder[1].rotation_euler.x=-.15-.27*q+.15*wind
 
 run(a,root,pose)
