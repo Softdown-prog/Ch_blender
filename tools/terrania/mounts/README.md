@@ -136,3 +136,13 @@ O orçamento do jogo mantém PNG até 3000000 bytes e loader LRU de dois atlas;
 o maior par atual (Alce+Cavalo) soma 48136192 bytes RGBA teóricos retidos.
 Não é medida de RSS/GPU. Evidência de gameplay e estado da revisão em
 [Terrania #160](https://github.com/Softdown-prog/Terrania/pull/160).
+
+Atualização da integração: [Terrania #173](https://github.com/Softdown-prog/Terrania/pull/173)
+parte da main `28120c50`, preservando os heróis novos e o lote do pântano do Sul.
+**76/76 casos de navegador passaram**, com 118 capturas originais: três
+montarias, estábulo e quatro classes × desktop/Pixel 5. Os pacotes de herói
+cobrem estados a pé; durante `ride`, permanece a pose procedural sentada.
+A volta ao PNG novo ao desmontar foi testada nas quatro classes. Isso não
+homologa poses 3D montadas, ainda ausentes dos pacotes. Tipagem, arquitetura,
+build e bundle passaram; a suíte Windows registrou 3293/3300, com as sete
+falhas herdadas de portabilidade. Nenhum merge ou deploy nesta continuação.
