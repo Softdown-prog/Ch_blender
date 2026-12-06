@@ -11,30 +11,30 @@
     "gait": "stomp",
     "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos",
     "axisScale": [
-      1,
-      1.5,
-      0.85
+      0.88,
+      1.75,
+      0.8
     ]
   },
   "stage": {
-    "box": 5.8,
+    "box": 6.6,
     "targetZ": 1.5
   },
   "render": {
-    "resolution": 624,
+    "resolution": 720,
     "samples": 64
   },
   "registry": {
-    "cell": 208,
+    "cell": 240,
     "pxPerUnit": 1.5,
-    "footX": 104,
-    "footY": 151,
+    "footX": 120,
+    "footY": 168,
     "shadowRadius": 24,
-    "barY": -77
+    "barY": -75
   },
   "scale": {
     "oldDrawingWidthUnits": 77.5,
-    "growth": 2.390804597701149,
+    "growth": 2.4242424242424243,
     "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
   },
   "materials": {
@@ -100,7 +100,8 @@
     "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
-    "Preflight rejeitou o preparo após aprofundar o corpo. Enquadramento individual e célula ampliados, sem mudar estúdio ou reduzir resolução por unidade."
+    "Preflight rejeitou o preparo após aprofundar o corpo. Enquadramento individual e célula ampliados, sem mudar estúdio ou reduzir resolução por unidade.",
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade."
   ],
   "layoutVersion": 2
 }

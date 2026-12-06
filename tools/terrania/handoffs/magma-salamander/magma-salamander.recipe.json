@@ -26,7 +26,7 @@
   },
   "registry": {
     "cell": 192,
-    "pxPerUnit": 1.5,
+    "pxPerUnit": 1.65,
     "footX": 96,
     "footY": 125,
     "shadowRadius": 25,
@@ -34,7 +34,7 @@
   },
   "scale": {
     "oldDrawingWidthUnits": 84,
-    "growth": 2.064516129032258,
+    "growth": 1.8768328445747802,
     "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
   },
   "materials": {
@@ -99,7 +99,8 @@
   "lessons": [
     "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
-    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz."
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade."
   ],
   "layoutVersion": 2
 }
