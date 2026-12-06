@@ -49,3 +49,14 @@ e tentativa de tratar sucesso estrutural como revisão humana.
 ```sh
 python tools/terrania/mounts/final.py --canonical-root <kit-fdcaca5> --game-root <contrato-do-jogo> --game-commit <sha-do-jogo> --asset warhorse --proxy <artefato-revisto>/proxy --approval tools/terrania/mounts/approvals/warhorse.preview-002.json --output <pasta-nova>
 ```
+
+O run `47609372007` atingiu 1200 s depois de salvar 75/104 frames; permanece
+falho e não foi promovido. A continuação usa `part.py`: quatro partes de duas
+vistas/26 frames, no máximo duas em paralelo. Cada container mantém dois CPUs,
+1536 MiB e 1200 s, com preflight das 104 poses, aceite e hashes próprios. O
+coletor `assemble.py` só aceita quatro partes completas das mesmas fontes e
+execução, sem quadros ausentes/duplicados, e confere PNGs, geometria e soquetes.
+Não reaproveita os 75 frames antigos sem checkpoint de produtor. Novos renders
+gravam checkpoint com hash a cada frame; não se promove um checkpoint parcial.
+Seis regressões puras e duas fixtures de pixels no container cobrem a junção.
+Somente o coletor gera `mount-final-warhorse`; partes não são folhas finais.
