@@ -30,3 +30,22 @@ plano, referência do jogo, geometria e soquetes. `proxy.png` tem oito repousos;
 `walk-proxy.png` é amostra da passada. O final de 64 amostras e o orçamento de
 admissão serão tratados depois do aceite. Sem cache histórico, fila em lote,
 VPS, deploy, merge ou promoção automática ao jogo.
+
+## Final do piloto aceito
+
+O dono aceitou a prévia corrigida 002 e o encaixe com a mensagem “Ok vamos lá”
+após ver a comparação. Registro em `approvals/warhorse.preview-002.json`, preso
+à prévia do run `47606148502` e ao fingerprint `842a5112…`. Os arquivos de autoria
+e o executor da prévia permanecem byte a byte como foram aceitos.
+
+`final.py` confere o aceite e todos os insumos, mede as 104 poses novamente e
+renderiza os 104 quadros independentes a 64 amostras. Gera atlas 13×8 RGBA,
+soquetes e proveniência do executor final; reporta bytes e RGBA decodificado.
+Estado `rendered` significa render concluído, **não admissão automática** no
+jogo. O orçamento e a captura no jogo desktop/Android ainda são necessários.
+Seis regressões novas reprovam troca de fonte/PNG/soquete, prévia incompleta
+e tentativa de tratar sucesso estrutural como revisão humana.
+
+```sh
+python tools/terrania/mounts/final.py --canonical-root <kit-fdcaca5> --game-root <contrato-do-jogo> --game-commit <sha-do-jogo> --asset warhorse --proxy <artefato-revisto>/proxy --approval tools/terrania/mounts/approvals/warhorse.preview-002.json --output <pasta-nova>
+```
