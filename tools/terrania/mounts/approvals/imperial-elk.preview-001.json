@@ -1,0 +1,24 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_APPROVAL_V1",
+  "assetId": "imperial-elk",
+  "proxyReviewed": true,
+  "reviewer": "Dono do Terrania, conversa Codex",
+  "ownerMessage": "Aprovo o visual",
+  "date": "2026-12-06",
+  "proxyRunId": 47680691944,
+  "reviewedSourceCommit": "70a989da2c644a428d18998e49ffac7a29afaa5d",
+  "sourceFingerprint": "f6eb843a8a2808ab932c79052c5e9ad9ea28e531b3a6826906e72308311c4aad",
+  "approvedProxySha256": "5ae0b1e936bdb06638bc6d05d4d3a3e805788270867cb73047b4944c9fd16bd2",
+  "approvedWalkProxySha256": "70aec119563a5a0bcaa67ddb8aab5b58fa6ef0a7417aefb1926684d5e60dc8c3",
+  "comparison": {
+    "terraniaCommit": "e4ba9a5b247fc2c746944780dfcad0a1a8229186",
+    "rendererBundleSha256": "d97de021f518ff303080441e7454e99993a67cece40a57c358d5f5b17ff569f9",
+    "previewScriptSha256": "5a6d9d93a0d6b30c2110a73249274fd67e708c8a2786ce8682b5660449603026",
+    "screenshots": {
+      "comparison.png": "1bac80e20e62ae6ca3b19ff864a316fe246288f50aef89fbac3aafef59e74491",
+      "rider-walk.png": "7c25df6434f9735dd713325bbb0a24d6939f320c5e4092d90108cd479103f5a2"
+    },
+    "comparisonReportSha256": "202d96707db25a4c935c9120efea4704e70e91a61822cc10cbb23eb536b3b1d0"
+  },
+  "scope": "Aceite do visual e encaixe da prévia; autoriza final e integração após validação no jogo desktop/Android. Não autoriza merge ou deploy."
+}

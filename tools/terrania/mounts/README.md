@@ -109,5 +109,13 @@ referência próprios. O workflow `terrania-mounts-elk-preview.yml` é isolado:
 104 poses medidas e doze renders para revisão, mesmas câmeras, luzes e kit.
 Os cinco novos testes cobrem escala/assento, galhadas conectadas e simétricas,
 rejeição de medidas inválidas e comprimentos constantes das pernas.
-São 47 testes puros de montarias aprovados. Prévia e aceite visual pendentes;
-nenhum atlas final ou registro no jogo é autorizado por um teste verde.
+São 47 testes puros de montarias aprovados. Na primeira submissão, o aceite
+visual ainda estava pendente; nenhum teste verde substitui essa revisão.
+
+O dono aprovou esta prévia com **“Aprovo o visual”**, após ver as duas pranchas.
+Recibo `approvals/imperial-elk.preview-001.json`, preso ao run `47680691944`,
+fingerprint, PNGs e comparação com herói. A receita histórica não foi alterada.
+`terrania-mounts-elk-final.yml` usa os executores genéricos já testados em quatro
+partes de 26 quadros, 64 amostras e 768×768, duas CPUs/1536 MiB por container,
+até duas partes simultâneas. Só executa na branch de continuação; não refaz
+finais históricos. Integração no jogo ainda exige atlas íntegro e gameplay.
