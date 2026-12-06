@@ -3,7 +3,14 @@ on:
   push:
     branches: [feat/terrania-mounts-3d]
     paths:
-      - tools/terrania/mounts/**
+      - tools/terrania/mounts/handoffs/warhorse/**
+      - tools/terrania/mounts/proxy.py
+      - tools/terrania/mounts/layout.py
+      - tools/terrania/mounts/equine_ik.py
+      - tools/terrania/mounts/blender_regressions.py
+      - tools/terrania/geometry_preflight.py
+      - tools/terrania/geometry_contract.py
+      - tools/terrania/render_sheet.py
       - .github/workflows/terrania-mounts-proxy.yml
   workflow_dispatch:
 permissions:
