@@ -118,4 +118,21 @@ fingerprint, PNGs e comparação com herói. A receita histórica não foi alter
 `terrania-mounts-elk-final.yml` usa os executores genéricos já testados em quatro
 partes de 26 quadros, 64 amostras e 768×768, duas CPUs/1536 MiB por container,
 até duas partes simultâneas. Só executa na branch de continuação; não refaz
-finais históricos. Integração no jogo ainda exige atlas íntegro e gameplay.
+finais históricos. Integração no jogo exige atlas íntegro e gameplay.
+
+## Final do Alce Imperial
+
+Run [47682521952](https://github.com/Softdown-prog/Ch_blender/actions/runs/47682521952),
+fonte `64549e2c0fb93160927929649c9263ce65750b3f`: quatro partes e coletor
+aprovados, 104 quadros a 64 amostras, 768×768 por render e célula final 256.
+Atlas RGBA 3328×2048, **1834226 bytes PNG**, 27262976 bytes decodificados.
+SHA-256 `82a1b7a77e11646e83fb2ace8499eb3a707159aebbf8a32e9445a36c74be62d5`.
+
+O transporte foi conferido independentemente no Terrania: digest do ZIP do
+GitHub, 27 insumos contra blobs fixados, quatro recibos, 104 hashes de frames,
+geometria, soquetes, pixels RGBA e doze fases distintas por vista. Assento
+em `[0, -51.000030517578125]`; modelo, receita e runners aceitos preservados.
+O orçamento do jogo mantém PNG até 3000000 bytes e loader LRU de dois atlas;
+o maior par atual (Alce+Cavalo) soma 48136192 bytes RGBA teóricos retidos.
+Não é medida de RSS/GPU. Evidência de gameplay e estado da revisão em
+[Terrania #160](https://github.com/Softdown-prog/Terrania/pull/160).
