@@ -1,20 +1,27 @@
 import math
+import json
 import unittest
-from equine_ik import knee
+from pathlib import Path
+from equine_ik import knee,translated_origin
 
 
 class EquineIkTest(unittest.TestCase):
     def test_bones_keep_length_through_the_twelve_diagonal_steps(self):
+        recipe=json.loads((Path(__file__).parent/'handoffs/warhorse/warhorse.recipe.json').read_text(encoding='utf8'))
+        gait=recipe['gait'];sy=recipe['model']['axisScale'][1];sz=recipe['model']['axisScale'][2]
         for front in (False,True):
             for side in (-1,1):
                 for frame in range(12):
                     phase=math.tau*frame/12+(math.pi if (side<0)==front else 0)
-                    bob=abs(math.sin(phase))*.08
-                    hip=(0,2.25+bob)
-                    foot=(math.cos(phase)*.38,.12+max(0,math.sin(phase))*.34)
-                    joint=knee(hip,foot,1.18,1.16,front)
-                    self.assertAlmostEqual(math.dist(hip,joint),1.18)
-                    self.assertAlmostEqual(math.dist(joint,foot),1.16)
+                    hip=(0,gait['hipZ']*sz)
+                    foot=(math.cos(phase)*gait['stride']*sy,(.20+max(0,math.sin(phase))*gait['lift'])*sz)
+                    joint=knee(hip,foot,gait['upper']*sz,gait['lower']*sz,front)
+                    self.assertAlmostEqual(math.dist(hip,joint),gait['upper']*sz)
+                    self.assertAlmostEqual(math.dist(joint,foot),gait['lower']*sz)
+
+    def test_applied_mesh_origin_moves_by_delta_not_a_second_absolute_position(self):
+        self.assertEqual(translated_origin((0,0,0),(1,2,3),(2,4,6)),(1,2,3))
+        self.assertEqual(translated_origin((1,2,3),(1,2,3),(2,4,6)),(2,4,6))
 
     def test_anterior_and_hock_bend_in_opposite_directions(self):
         self.assertLess(knee((0,2.25),(0,.12),1.18,1.16,True)[0],0)

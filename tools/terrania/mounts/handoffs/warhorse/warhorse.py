@@ -6,7 +6,7 @@ o run de monstros: montarias têm oito vistas, repouso e doze fases de passada.
 """
 import math
 import kit as k
-from equine_ik import knee
+from equine_ik import knee,translated_origin
 
 
 def build(R):
@@ -114,7 +114,7 @@ def build(R):
             k.sphere('fetlock-'+label,(x,hy,.31),(.12,.13,.17),M['dark'],sub=3,parent=hoof)
             k.tube('horseshoe-'+label,[(x-.12,hy+.06,.025),(x-.13,hy-.12,.025),(x,hy-.22,.025),(x+.13,hy-.12,.025),(x+.12,hy+.06,.025)],
                    [.014]*5,iron,parent=hoof,res=4)
-            legs.append((front,side,x,hy,upper,lower,joint,hoof))
+            legs.append((front,side,x,hy,upper,lower,joint,hoof,tuple(joint.location)))
     sx,sy,sz=R['model']['axisScale']
     root.scale=(sx,sy,sz)
     world_per_model=R['registry']['cell']/R['registry']['pxPerUnit']/R['stage']['box']
@@ -127,19 +127,21 @@ def build(R):
         body.location.z=bob
         head.rotation_euler.x=math.sin(phase*2)*.014*moving
         tail.rotation_euler.z=math.cos(phase)*.075*moving
-        for front,side,x,hy,upper,lower,joint,hoof in legs:
+        for front,side,x,hy,upper,lower,joint,hoof,joint_rest in legs:
             ph=phase+(math.pi if (side<0)==front else 0)
             fy=hy+math.cos(ph)*G['stride']*moving
             fz=.12+max(0,math.sin(ph))*G['lift']*moving
-            hip=(hy,G['hipZ']+bob)
+            # Como no painter: o tronco oscila sobre a inserção das pernas;
+            # os quadris e cascos não sobem junto com o bob do assento.
+            hip=(hy,G['hipZ'])
             # Resolve depois da calibração de proporções: os ossos não esticam
             # quando a fase muda sob uma escala não uniforme do corpo.
             ky,kz=knee((hip[0]*sy,hip[1]*sz),(fy*sy,(fz+.08)*sz),G['upper']*sz,G['lower']*sz,front)
             ky,kz=ky/sy,kz/sz
             curve_points(upper,[(x,*hip),(x,(hip[0]+ky)/2,(hip[1]+kz)/2),(x,ky,kz)])
             curve_points(lower,[(x,ky,kz),(x,(ky+fy)/2,(kz+fz+.08)/2),(x,fy,fz+.08)])
-            joint.location=(x,ky,kz)
+            joint.location=translated_origin(joint_rest,(x,hy,1.1),(x,ky,kz))
             hoof.location=(x,fy,fz)
     pose(0,0)
     return {'root':root,'pose':pose,'seat':seat,
-            'bones':[(leg[4],leg[5]) for leg in legs]}
+            'bones':[(leg[4],leg[5],leg[6]) for leg in legs]}
