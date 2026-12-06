@@ -42,7 +42,7 @@ for s in (-1,1):
         cone(f'backRidge{s}{k}',(s*.48,.59,1.4+k*.5),.15,0,.4,M['edge'],parent=torso,rot=(.7,s*.3,0))
 # Marca assimétrica, parte real do modelo: permite revisar a vista oeste.
 rock('leftShoulderMoss',(-1.1,-.42,2.52),(.26,.15,.16),arms[-1],'moss')
-root.scale = (R['model']['rootScale'],)*3
+root.scale = tuple(R['model']['rootScale']*axis for axis in R['model']['axisScale'])
 build(R)
 
 def pose(ph, wind=0):

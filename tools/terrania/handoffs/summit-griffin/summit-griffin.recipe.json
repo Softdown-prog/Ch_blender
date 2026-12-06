@@ -9,7 +9,12 @@
     "facing": "-Y",
     "rootScale": 1,
     "gait": "gallop",
-    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos"
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos",
+    "axisScale": [
+      1,
+      1,
+      0.85
+    ]
   },
   "stage": {
     "box": 6.8,
@@ -102,7 +107,8 @@
   },
   "lessons": [
     "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
-    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono."
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz."
   ],
   "layoutVersion": 2
 }

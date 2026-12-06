@@ -42,7 +42,15 @@ tube('tail',[(0,.5,1.1),(.25,1.05,.8),(.4,1.7,.55),(.12,2.1,.85)],[.28,.2,.12,.0
 cone('tailBlade',(.12,2.1,1.02),.14,0,.5,M['ember'],parent=tail)
 for i in range(5):
     cone(f'dorsal{i}',(0,.4-i*.14,1.85+i*.2),.09,0,.3,M['ember'],parent=body)
-root.scale=(R['model']['rootScale'],)*3
+for side in (-1,1):
+    for row in range(5):
+        sphere(f'flankScale{side}{row}',(side*.43,-.27,1.05+row*.23),(.16,.13,.17),
+               M['belly'] if row%3==0 else M['scale'],sub=2,parent=body,flat=True)
+    sphere(f'shoulderPlate{side}',(side*.56,-.03,1.99),(.23,.25,.22),M['scale'],sub=2,parent=body,flat=True)
+breath=empty('breath',(0,-1.6,2.45),head)
+for i in range(5):
+    cone(f'cinder{i}',((i%2-.5)*.12,-1.7-i*.16,2.44+math.sin(i)*.08),.07,0,.22,M['ember'],rot=(math.pi/2,0,0),parent=breath)
+root.scale=tuple(R['model']['rootScale']*axis for axis in R['model']['axisScale'])
 build(R)
 
 def pose(ph,wind=0):
@@ -51,6 +59,7 @@ def pose(ph,wind=0):
     body.rotation_euler.z=s*.025
     head.rotation_euler.x=-wind*.2
     jaw.rotation_euler.x=wind*.6
+    breath.scale=(max(.0001,wind),)*3
     for side in (-1,1):
         hips[side].rotation_euler.x=side*s*.32
         wings[side].rotation_euler.y=side*(-.15-abs(s)*.12+wind*.25)

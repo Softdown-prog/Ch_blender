@@ -32,7 +32,7 @@ back={'top_y':.68,'top_z':1.0,'knee_y':.87,'knee_z':.5,'paw_y':.73}
 SH,HP,KN=quad_legs(root,.42,front,back,M['fur'],M['gold'],up=(.18,.14,.12),lo=(.1,.08,.07),paw=(.16,.26,.09))
 tube('lionTail',[(0,1.02,1.0),(.22,1.56,.8),(.48,2.0,1.0),(.35,2.2,1.45)],[.1,.08,.06,.045],M['fur'],parent=tail)
 sphere('tailTuft',(.35,2.2,1.52),(.16,.15,.25),M['edge'],parent=tail)
-root.scale=(R['model']['rootScale'],)*3
+root.scale=tuple(R['model']['rootScale']*axis for axis in R['model']['axisScale'])
 build(R)
 
 def pose(ph,wind=0):

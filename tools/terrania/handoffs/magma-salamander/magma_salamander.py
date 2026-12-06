@@ -27,9 +27,9 @@ for k in range(10):
     y=-.85+k*.2
     cone(f'basaltRidge{k}',(0,y,.97-abs(y)*.09),.13,0,.28+(k%3)*.07,M['dark'],parent=body,rot=(.2,0,0))
     for side in (-1,1):
-        tube(f'fissure{side}{k}',[(side*.12,y,.89),(side*.34,y+.08,.83),(side*.49,y-.04,.64)], [.025,.022,.018],M['ember'],parent=body)
+        tube(f'fissure{side}{k}',[(side*.12,y,.96),(side*.34,y+.08,.90),(side*.49,y-.04,.71)], [.032,.028,.024],M['ember'],parent=body)
         sphere(f'crustPlate{side}{k}',(side*.31,y,.85),(.18,.1,.065),M['edge'],sub=2,parent=body,flat=True)
-root.scale=(R['model']['rootScale'],)*3
+root.scale=tuple(R['model']['rootScale']*axis for axis in R['model']['axisScale'])
 build(R)
 
 def pose(ph,wind=0):
