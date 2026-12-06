@@ -146,3 +146,11 @@ A volta ao PNG novo ao desmontar foi testada nas quatro classes. Isso não
 homologa poses 3D montadas, ainda ausentes dos pacotes. Tipagem, arquitetura,
 build e bundle passaram; a suíte Windows registrou 3293/3300, com as sete
 falhas herdadas de portabilidade. Nenhum merge ou deploy nesta continuação.
+
+## Próxima prévia: Leão do Fogo
+
+[Modelo, chamas, patas e receita](handoffs/fire-lion/README.md) próprios, com
+referência medida no jogo `93574a25`. Oito testes novos passaram após falharem
+sem a implementação; são 55 testes puros de montarias. Workflow isolado
+`terrania-mounts-lion-preview.yml`: 104 poses e doze renders para revisão.
+Aparência e encaixe ainda aguardam aceite; não inicia final ou registro no jogo.

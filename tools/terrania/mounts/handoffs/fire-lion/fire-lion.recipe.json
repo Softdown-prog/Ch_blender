@@ -1,0 +1,357 @@
+{
+  "contract": "TERRANIA_MOUNT_RECIPE_V1",
+  "assetId": "fire-lion",
+  "status": "candidate-not-reviewed",
+  "adr": "0245",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "derivedFrom": {
+    "repository": "Softdown-prog/Ch_blender",
+    "recipe": "tools/terrania/mounts/handoffs/imperial-elk/imperial-elk.recipe.json",
+    "commit": "64549e2c0fb93160927929649c9263ce65750b3f",
+    "reason": "reutiliza contrato montado, IK e sela aprovados; anatomia felina, patas, cauda e juba próprios"
+  },
+  "model": {
+    "script": "fire_lion.py",
+    "files": [
+      "fire_lion.py",
+      "flame_profile.py",
+      "paw_profile.py"
+    ],
+    "entrypoint": "build",
+    "facing": "-Y",
+    "axisScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "stage": {
+    "box": 8,
+    "targetZ": 1.9
+  },
+  "render": {
+    "resolution": 672,
+    "samples": 64,
+    "proxySamples": 16
+  },
+  "registry": {
+    "cell": 224,
+    "pxPerUnit": 2,
+    "footX": 112,
+    "footY": 159,
+    "shadowRadius": 29
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 96,
+    "growth": 1.4,
+    "rule": "corpo felino baixo; comparar oito vistas e largura lateral ao painter, sem ampliar para destacar as chamas"
+  },
+  "rider": {
+    "referenceLift": 31,
+    "referenceShiftX": -2,
+    "seatModel": [
+      0,
+      0,
+      2.9921211203072877
+    ],
+    "rule": "assento de -37 unidades; bob aplicado uma vez ao herói"
+  },
+  "gait": {
+    "phaseOwner": "distância andada, como rideOf",
+    "walkFrames": 12,
+    "bobWorldUnits": 1.1,
+    "hipX": 0.58,
+    "hipZ": 1.95,
+    "frontY": -1.05,
+    "rearY": 1.0,
+    "upper": 0.9,
+    "lower": 0.95,
+    "stride": 0.37,
+    "lift": 0.26
+  },
+  "materials": {
+    "coat": {
+      "kind": "fur",
+      "base": [
+        0.679542,
+        0.215861,
+        0.038204
+      ],
+      "tip": [
+        0.938686,
+        0.473531,
+        0.109462
+      ],
+      "scale": 31,
+      "patch": 0.9,
+      "bump": [
+        155,
+        0.12
+      ],
+      "sss": 0.015,
+      "sheen": 0.24
+    },
+    "cream": {
+      "kind": "fur",
+      "base": [
+        0.715694,
+        0.417885,
+        0.141263
+      ],
+      "tip": [
+        1.0,
+        0.745404,
+        0.361307
+      ],
+      "scale": 29,
+      "patch": 0.8,
+      "bump": [
+        165,
+        0.13
+      ],
+      "sheen": 0.28
+    },
+    "ridge": {
+      "kind": "fur",
+      "base": [
+        0.396755,
+        0.08022,
+        0.017642
+      ],
+      "tip": [
+        0.693872,
+        0.254152,
+        0.042311
+      ],
+      "scale": 27,
+      "patch": 0.8,
+      "bump": [
+        155,
+        0.13
+      ],
+      "sheen": 0.22
+    },
+    "flameEdge": {
+      "kind": "plain",
+      "color": [
+        0.391572,
+        0.048172,
+        0.012286
+      ],
+      "rough": 0.58,
+      "emit": [
+        0.57758,
+        0.056128,
+        0.006049
+      ],
+      "emit_s": 0.18
+    },
+    "flameCore": {
+      "kind": "plain",
+      "color": [
+        1.0,
+        0.158961,
+        0.009721
+      ],
+      "rough": 0.46,
+      "emit": [
+        1.0,
+        0.158961,
+        0.009721
+      ],
+      "emit_s": 0.6
+    },
+    "flameTip": {
+      "kind": "plain",
+      "color": [
+        1.0,
+        0.62396,
+        0.132868
+      ],
+      "rough": 0.42,
+      "emit": [
+        1.0,
+        0.47932,
+        0.048172
+      ],
+      "emit_s": 1.0
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.215861,
+        0.088656,
+        0.046665
+      ],
+      "rough": 0.68,
+      "bump": [
+        145,
+        0.12
+      ],
+      "coat": 0.05
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.162029,
+        0.027321,
+        0.023153
+      ],
+      "rough": 0.9,
+      "bump": [
+        135,
+        0.18
+      ]
+    },
+    "trim": {
+      "kind": "plain",
+      "color": [
+        0.665387,
+        0.401978,
+        0.099899
+      ],
+      "rough": 0.43,
+      "metal": 0.5
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.366253,
+        0.401978,
+        0.391572
+      ],
+      "rough": 0.38,
+      "metal": 0.75
+    },
+    "muzzle": {
+      "kind": "fur",
+      "base": [
+        0.723055,
+        0.462077,
+        0.187821
+      ],
+      "tip": [
+        1.0,
+        0.775822,
+        0.462077
+      ],
+      "scale": 35,
+      "patch": 0.75,
+      "bump": [
+        170,
+        0.1
+      ],
+      "sheen": 0.2
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.323143,
+        0.076185,
+        0.038204
+      ],
+      "rough": 0.8
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.05448,
+        0.0185,
+        0.012983
+      ],
+      "rough": 0.65,
+      "spec": 0.18
+    },
+    "pad": {
+      "kind": "plain",
+      "color": [
+        0.147027,
+        0.051269,
+        0.035601
+      ],
+      "rough": 0.8,
+      "bump": [
+        160,
+        0.1
+      ]
+    },
+    "ivory": {
+      "kind": "plain",
+      "color": [
+        0.896269,
+        0.701102,
+        0.434154
+      ],
+      "rough": 0.37
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        1.0,
+        0.64448,
+        0.068478
+      ],
+      "rough": 0.24,
+      "coat": 0.25,
+      "emit": [
+        1.0,
+        0.332452,
+        0.012286
+      ],
+      "emit_s": 0.25
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.015209,
+        0.009721,
+        0.007499
+      ],
+      "rough": 0.18,
+      "coat": 0.25
+    },
+    "highlight": {
+      "kind": "plain",
+      "color": [
+        1.0,
+        0.921582,
+        0.715694
+      ],
+      "rough": 0.32
+    }
+  },
+  "referencePaletteSrgb": {
+    "base": "#d78037",
+    "dark": "#7e392c",
+    "light": "#ffcf66",
+    "accent": "#ff6f19",
+    "tack": "#80543d"
+  },
+  "lessons": [
+    "Quarta montaria autorizada na sequência do catálogo, após o Alce aprovado.",
+    "Anatomia felina baixa e musculosa, quatro dedos por pata e garras; sem cascos ou galhadas.",
+    "Juba em duas coroas conectadas, focinho largo, olhos de brasa, cauda longa com tufo de fogo e arreio próprio.",
+    "Repouso usa uma pose estática; as chamas variam nas fases da passada. Sem nova faixa de animação ou alteração do contrato 13×8.",
+    "Pacotes de herói da main cobrem estados a pé: revisar as quatro poses procedurais montadas e o retorno ao PNG ao desmontar.",
+    "Prévia exige revisão humana antes do final de 104 quadros; sem registro no jogo nesta etapa."
+  ],
+  "mane": {
+    "center": [
+      0,
+      -1.3,
+      3.05
+    ],
+    "rootRadius": 0.92,
+    "length": 0.61,
+    "tubeRadius": 0.14,
+    "outerCount": 24,
+    "innerCount": 18
+  },
+  "paws": {
+    "toes": 4,
+    "spacing": 0.12,
+    "toeRadius": 0.095,
+    "clawLength": 0.11
+  }
+}
