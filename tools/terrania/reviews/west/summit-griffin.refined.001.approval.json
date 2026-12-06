@@ -1,0 +1,14 @@
+{
+  "contract": "CH_TERRANIA_PROXY_APPROVAL_V2",
+  "assetId": "summit-griffin",
+  "proxyReviewed": true,
+  "approvedProxySha256": "32bf239512d555aeccd90cdb3cc3d946de22608cbc45d94f718d61599c67183f",
+  "sourceFingerprint": "471488ed08b90b4438d6ecc7cd41d0ea1157f40d683d03c8ac46aa2a7781c2b2",
+  "proxyRunId": 47592385658,
+  "reviewer": "proprietário do Terrania — aceite explícito na conversa",
+  "ownerApproval": "Ok perfeito",
+  "approvedAt": "2026-12-06T01:43:16.770240+00:00",
+  "approvedSourceCommit": "a66d1f9b0569ee96aa1f8ea5dc1aa1a81e7ae84d",
+  "reviewBoardSha256": "e485d01fb7a1db4a373a61bd93e4f9f156122f94073c0f726010ada9e806ad5c",
+  "scope": "acabamento refinado de cores e detalhes das quatro prévias; autoriza render final e integração na branch"
+}

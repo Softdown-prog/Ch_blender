@@ -1,0 +1,14 @@
+{
+  "contract": "CH_TERRANIA_PROXY_APPROVAL_V2",
+  "assetId": "basalt-golem",
+  "proxyReviewed": true,
+  "approvedProxySha256": "908774eed71447568b16de9302559f23772170fdd0a746111592aeb7fe9f6a81",
+  "sourceFingerprint": "5b34c6cf4e93a2d1f0246f02179ca4bd4a81560ecbd9cf4d4d6da602b751803f",
+  "proxyRunId": 47592385658,
+  "reviewer": "proprietário do Terrania — aceite explícito na conversa",
+  "ownerApproval": "Ok perfeito",
+  "approvedAt": "2026-12-06T01:43:16.751729+00:00",
+  "approvedSourceCommit": "a66d1f9b0569ee96aa1f8ea5dc1aa1a81e7ae84d",
+  "reviewBoardSha256": "e485d01fb7a1db4a373a61bd93e4f9f156122f94073c0f726010ada9e806ad5c",
+  "scope": "acabamento refinado de cores e detalhes das quatro prévias; autoriza render final e integração na branch"
+}

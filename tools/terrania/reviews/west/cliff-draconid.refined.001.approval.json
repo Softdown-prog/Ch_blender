@@ -1,0 +1,14 @@
+{
+  "contract": "CH_TERRANIA_PROXY_APPROVAL_V2",
+  "assetId": "cliff-draconid",
+  "proxyReviewed": true,
+  "approvedProxySha256": "1921e8e7d08c7cf7ce1cda0fc599b1491b4e1f2f00de4b2bdfed469cc40f8220",
+  "sourceFingerprint": "d42f6268aa3060f0fe6f324ee8fbe34f9e3988c388d749088ef942f046394bdf",
+  "proxyRunId": 47592385658,
+  "reviewer": "proprietário do Terrania — aceite explícito na conversa",
+  "ownerApproval": "Ok perfeito",
+  "approvedAt": "2026-12-06T01:43:16.761094+00:00",
+  "approvedSourceCommit": "a66d1f9b0569ee96aa1f8ea5dc1aa1a81e7ae84d",
+  "reviewBoardSha256": "e485d01fb7a1db4a373a61bd93e4f9f156122f94073c0f726010ada9e806ad5c",
+  "scope": "acabamento refinado de cores e detalhes das quatro prévias; autoriza render final e integração na branch"
+}
