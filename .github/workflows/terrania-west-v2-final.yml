@@ -2,7 +2,11 @@ name: Terrania - approved west V2 candidates
 on:
   push:
     branches: [feat/west-creatures-v2]
-    paths: [tools/terrania/reviews/west/*.approval.json]
+    paths:
+      - tools/terrania/reviews/west/*.approval.json
+      - tools/terrania/west_review_selection.py
+      - tools/terrania/test_west_review_selection.py
+      - .github/workflows/terrania-west-v2-final.yml
 permissions:
   contents: read
   packages: read
@@ -20,28 +24,19 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Testar seleção sem repetir aprovações históricas
+        run: python3 -m unittest discover -s tools/terrania -p test_west_review_selection.py
       - id: select
         env:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'tools/terrania/reviews/west/*.approval.json' > /tmp/reviews.txt
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          assets=[]
-          allowed={'basalt-golem','cliff-draconid','summit-griffin','magma-salamander'}
-          for line in Path('/tmp/reviews.txt').read_text().splitlines():
-              r=json.loads(Path(line).read_text())
-              asset=r['assetId']
-              assert asset in allowed and r['proxyReviewed'] is True and type(r['proxyRunId']) is int
-              assert isinstance(r['reviewer'],str) and r['reviewer'].strip()
-              assets.append({'asset':asset,'approval':line,'run':r['proxyRunId']})
-          assert assets and len({x['asset'] for x in assets})==len(assets)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('assets='+json.dumps(assets,separators=(',',':'))+'\n')
-          PY
+          # fetch-depth: 0 não inclui necessariamente o antigo tip após force-push.
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || git fetch --no-tags origin "$BEFORE"
+          python3 tools/terrania/west_review_selection.py --before "$BEFORE" --head "$GITHUB_SHA"
   final:
     needs: select
+    if: needs.select.outputs.assets != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:

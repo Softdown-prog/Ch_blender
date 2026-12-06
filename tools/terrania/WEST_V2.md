@@ -54,3 +54,14 @@ receita e PNG ao Terrania, carimbar a receita, registrar o sprite V2 e acionar
 o mesmo painter do jogo. Comparar com herói em desktop e Android, testar
 caminhada e respawn e executar todos os checks do Terrania. A promoção e o merge
 continuam sujeitos ao aceite; nenhum workflow publica automaticamente no jogo.
+
+## Seleção após rebase
+
+O workflow final busca o SHA anterior exato quando o checkout não o contém
+(caso observado no run `47601964818` depois do rebase). Se não conseguir obtê-lo,
+falha sem trocar a base por `main` ou repetir a fila. O seletor lê somente
+aprovações adicionadas no diff do push; alteração de documento/workflow ou de
+aprovação existente produz `[]` e pula o render. Isso não aprova nem revalida
+uma folha; o gate de hashes do estágio final permanece obrigatório.
+Seis regressões cobrem seleção nova, histórico, edição, commit ausente,
+aprovação inválida e duplicação. A falha original é preservada no histórico.
