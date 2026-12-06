@@ -14,12 +14,12 @@ sys.path.insert(0, str(ROOT / "tools/ch_blender"))
 sys.path.insert(0, str(ROOT / "tools/terrania"))
 
 from agent_capabilities import capabilities
-from bake_request import ASSET, JOB, asset_names, read_recipe, resolve_request, safe_id
+from bake_request import CONTRACT, CONTRACT_V2, JOB, asset_names, read_recipe, resolve_request, safe_id
+from runtime_contract import sheet_layout
 from material_library import FIELDS, catalog, describe, hex_to_linear
 from visual_audit import analyze, summary
 
 MAX_JSON = 128 * 1024
-MAX_PNG = 250000
 MAX_RESPONSE = 4096
 
 
@@ -84,7 +84,8 @@ def request_info(job_id, root=ROOT):
     # Reuse the production request validator. The checkout is trusted.
     plan = resolve_request(root,job_id)
     recipe_info(plan["asset"],root)
-    return {"contract":"CH_TERRANIA_BAKE_REQUEST_V1","status":"ok","plan":plan,
+    return {"contract":CONTRACT_V2 if plan["layout_version"] == 2 else CONTRACT,
+            "status":"ok","plan":plan,
             "scope":"validated request; not submitted or executed"}
 
 
@@ -93,14 +94,19 @@ def sprite_info(job_id, expected_sha256, root=ROOT):
         raise ValueError("Expected trusted lowercase SHA256")
     plan = request_info(job_id,root)["plan"]
     asset = plan["asset"]
-    png = bounded_file(root,f"out/ch_blender_mcp/{job_id}/{asset}.png",MAX_PNG)
+    version = plan["layout_version"]
+    views, budget = sheet_layout(version)
+    png = bounded_file(root,f"out/ch_blender_mcp/{job_id}/{asset}.png",budget)
     path = bounded_file(root,f"{plan['handoff']}/{plan['recipe']}",MAX_JSON)
     if hashlib.sha256(png.read_bytes()).hexdigest() != expected_sha256:
         raise ValueError("Source PNG SHA256 mismatch")
     recipe = read_recipe(path,asset)
-    result = analyze(png,recipe)
+    result = analyze(png,recipe,version)
     if result["sheet"]["sha256"] != expected_sha256:
         raise ValueError("PNG changed during audit")
     return {**summary(result),"recipeSha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+            "layoutVersion":version,"rows":len(views),"poses":result["sheet"]["poses"],
+            "bytes":result["sheet"]["bytes"],"maxBytes":budget,
+            "budgetStatus":"provisional" if version == 2 else "legacy",
             "promotion":"candidate-not-approved",
             "scope":"local PNG measured against current checkout recipe; not provenance or runtime approval"}
