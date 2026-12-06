@@ -2,6 +2,11 @@
 import math
 
 
+def translated_origin(rest_location,original_center,target_center):
+    """Move pelo delta: o helper Blender pode já ter aplicado a posição à malha."""
+    return tuple(rest+target-original for rest,original,target in zip(rest_location,original_center,target_center))
+
+
 def knee(hip, foot, upper, lower, front):
     hy,hz = hip
     fy,fz = foot

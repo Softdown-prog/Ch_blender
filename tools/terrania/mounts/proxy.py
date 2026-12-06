@@ -41,7 +41,7 @@ def main():
     canonical=args.canonical_root/'scripts/sprites3d'
     files={f'canonical/{name}':canonical/name for name in ('kit.py','studio/terrania_creature_studio_v1.json')}
     files.update({f'handoff/{name}':handoff/name for name in ('warhorse.py','warhorse.recipe.json')})
-    files.update({f'mounts/{name}':HERE/name for name in ('proxy.py','layout.py','equine_ik.py')})
+    files.update({f'mounts/{name}':HERE/name for name in ('proxy.py','layout.py','equine_ik.py','blender_regressions.py')})
     files.update({f'ch/{name}':HERE.parent/name for name in ('geometry_preflight.py','geometry_contract.py','render_sheet.py')})
     files.update({'game/layout.json':layout_path,'game/reference.json':reference_path})
     inputs={name:digest(path) for name,path in files.items()}
@@ -59,9 +59,12 @@ def main():
     from bpy_extras.object_utils import world_to_camera_view
     from geometry_preflight import inspect_pose
     from render_sheet import apply_canonical_stage
+    from blender_regressions import check_origin_recovery,center
     from PIL import Image
     if bpy.app.version!=(5,3,0):raise ValueError('Blender 5.3.0 obrigatório')
     started=time.monotonic()
+    regression=check_origin_recovery(kit)
+    print('CH_MOUNT_REGRESSION '+json.dumps(regression),flush=True)
     kit.reset();apply_canonical_stage()
     model=runpy.run_path(str(src/'warhorse.py'))['build'](recipe)
     kit.stage(recipe['stage']['box'],recipe['stage']['targetZ'])
@@ -83,14 +86,18 @@ def main():
         setup(item)
         try:
             geometry[item['name']]=inspect_pose(scene,resolution)
-            error=0.0
-            for upper,lower in model['bones']:
+            error=0.0;center_error=0.0
+            for upper,lower,joint in model['bones']:
                 for bone,expected in ((upper,recipe['gait']['upper']),(lower,recipe['gait']['lower'])):
                     points=bone.data.splines[0].bezier_points
                     actual=(bone.matrix_world@points[0].co-bone.matrix_world@points[-1].co).length
                     error=max(error,abs(actual-expected*recipe['model']['axisScale'][2]))
+                knee_point=upper.matrix_world@upper.data.splines[0].bezier_points[-1].co
+                center_error=max(center_error,(center(joint)-knee_point).length)
             if error>1e-4:raise ValueError('Ossos esticaram após a calibração do modelo')
+            if center_error>1e-4:raise ValueError('Articulação solta, fora do encontro dos ossos')
             geometry[item['name']]['maximumBoneLengthError']=error
+            geometry[item['name']]['maximumJointCenterError']=center_error
         except Exception as exc:
             save(out/'geometry-preflight.json',{'status':'error','failedPose':item,'message':str(exc),'poses':geometry})
             raise
@@ -141,6 +148,7 @@ def main():
         'sourceFingerprint':fingerprint,'inputs':inputs,'frameEvidence':evidence,'renderedFrames':len(evidence),
         'proxySha256':digest(out/'proxy.png'),'walkProxySha256':digest(out/'walk-proxy.png'),
         'geometrySha256':digest(out/'geometry-preflight.json'),'riderSocketsSha256':digest(out/'rider-sockets.json'),
+        'blenderRegression':regression,
         'reference':reference['mount'],'seconds':round(time.monotonic()-started,3)}
     save(out/'report.json',report)
     print('CH_MOUNT_RESULT '+json.dumps({k:v for k,v in report.items() if k not in ('inputs','frameEvidence','reference')}),flush=True)

@@ -59,8 +59,8 @@
     "hipZ": 2.25,
     "frontY": -0.95,
     "rearY": 0.93,
-    "upper": 1.18,
-    "lower": 1.16,
+    "upper": 1.08,
+    "lower": 1.03,
     "stride": 0.38,
     "lift": 0.34
   },
