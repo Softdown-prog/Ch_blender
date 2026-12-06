@@ -8,11 +8,13 @@ from runtime_contract import validate_recipe
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONTRACT = "CH_TERRANIA_BAKE_REQUEST_V1"
+CONTRACT_V2 = "CH_TERRANIA_BAKE_REQUEST_V2"
 PROFILE = "terrania"
 KIT_REFS = frozenset({
     "fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5",
     "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
 })
+KIT_REFS_V2 = frozenset({"fdcaca5b5f9c49c500ce16ee97c6372c9382f993"})  # reviewed four-view kit; candidate pilot only until measured
 ASSET = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", re.ASCII)
 JOB = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*", re.ASCII)
 
@@ -54,21 +56,36 @@ def read_recipe(path, asset):
     return data
 
 
+def request_layout(req):
+    if not isinstance(req,dict) or set(req)!={"contract","profile","jobId","assetId","kitCommit"} or req["profile"]!=PROFILE:
+        raise ValueError("Invalid canonical bake request contract")
+    safe_id(req["jobId"],JOB)
+    safe_id(req["assetId"],ASSET)
+    if req["contract"]==CONTRACT:
+        version,allowed=1,KIT_REFS
+    elif req["contract"]==CONTRACT_V2:
+        version,allowed=2,KIT_REFS_V2
+    else:
+        raise ValueError("Invalid canonical bake request contract")
+    if not isinstance(req["kitCommit"],str) or req["kitCommit"] not in allowed:
+        raise ValueError("Kit commit not homologated for requested layout")
+    return version
+
+
 def resolve_request(root, job_id):
     safe_id(job_id, JOB)
     path = file_under(root, f"tools/terrania/bake_jobs/{job_id}.job.json")
     req = json.loads(path.read_text(encoding="utf-8"))
-    if set(req) != {"contract", "profile", "jobId", "assetId", "kitCommit"} or req["contract"] != CONTRACT or req["profile"] != PROFILE or req["jobId"] != job_id:
+    version = request_layout(req)
+    if req["jobId"] != job_id:
         raise ValueError("Invalid canonical bake request contract")
-    if req["kitCommit"] not in KIT_REFS:
-        raise ValueError("Kit commit not homologated")
     asset = safe_id(req["assetId"], ASSET)
     model, recipe = asset_names(asset)
     folder = f"tools/terrania/handoffs/{asset}"
     file_under(root, f"{folder}/{model}")
     read_recipe(file_under(root, f"{folder}/{recipe}"), asset)
     return {"job_id": job_id, "asset": asset, "model": model, "recipe": recipe,
-            "handoff": folder, "kit_ref": req["kitCommit"]}
+            "handoff": folder, "kit_ref": req["kitCommit"], "layout_version": version, "frame_count": 8*(version+2)}
 
 
 def main():

@@ -4,7 +4,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 
 | Prioridade | Entrega | Estado |
 |---|---|---|
-| P0 | **Terrania V2: 4 direções reais, 8×4, sem espelhamento; migrar todos os sprites e revisar orçamentos** | Terrania fdcaca5 integrou 28 folhas 8×4; leitura/auditoria CH V2 aprovada (47584859276); núcleo de preflight/cache/render V2 preparado, roteamento e homologação pendentes — [plano](TERRANIA_SPRITES_V2.md) |
+| P0 | **Terrania V2: 4 direções reais, 8×4, sem espelhamento; migrar todos os sprites e revisar orçamentos** | Terrania fdcaca5 integrou 28 folhas 8×4; leitura/auditoria CH V2 aprovada (47584859276); núcleo V2 aprovado (47585673528); roteamento/manifesto V2 preparados, piloto pendente — [plano](TERRANIA_SPRITES_V2.md) |
 | P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Concluída — CI 47546910235 aprovado |
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |

@@ -54,3 +54,7 @@ O Terrania avançou simultaneamente: [fdcaca5](https://github.com/Softdown-prog/
 ### Núcleo V2 preparado (execução ainda não roteada)
 
 Preflight, cache e render core agora recebem layout explícito (1 padrão histórico, 2 candidato); plano compartilhado exige as quatro rotações canônicas. Cache com contrato e fingerprint V2 não mistura pixels do V1; preflight exige 32 poses, relatório do render V2 distinto. O workflow de bake e manifesto de transporte ainda são V1 e não aceitam a nova revisão do kit: não submeter jobs V2 antes dessa adaptação. Testes offline não comprovam render real. Nenhuma mudança de orçamento publicado, nem alteração de arte.
+
+### Roteamento V2 e transferência
+
+Kit candidato fixado em fdcaca5b5f9c49c500ce16ee97c6372c9382f993; pedido CH_TERRANIA_BAKE_REQUEST_V2 distingue a revisão quatro-vistas do legado. Workflow calcula a contagem por versão, mantém chaves de cache separadas e valida o manifesto/relatórios V2 incluindo todos os 32 hashes, checkpoint e estado limpo do preflight. O orçamento continua experimental; CI offline verifica pacotes sintéticos (integridade, não render). Primeiro pedido real será um único piloto separado. Não libera worker da VPS nem substitui a arte do jogo.

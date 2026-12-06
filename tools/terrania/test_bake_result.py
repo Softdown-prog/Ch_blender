@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from bake_result import FRAMES, STAGES, verify, compact_result
-from bake_request import KIT_REFS, CONTRACT
+from bake_request import KIT_REFS, KIT_REFS_V2, CONTRACT, CONTRACT_V2
 
 
 class BakeResultTests(unittest.TestCase):
@@ -138,6 +138,68 @@ class BakeResultTests(unittest.TestCase):
         self.assertEqual(self.summary()["review"]["geometryPoses"],24)
         self.json("visual-audit.json",{})
         self.assertEqual(self.summary()["code"],"CH_BAKE_INTEGRITY")
+
+    def v2_package(self):
+        kit=next(iter(KIT_REFS_V2))
+        self.json("request.json",{"contract":CONTRACT_V2,"profile":"terrania","jobId":self.job,"assetId":self.asset,"kitCommit":kit})
+        (self.root/"kit-commit.txt").write_text(kit)
+        views=["front","back","side","west"]
+        for n in range(8):
+            name=f"west_{n}.png"
+            raw=name.encode()
+            (self.root/"frames"/name).write_bytes(raw)
+            self.report["frameSha256"][name]=hashlib.sha256(raw).hexdigest()
+        self.report.update(contract="CH_TERRANIA_CANDIDATE_SHEET_V2",layoutVersion=2,rows=views,
+                           registryCandidate={"cell":160},frameResolution=[480,480])
+        self.report["sheet"].update(poses=32,size=[1280,640],layoutVersion=2,rows=4,views=views,maxBytes=350000,budgetStatus="provisional")
+        self.report["cache"]={"fingerprint":"a"*64,"rendered":32,"reused":0}
+        self.json("checkpoint.json",{"contract":"CH_TERRANIA_FRAME_CACHE_V2","fingerprint":"a"*64,"frames":self.report["frameSha256"]})
+        self.json("preflight-state.json",{"ExitCode":0,"OOMKilled":False})
+        self.json("geometry-preflight.json",{"contract":"CH_TERRANIA_GEOMETRY_PREFLIGHT_V2","status":"pass",
+                  "layoutVersion":2,"resolution":480,"assetId":self.asset,"poses":{name:{} for name in self.report["frameSha256"]},"promotion":"candidate-not-approved"})
+        self.json("visual-audit.json",{"contract":"CH_TERRANIA_VISUAL_AUDIT_V2","assetId":self.asset,
+                  "sheet":self.report["sheet"],"views":{view:{"frames":[{}]*8} for view in views},
+                  "status":"review-required","promotion":"candidate-not-approved","flags":[]})
+        self.report["reviewEvidence"]={key:hashlib.sha256((self.root/name).read_bytes()).hexdigest()
+                for name,key in (("geometry-preflight.json","geometrySha256"),("visual-audit.json","visualSha256"))}
+        self.json("report.json",self.report)
+
+    def test_v2_manifest_and_summary(self):
+        self.v2_package()
+        manifest=verify(self.root)
+        self.assertEqual(manifest["contract"],"CH_TERRANIA_ARTIFACT_V2")
+        self.assertEqual(len(manifest["files"]),43)
+        self.json("artifact-manifest.json",manifest)
+        result=self.summary()
+        self.assertEqual(result["status"],"pass")
+        self.assertEqual(result["contract"],"CH_TERRANIA_BAKE_RESULT_V2")
+        self.assertEqual(result["frames"],32)
+        self.assertEqual(result["review"]["geometryPoses"],32)
+        self.assertLess(len(json.dumps(result)),1200)
+
+    def test_v2_rejects_missing_west_or_legacy_cache(self):
+        self.v2_package()
+        target=self.root/"frames/west_7.png"
+        raw=target.read_bytes()
+        target.unlink()
+        with self.assertRaisesRegex(ValueError,"inventory"):
+            verify(self.root)
+        target.write_bytes(raw)
+        self.json("checkpoint.json",{"contract":"CH_TERRANIA_FRAME_CACHE_V1","fingerprint":"a"*64,"frames":self.report["frameSha256"]})
+        with self.assertRaisesRegex(ValueError,"Checkpoint"):
+            verify(self.root)
+
+    def test_v2_requires_review_and_correct_layout(self):
+        self.v2_package()
+        self.report["sheet"]["size"]=[1280,480]
+        self.json("report.json",self.report)
+        with self.assertRaisesRegex(ValueError,"layout"):
+            verify(self.root)
+        self.report["sheet"]["size"]=[1280,640]
+        self.report.pop("reviewEvidence")
+        self.json("report.json",self.report)
+        with self.assertRaisesRegex(ValueError,"review"):
+            verify(self.root)
 
     def test_preflight_failure(self):
         self.outcomes["preflight"]="failure"

@@ -1,6 +1,6 @@
 # Terrania canonical bake — agent quick start
 
-> **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Leitura/auditoria V2 implementada (layout explícito); execução e limites finais pendentes.
+> **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Leitura/auditoria V2 implementada (layout explícito); roteamento candidato V2 preparado; execução real e limites finais pendentes.
 
 Profile `terrania` (bpy 5.3.0), not experimental `terrania_actor`.
 
@@ -40,4 +40,14 @@ Correção após run 47552670687: a primeira pose do caranguejo encontrou uma in
 
 `python tools/terrania/visual_audit.py --layout-version 2 --sheet /path/to/candidate.png --recipe /path/to/recipe.json --out /tmp/audit-v2.json`. V2 usa nomes front/back/side/west e orçamento candidato 350000 bytes. V1 continua padrão; não passa folha 8×4 como V1. A receita estrutural atual do jogo ainda tem ID V1 (ADR 0237); não inferir versão pelo ID. Sem nova fila, cache, promoção ou render V2 neste passo.
 
-O núcleo de preflight/render e cache aceita `--layout-version 2` de forma explícita. **Não executar via workflow atual:** roteador, staging de revisão do kit, nomes de cache no Actions e verificador de resultado V2 ainda pendentes. Não usar a opção V2 com kit histórico de três direções; plano recusa quantidade e rotações divergentes. Nenhuma aprovação automática.
+O núcleo de preflight/render e cache aceita `--layout-version 2` de forma explícita. O roteamento V2 agora exige pedido V2 e kit fixado de quatro vistas; homologação por piloto ainda pendente. Não usar a opção V2 com kit histórico de três direções; plano recusa quantidade e rotações divergentes. Nenhuma aprovação automática.
+
+## Pedido candidato V2
+
+Contrato CH_TERRANIA_BAKE_REQUEST_V2: mesmos cinco campos, kitCommit fixado em fdcaca5b5f9c49c500ce16ee97c6372c9382f993, revisão ADR 0237 com quatro vistas e empacotador 8×4. V1 continua limitado aos dois kits históricos; não misturar kits/layouts. Exemplo (não é pedido submetido):
+
+```json
+{"contract":"CH_TERRANIA_BAKE_REQUEST_V2","profile":"terrania","jobId":"coral-crab.full-v2.example","assetId":"coral-crab","kitCommit":"fdcaca5b5f9c49c500ce16ee97c6372c9382f993"}
+```
+
+Workflow usa layout e contagem derivados do pedido, preflight de 32 poses, cache/fingerprint V2 e manifesto CH_TERRANIA_ARTIFACT_V2. V2 exige checkpoint, preflight limpo, auditoria das quatro vistas e relatório compatível. Resumo de sucesso CH_TERRANIA_BAKE_RESULT_V2; falha antes da resolução pode usar envelope V1. Limite candidato 350000 bytes, sem paleta automática; publicação no jogo ainda limitada pelo contrato do Terrania. O primeiro piloto é separado, sem promoção ou alteração de VPS. Nenhuma alteração nos pedidos históricos.

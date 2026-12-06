@@ -29,7 +29,7 @@
       "blender": "5.3.0",
       "execution": "GitHub Actions / pinned GHCR image; VPS not installed",
       "operations": [],
-      "authoringPolicy": "V1 legacy bake; migrate to 8x4 independent views per V2 guide; explicit visual/runtime review",
+      "authoringPolicy": "V2 candidate bake; four independent views; explicit visual/runtime review",
       "authority": "Softdown-prog/Terrania",
       "runtimeContractSource": "scripts/sprites3d/studio/terrania_creature_studio_v1.json",
       "kitSource": "scripts/sprites3d/kit.py",
@@ -53,7 +53,7 @@
       "limitations": [
         "No canonical Terrania CLI job yet",
         "No automatic game promotion",
-        "8x4 explicit read-only audit available; V2 bake not implemented; see spriteMigration"
+        "8x4 candidate routing available; real pilot and final budget pending"
       ]
     },
     "terrania-experimental": {
