@@ -87,15 +87,26 @@ jobs:
           node scripts/sprites3d/preview.mjs out/v2-review/old-vs-candidate.png coral-crab
           node --experimental-strip-types scripts/sprites3d/find-spawn.mts coral-crab -960 960 3550 11500 > out/v2-review/spawn.json
           read -r hx hy < <(node -e 'const x=require("./out/v2-review/spawn.json"); console.log(x.hero.x,x.hero.y)')
-          npm run dev > out/v2-review/dev.log 2>&1 &
+          setsid npm run dev > out/v2-review/dev.log 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          cleanup() {
+            kill -TERM -- "-$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
           for i in $(seq 1 120); do
             if curl -fsS http://127.0.0.1:5173/jogar/ >/dev/null; then break; fi
             sleep 1
           done
           curl -fsS http://127.0.0.1:5173/jogar/ >/dev/null
           node scripts/sprites3d/record-fight.mjs 'Caranguejo de Coral Gigante' "$hx" "$hy" knight out/v2-review
+          cleanup
+          trap - EXIT
+          for i in $(seq 1 20); do
+            if ! curl -fsS --max-time 1 http://127.0.0.1:5173/jogar/ >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          if curl -fsS --max-time 1 http://127.0.0.1:5173/jogar/ >/dev/null 2>&1; then echo 'Capture server still running'; exit 1; fi
       - name: Desktop and emulated Android regression
         working-directory: game
         run: npx playwright test tests/browser/app.spec.ts tests/browser/character-controls.spec.ts --project=desktop --project=android
