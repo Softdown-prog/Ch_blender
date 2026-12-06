@@ -35,9 +35,11 @@ test("QA V2: Cavaleiro persegue e derrota a Serpente natural com sprite real",as
   if(await toggle.getAttribute("aria-expanded")!=="true")await activate(toggle);
   const rows=page.locator('.battle-entry[aria-label^="Selecionar Serpente Abissal da Tempestade,"]');
   await expect.poll(async()=>{await page.clock.runFor(80);return rows.count();},{intervals:[50]}).toBeGreaterThan(0);
-  const row=rows.first();
-  const id=await row.getAttribute("data-creature-id");
+  const id=await rows.first().getAttribute("data-creature-id");
   expect(id).toMatch(/^regional:842136:/);
+  const row=page.locator(`.battle-entry[data-creature-id="${id}"]`);
+  const readSave=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("terrania-origins-v1")!));
+  expect((await readSave()).defeated).not.toContain(id);
   const before=await row.getAttribute("aria-label");
   expect(before).toContain("290 de 290");
   await expect.poll(async()=>{
@@ -48,7 +50,6 @@ test("QA V2: Cavaleiro persegue e derrota a Serpente natural com sprite real",as
   await activate(row);
   await page.clock.runFor(100);
   await expect(page.locator("#classicTarget")).toContainText("Serpente Abissal da Tempestade");
-  const readSave=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("terrania-origins-v1")!));
   await expect.poll(async()=>{
     await page.clock.runFor(240);
     return (await readSave()).defeated?.includes(id);
@@ -56,8 +57,10 @@ test("QA V2: Cavaleiro persegue e derrota a Serpente natural com sprite real",as
   const save=await readSave();
   const frames=await page.evaluate(()=>Array.from((window as any).__chSerpentFrames));
   await page.screenshot({path:info.outputPath("serpent-after.png")});
-  expect(save.kills).toBeGreaterThan(0);
+  // kills counts only slimes; regional defeats are recorded by their exact ID.
+  expect(save.defeated).toContain(id);
+  await expect.poll(async()=>{await page.clock.runFor(32);return row.count();},{intervals:[50]}).toBe(0);
   expect(errors).toEqual([]);
   console.log("CH_SERPENT_QA "+JSON.stringify({profile:info.project.name,targetId:id,initialLabel:before,
-    defeated:true,kills:save.kills,heroHp:save.hp,spriteFrames:frames,errors}));
+    defeated:true,slimeKills:save.kills,heroHp:save.hp,spriteFrames:frames,errors}));
 });

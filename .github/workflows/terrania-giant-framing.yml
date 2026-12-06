@@ -1,0 +1,55 @@
+name: Terrania - legacy giant framing
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/terrania/legacy_giant_candidate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  giant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: 9d36bd76a59515f728f845e4d8a5cc4c52544c06
+          path: game
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/sprites3d
+            public/creatures
+      - run: |
+          set -euo pipefail
+          mkdir -p out/giant/frames staged
+          chmod 0777 out/giant/frames
+          python3 tools/terrania/legacy_giant_candidate.py prepare game/scripts/sprites3d/ice_giant.py staged/ice_giant.py
+          cp game/public/creatures/ice-giant.png out/giant/reference.png
+          sha256sum staged/ice_giant.py game/scripts/sprites3d/ice_giant.py > out/giant/sources.sha256
+          python3 tools/terrania/vps/host_check.py --docker-root "$(docker info --format '{{.DockerRootDir}}')"
+          docker pull "$PROBE_IMAGE"
+          docker run --rm --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 \
+            --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD/staged,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/giant/frames,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1500s \
+            python -u /src/ice_giant.py -- /out 480 64 all > out/giant/render.log 2>&1
+          python3 -m venv /tmp/ch-giant
+          /tmp/ch-giant/bin/pip install 'Pillow==13.0.0'
+          /tmp/ch-giant/bin/python game/scripts/sprites3d/build_atlas.py out/giant/frames out/giant/ice-giant.png 160
+          /tmp/ch-giant/bin/python tools/terrania/legacy_giant_candidate.py verify out/giant/frames out/giant/ice-giant.png out/giant/report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: giant-framing-candidate
+          path: out/giant/
+          if-no-files-found: warn
+          retention-days: 14
