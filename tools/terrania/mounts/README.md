@@ -87,6 +87,15 @@ antes do gate humano; seus próprios hashes são registrados separadamente.
 `mount_parts.py` rejeita fontes, espécies, poses, qualidade e partes misturadas;
 `assemble_mount.py` confere os pixels e gera a folha RGBA 13×8 em célula 192.
 
-Os executores equinos aceitos foram preservados. O final do bode ainda exige
-resultado real, verificação independente e captura no jogo desktop/Android
-antes de sua admissão. O aceite não autoriza merge, deploy ou worker na VPS.
+Os executores equinos aceitos foram preservados. O final do bode passou no run 47674579106: quatro partes e coletor, 104
+quadros a 64 amostras, RGBA 2496×1536, 1359381 bytes PNG e 15335424 bytes
+decodificados. Hash `827ad5625224489738fb3242224d9f54925a8a1b24a9604cf41b69fb2fed0dfd`.
+A conferência independente verificou os insumos contra os blobs fixados, os
+104 quadros, quatro recibos de partes, soquetes, anatomia e atlas. Capturas
+no jogo desktop/Android ainda são necessárias antes da admissão final. O aceite não autoriza merge, deploy ou worker na VPS.
+
+Os heróis novos citados pelo dono ainda não chegaram para esta revisão.
+Quando recebidos, validar cada aparência montada nas oito direções, em repouso
+e caminhada, verificando assento, mãos, pernas e sobreposição. O aceite atual
+não certifica personagens futuros. ADR de integração das montarias: 0245;
+autoria histórica equina 0242/caprina 0244 preservada byte a byte.
