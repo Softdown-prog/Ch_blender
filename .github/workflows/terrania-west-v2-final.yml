@@ -1,0 +1,103 @@
+name: Terrania - approved west V2 candidates
+on:
+  push:
+    branches: [feat/west-creatures-v2]
+    paths: [tools/terrania/reviews/west/*.approval.json]
+permissions:
+  contents: read
+  packages: read
+  actions: read
+concurrency:
+  group: terrania-west-v2-final
+  cancel-in-progress: false
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      assets: ${{ steps.select.outputs.assets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: select
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'tools/terrania/reviews/west/*.approval.json' > /tmp/reviews.txt
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          assets=[]
+          allowed={'basalt-golem','cliff-draconid','summit-griffin','magma-salamander'}
+          for line in Path('/tmp/reviews.txt').read_text().splitlines():
+              r=json.loads(Path(line).read_text())
+              asset=r['assetId']
+              assert asset in allowed and r['proxyReviewed'] is True and type(r['proxyRunId']) is int
+              assert isinstance(r['reviewer'],str) and r['reviewer'].strip()
+              assets.append({'asset':asset,'approval':line,'run':r['proxyRunId']})
+          assert assets and len({x['asset'] for x in assets})==len(assets)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('assets='+json.dumps(assets,separators=(',',':'))+'\n')
+          PY
+  final:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.assets) }}
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+      ASSET: ${{ matrix.asset }}
+      APPROVAL: ${{ matrix.approval }}
+      PROXY_RUN: ${{ matrix.run }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          path: canonical-terrania
+          persist-credentials: false
+          sparse-checkout: scripts/sprites3d
+      - name: Download the exact reviewed proxy artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download "$PROXY_RUN" --repo "$GITHUB_REPOSITORY" --name "west-v2-$ASSET" --dir review-proxy
+      - name: Pull canonical image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Validate review, preflight 32 poses, render and audit candidate
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          chmod 0777 out
+          docker run --rm --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 \
+            --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD,dst=/repo,readonly" \
+            --mount "type=bind,src=$PWD/canonical-terrania,dst=/canonical,readonly" \
+            --mount "type=bind,src=$PWD/out,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1200s \
+            python -u /repo/tools/terrania/candidate_v2.py --terrania-root /canonical \
+            --asset "$ASSET" --stage final --output /out/final \
+            --proxy /repo/review-proxy/proxy --approval "/repo/$APPROVAL" > out/render.log 2>&1
+          grep '^CH_V2_' out/render.log
+      - name: Upload candidate and its full provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: west-v2-final-${{ matrix.asset }}
+          path: out/
+          retention-days: 14
