@@ -20,3 +20,31 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tools/procedural -p 'test_*.py' -v
+  real-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: a68b053aab2e367229d50ff7c69c2c208648636c
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sample real map and validate plan
+        run: |
+          set -euo pipefail
+          mkdir -p out/procedural-test
+          node tools/procedural/sample-terrania.mts game 842136 0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0 > out/procedural-test/observations.json
+          python3 tools/procedural/planner.py out/procedural-test/observations.json > out/procedural-test/plan.json
+          python3 -c 'import json; p=json.load(open("out/procedural-test/plan.json")); assert p["coverage"]["tiles"] == 2048; assert sum(a["instances"] for a in p["assets"] if "/ground:" in a["id"]) == 2048; print(json.dumps({k:p[k] for k in ("coverage","assets","unresolved")},indent=2))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: procedural-real-map
+          path: out/procedural-test/
