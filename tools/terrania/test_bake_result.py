@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bake_result import FRAMES, STAGES, verify, compact_result
+from bake_result import FRAMES, STAGES, verify, compact_result, V2_CGROUP_LIMIT_BYTES, V2_RENDER_TIMEOUT_SECONDS
 from bake_request import KIT_REFS, KIT_REFS_V2, CONTRACT, CONTRACT_V2
 
 
@@ -150,11 +150,13 @@ class BakeResultTests(unittest.TestCase):
             (self.root/"frames"/name).write_bytes(raw)
             self.report["frameSha256"][name]=hashlib.sha256(raw).hexdigest()
         self.report.update(contract="CH_TERRANIA_CANDIDATE_SHEET_V2",layoutVersion=2,rows=views,
-                           registryCandidate={"cell":160},frameResolution=[480,480])
+                           registryCandidate={"cell":160},frameResolution=[480,480],
+                           threads=2,samples=64,cgroupPeakBytes=475648000,processPeakRSSMiB=672.59)
+        self.json("state.json",{"ExitCode":0,"OOMKilled":False,"Status":"exited"})
         self.report["sheet"].update(poses=32,size=[1280,640],layoutVersion=2,rows=4,views=views,maxBytes=350000,budgetStatus="provisional")
         self.report["cache"]={"fingerprint":"a"*64,"rendered":32,"reused":0}
         self.json("checkpoint.json",{"contract":"CH_TERRANIA_FRAME_CACHE_V2","fingerprint":"a"*64,"frames":self.report["frameSha256"]})
-        self.json("preflight-state.json",{"ExitCode":0,"OOMKilled":False})
+        self.json("preflight-state.json",{"ExitCode":0,"OOMKilled":False,"Status":"exited"})
         self.json("geometry-preflight.json",{"contract":"CH_TERRANIA_GEOMETRY_PREFLIGHT_V2","status":"pass",
                   "layoutVersion":2,"resolution":480,"assetId":self.asset,"poses":{name:{} for name in self.report["frameSha256"]},"promotion":"candidate-not-approved"})
         self.json("visual-audit.json",{"contract":"CH_TERRANIA_VISUAL_AUDIT_V2","assetId":self.asset,
@@ -175,7 +177,45 @@ class BakeResultTests(unittest.TestCase):
         self.assertEqual(result["contract"],"CH_TERRANIA_BAKE_RESULT_V2")
         self.assertEqual(result["frames"],32)
         self.assertEqual(result["review"]["geometryPoses"],32)
+        self.assertEqual(result["resources"],{"cgroupPeakBytes":475648000,"processPeakRSSMiB":672.59,
+                                              "threads":2,"samples":64})
         self.assertLess(len(json.dumps(result)),1200)
+
+    def test_v2_requires_valid_resource_metrics(self):
+        self.v2_package()
+        original = self.report.copy()
+        for field, values in {
+            "seconds": [None, True, 0, float("nan"), float("inf"), V2_RENDER_TIMEOUT_SECONDS+1],
+            "processPeakRSSMiB": [None, False, 0, float("nan"), float("inf")],
+            "cgroupPeakBytes": [None, True, 0, 1.5, V2_CGROUP_LIMIT_BYTES+1],
+            "samples": [None, 8, 64.0],
+            "threads": [None, 4, 2.0],
+        }.items():
+            for value in values:
+                with self.subTest(field=field,value=value):
+                    self.json("report.json",{**original,field:value})
+                    with self.assertRaises(ValueError):
+                        verify(self.root)
+            missing = original.copy()
+            missing.pop(field)
+            self.json("report.json",missing)
+            with self.assertRaises(ValueError):
+                verify(self.root)
+        self.json("report.json",{**original,"seconds":V2_RENDER_TIMEOUT_SECONDS,
+                                "cgroupPeakBytes":V2_CGROUP_LIMIT_BYTES})
+        self.assertEqual(verify(self.root)["layoutVersion"],2)
+
+    def test_v2_requires_exited_containers(self):
+        self.v2_package()
+        for name in ("state.json","preflight-state.json"):
+            for state in ({"ExitCode":0,"OOMKilled":False,"Status":"running"},
+                          {"ExitCode":False,"OOMKilled":False,"Status":"exited"},
+                          {"ExitCode":0,"OOMKilled":True,"Status":"exited"}):
+                with self.subTest(name=name,state=state):
+                    self.json(name,state)
+                    with self.assertRaisesRegex(ValueError,"exit cleanly"):
+                        verify(self.root)
+            self.json(name,{"ExitCode":0,"OOMKilled":False,"Status":"exited"})
 
     def test_v2_rejects_missing_west_or_legacy_cache(self):
         self.v2_package()

@@ -34,6 +34,28 @@ def require(ok, message):
         raise ValueError(message)
 
 
+# Existing canonical candidate workflow envelope, not a new VPS admission policy.
+V2_CGROUP_LIMIT_BYTES = 1536 * 1024 * 1024
+V2_RENDER_TIMEOUT_SECONDS = 1200 + 15
+
+
+def v2_resources(report):
+    seconds = report.get("seconds")
+    rss = report.get("processPeakRSSMiB")
+    peak = report.get("cgroupPeakBytes")
+    require(type(seconds) in (int, float) and 0 < seconds <= V2_RENDER_TIMEOUT_SECONDS,
+            "Missing or excessive V2 render duration")
+    require(type(rss) in (int, float) and 0 < rss < float("inf"),
+            "Invalid V2 process RSS")
+    require(type(peak) is int and 0 < peak <= V2_CGROUP_LIMIT_BYTES,
+            "Missing or excessive V2 cgroup peak")
+    require(type(report.get("threads")) is int and report["threads"] == 2
+            and type(report.get("samples")) is int and report["samples"] == 64,
+            "Unexpected V2 render settings")
+    return {"cgroupPeakBytes": peak, "processPeakRSSMiB": rss,
+            "threads": report["threads"], "samples": report["samples"]}
+
+
 def read_json(root, name):
     return json.loads(safe_file(root, name).read_text(encoding="utf-8"))
 
@@ -91,6 +113,9 @@ def verify(root, expected_job=None, expected_asset=None):
     files += [record(root, p) for p in ("request.json", "report.json", "state.json",
                                        "kit-commit.txt", "image.txt", "inputs.sha256")]
     if version==2:
+        v2_resources(report)
+        require(state.get("Status") == "exited" and type(state.get("ExitCode")) is int,
+                "V2 render container did not exit cleanly")
         cell=report["registryCandidate"]["cell"]
         require(type(cell) is int and 64<=cell<=256 and sheet.get("size")==[8*cell,4*cell]
                 and sheet.get("layoutVersion")==2 and sheet.get("rows")==4
@@ -99,7 +124,9 @@ def verify(root, expected_job=None, expected_asset=None):
                 and report.get("frameResolution")==[3*cell,3*cell], "Invalid V2 sheet layout evidence")
         require("cache" in report and "reviewEvidence" in report,"V2 requires checkpoint and review evidence")
         prestate=read_json(root,"preflight-state.json")
-        require(prestate.get("ExitCode")==0 and prestate.get("OOMKilled") is False,"Preflight did not exit cleanly")
+        require(type(prestate.get("ExitCode")) is int and prestate["ExitCode"]==0
+                and prestate.get("OOMKilled") is False and prestate.get("Status")=="exited",
+                "Preflight did not exit cleanly")
         files.append(record(root,"preflight-state.json"))
     if "cache" in report:
         cache = report["cache"]
@@ -175,6 +202,8 @@ def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asse
         result.update(status="pass", stage="complete", code="OK", sheet=manifest["files"][0],
                       frames=count, seconds=report["seconds"], artifact={"id": artifact_id, "url": artifact_url},
                       promotion="candidate-not-approved")
+        if version==2:
+            result["resources"] = v2_resources(report)
         if "cache" in report:
             result["cache"] = report["cache"]
         if "reviewEvidence" in report:
