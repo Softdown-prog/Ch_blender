@@ -1,0 +1,152 @@
+name: Terrania - approved mountain goat final
+on:
+  push:
+    branches: [feat/terrania-mounts-3d]
+    paths:
+      - tools/terrania/mounts/approvals/mountain-goat.preview-001.json
+      - tools/terrania/mounts/render_part.py
+      - tools/terrania/mounts/assemble_mount.py
+      - tools/terrania/mounts/mount_parts.py
+      - tools/terrania/mounts/mount_review.py
+      - .github/workflows/terrania-mounts-goat-final.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: terrania-mounts-goat-final
+  cancel-in-progress: false
+jobs:
+  mountain-goat-part:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - part: axial
+            first: front
+            second: back
+          - part: lateral
+            first: side
+            second: west
+          - part: front-diagonal
+            first: frontSide
+            second: frontWest
+          - part: back-diagonal
+            first: backSide
+            second: backWest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+      GAME_REF: a1728c28bcd0ca33c4700322ca147091099a6b81
+      FIRST_VIEW: ${{ matrix.first }}
+      SECOND_VIEW: ${{ matrix.second }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          path: canonical-terrania
+          persist-credentials: false
+          sparse-checkout: scripts/sprites3d
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: a1728c28bcd0ca33c4700322ca147091099a6b81
+          path: game-contract
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/sprites3d/mounts
+            src/render
+      - name: Check pose contract, IK and pinned references
+        run: |
+          set -euo pipefail
+          test "$(git -C game-contract rev-parse HEAD)" = "$GAME_REF"
+          test "$(git -C canonical-terrania rev-parse HEAD)" = fdcaca5b5f9c49c500ce16ee97c6372c9382f993
+          python3 -m unittest discover -s tools/terrania/mounts -p 'test_*.py' -v
+          python3 -m py_compile tools/terrania/mounts/render_part.py tools/terrania/mounts/handoffs/mountain-goat/mountain_goat.py
+      - name: Download the exact owner-reviewed preview
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download 47671249415 --repo "$GITHUB_REPOSITORY" --name mount-preview-mountain-goat --dir reviewed-proxy
+      - name: Pull canonical Blender image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Validate 104 poses and render this 26-frame part at 64 samples
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          chmod 0777 out
+          docker run --rm --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 \
+            --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD,dst=/repo,readonly" \
+            --mount "type=bind,src=$PWD/canonical-terrania,dst=/canonical,readonly" \
+            --mount "type=bind,src=$PWD/game-contract,dst=/game-contract,readonly" \
+            --mount "type=bind,src=$PWD/out,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 1200s \
+            python -u /repo/tools/terrania/mounts/render_part.py --canonical-root /canonical \
+            --game-root /game-contract --game-commit "$GAME_REF" --asset mountain-goat --output /out/part --views "$FIRST_VIEW" "$SECOND_VIEW" \
+            --proxy /repo/reviewed-proxy/proxy --approval /repo/tools/terrania/mounts/approvals/mountain-goat.preview-001.json > out/render.log 2>&1
+          grep '^CH_MOUNT_' out/render.log
+      - name: Upload complete part, checkpoint and provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mount-final-mountain-goat-part-${{ matrix.part }}
+          path: out/
+          retention-days: 14
+
+  mountain-goat-final:
+    needs: mountain-goat-part
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download only the four parts from this run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'mount-final-mountain-goat-part-*' --dir rendered-parts
+      - name: Pull canonical image for Pillow and audit
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Reject incomplete or mixed parts and assemble the 104-frame atlas
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          chmod 0777 out
+          docker run --rm --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 \
+            --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --mount "type=bind,src=$PWD,dst=/repo,readonly" \
+            --mount "type=bind,src=$PWD/out,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 600s \
+            sh -c 'python -m unittest discover -s /repo/tools/terrania/mounts/pixels -p "test_*.py" && python -u /repo/tools/terrania/mounts/assemble_mount.py --asset mountain-goat --parts /repo/rendered-parts --output /out/final' > out/assembly.log 2>&1
+          grep '^CH_MOUNT_' out/assembly.log
+      - name: Upload full atlas and all 104 frame hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mount-final-mountain-goat
+          path: out/
+          retention-days: 14

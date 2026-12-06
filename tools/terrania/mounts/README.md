@@ -71,3 +71,22 @@ e mantém o kit único; não modifica `proxy.py` nem as fontes aprovadas do cava
 Workflow isolado `terrania-mounts-goat-preview.yml`: somente a prévia do bode,
 sem fila das outras oito e sem final automático. Nove testes novos cobrem os
 arquivos permitidos, assento, pernas e chifres. Revisão visual ainda pendente.
+# Final do Bode Montanhês Gigante aprovado
+
+O dono respondeu **“Aprovo o visual”** à comparação do run
+[47671249415](https://github.com/Softdown-prog/Ch_blender/actions/runs/47671249415).
+O recibo `approvals/mountain-goat.preview-001.json` fixa fonte, fingerprint,
+duas imagens da prévia, pranchas com herói e a mensagem literal. A receita
+histórica permanece com o estado em que foi escrita; o aceite fica separado.
+
+O workflow `terrania-mounts-goat-final.yml` executa somente essa espécie, em
+quatro partes de 26 quadros, 64 amostras e 576×576 por quadro. Usa o mesmo
+estúdio, imagem e kit fixados da prévia, duas CPUs/1536 MiB, até duas partes
+simultâneas. `render_part.py` reconstrói exatamente os insumos de `preview.py`
+antes do gate humano; seus próprios hashes são registrados separadamente.
+`mount_parts.py` rejeita fontes, espécies, poses, qualidade e partes misturadas;
+`assemble_mount.py` confere os pixels e gera a folha RGBA 13×8 em célula 192.
+
+Os executores equinos aceitos foram preservados. O final do bode ainda exige
+resultado real, verificação independente e captura no jogo desktop/Android
+antes de sua admissão. O aceite não autoriza merge, deploy ou worker na VPS.
