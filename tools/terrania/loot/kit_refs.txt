@@ -1,0 +1,2 @@
+# Commits do Terrania liberados para o bake dos icones 3D dos itens (um por linha, 40 hex; o commit precisa conter scripts/sprites3d/loot_icons.py)
+17e5ad1faf6be91c179643fdbae6f19f6f28347d
