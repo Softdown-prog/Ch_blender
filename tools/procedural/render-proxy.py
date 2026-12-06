@@ -145,7 +145,13 @@ def render():
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.view_settings.view_transform = "Standard"
-    scene.world.color = (.25,.25,.25)
+    # Empty factory settings do not create a World datablock.
+    world = bpy.data.worlds.new("Procedural preview world")
+    scene.world = world
+    world.use_nodes = True
+    background = world.node_tree.nodes.get("Background")
+    background.inputs["Color"].default_value = (.25, .25, .25, 1)
+    background.inputs["Strength"].default_value = .5
     bpy.ops.object.light_add(type="SUN", location=(20,-10,30))
     bpy.context.object.rotation_euler = (.4,-.4,-.2)
     bpy.context.object.data.energy = 2
