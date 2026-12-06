@@ -32,6 +32,12 @@ def crust_surface(x,y):
         if inside>=0:heights.append(cz+rz*math.sqrt(inside))
     if not heights:raise ValueError('Fissura fora da superfície da salamandra')
     return max(heights)
+
+def on_crust(x,y,lift=0):
+    spans=[rx*math.sqrt(1-((y-cy)/ry)**2) for _,(_,cy,_),(rx,ry,_) in body_lobes if abs(y-cy)<=ry]
+    if not spans:raise ValueError('Fissura além da crosta')
+    x=math.copysign(min(abs(x),max(spans)*.9),x)
+    return x,y,crust_surface(x,y)+lift
 sphere('skull',(0,-1.15,.63),(.5,.49,.26),M['crust'],parent=head)
 sphere('muzzle',(0,-1.5,.55),(.4,.29,.15),M['crust'],parent=head)
 sphere('lowerJaw',(0,-1.43,.42),(.37,.32,.08),M['dark'],parent=jaw)
@@ -52,20 +58,20 @@ for k in range(10):
     for side in (-1,1):
         offset=.035*math.sin(k*2.1)
         path=[(side*.1,y),(side*.26,y+.065+offset),(side*.37,y-.025),(side*.46,y+.025+offset)]
-        fault=[(x,yy,crust_surface(x,yy)) for x,yy in path]
+        fault=[on_crust(x,yy) for x,yy in path]
         tube(f'faultBed{side}{k}',[(x,yy,zz-.012) for x,yy,zz in fault],
              [.034,.033,.03,.025],M['dark'],parent=body)
         tube(f'fissure{side}{k}',[(x,yy,zz+.017) for x,yy,zz in fault],
              [.02,.018,.016,.012],M['ember'],parent=body)
         if k%2==0:
             branch=[(side*.3,y+.02),(side*.4,y+.1),(side*.45,y+.14)]
-            tube(f'lavaBranch{side}{k}',[(x,yy,crust_surface(x,yy)+.015) for x,yy in branch],
+            tube(f'lavaBranch{side}{k}',[on_crust(x,yy,.015) for x,yy in branch],
                  [.015,.012,.008],M['lava'],parent=body)
         sphere(f'crustPlate{side}{k}',(side*(.27+.02*(k%2)),y+.08,.86),(.15,.095,.048),
                M['edge'] if k%3==0 else M['crust'],sub=2,parent=body,flat=True,rot=(0,0,side*.15))
 for side in (-1,1):
     path=[(side*(.22+.04*math.sin(i*1.7)),y) for i,y in enumerate((-.8,-.45,-.1,.25,.6,.9))]
-    tube(f'connectedLava{side}',[(x,y,crust_surface(x,y)+.016) for x,y in path],
+    tube(f'connectedLava{side}',[on_crust(x,y,.016) for x,y in path],
          [.014]*len(path),M['lava'],parent=body)
 for side in (-1,1):
     for k in range(4):
