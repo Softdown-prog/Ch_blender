@@ -1,5 +1,10 @@
 # Terrania canonical bake — agent quick start
 
+**Candidatos Oeste V2:** [guia e medidas](WEST_V2.md). O executor isolado
+`candidate_v2.py` mede 32 poses, gera prévias das quatro vistas e bloqueia o
+final sem revisão humana vinculada aos hashes. Complementa o executor canônico
+V2 com o portão de revisão das prévias; ainda exige homologação visual e no jogo.
+
 > **Requisito V2 (decisão do dono, 05/12/2026):** quatro direções reais, 8×4/32 quadros, sem espelhar oeste. O conteúdo V1 abaixo descreve o executor atualmente implementado, não o novo requisito. Antes de novos bakes definitivos leia [migração V2](../../docs/TERRANIA_SPRITES_V2.md). Leitura/auditoria V2 implementada (layout explícito); roteamento candidato V2 preparado; execução real e limites finais pendentes.
 
 Profile `terrania` (bpy 5.3.0), not experimental `terrania_actor`.
