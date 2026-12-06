@@ -8,6 +8,13 @@ from kit import *
 R = recipe('basalt-golem')
 a = parse_args(R['render']['resolution'], R['render']['samples'])
 M = materials(R)
+for key,spec in R['weathering'].items():
+    nodes=M[key].node_tree.nodes;links=M[key].node_tree.links
+    noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=spec['scale'];noise.inputs['Detail'].default_value=spec['detail']
+    ramp=nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position=.23;ramp.color_ramp.elements[1].position=.78
+    ramp.color_ramp.elements[0].color=(*spec['low'],1);ramp.color_ramp.elements[1].color=(*spec['high'],1)
+    links.new(noise.outputs['Fac'],ramp.inputs['Fac']);links.new(ramp.outputs['Color'],nodes['Principled BSDF'].inputs['Base Color'])
 root = empty('root', (0, 0, 0))
 torso = empty('torso', (0, 0, 1.5), root)
 head = empty('head', (0, -.35, 2.75), torso)
@@ -26,7 +33,7 @@ for i in range(4):
     rock(f'chestPlate{i}', ((i%2-.5)*.1,-.64,z), (.69-i*.055,.18,.2), torso, 'edge', (0,.1,i*.07))
     fault=[(-.35,-.84,z+.09),(-.18,-.86,z-.035),(-.04,-.85,z+.015),(.14,-.84,z-.06)]
     tube(f'faultBed{i}',fault,[.047]*4,M['fault'],parent=torso)
-    tube(f'greenCrack{i}',[(x,y-.012,zz) for x,y,zz in fault],[.019]*4,M['rune'],parent=torso)
+    tube(f'greenCrack{i}',[(x,y-.04,zz) for x,y,zz in fault],[.019]*4,M['rune'],parent=torso)
 rock('skull', (0,-.32,2.87), (.57,.53,.53), head)
 rock('brow', (0,-.79,2.99), (.51,.15,.12), head, 'edge')
 rock('jaw', (0,-.66,2.57), (.4,.2,.15), head)
@@ -54,7 +61,7 @@ for s in (-1,1):
         z=1.9+k*.2
         fault=[(s*.84,-.42,z),(s*.99,-.51,z-.08),(s*1.11,-.49,z+.01)]
         tube(f'shoulderFault{s}{k}',fault,[.033]*3,M['fault'],parent=arms[s])
-        tube(f'shoulderMineral{s}{k}',[(x,y-.012,zz) for x,y,zz in fault],[.012]*3,M['mineral'],parent=arms[s])
+        tube(f'shoulderMineral{s}{k}',[(x,y-.03,zz) for x,y,zz in fault],[.012]*3,M['mineral'],parent=arms[s])
 # Marca assimétrica, parte real do modelo: permite revisar a vista oeste.
 for i,(x,y,z,scale) in enumerate(((-1.1,-.42,2.52,(.19,.1,.1)),(-1.25,-.36,2.5,(.12,.08,.07)),
                                 (-1.03,-.45,2.58,(.1,.07,.075)),(-1.17,-.43,2.43,(.09,.05,.06)))):

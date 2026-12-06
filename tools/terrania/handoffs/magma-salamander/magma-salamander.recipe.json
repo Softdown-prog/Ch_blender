@@ -113,8 +113,39 @@
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
     "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
-    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala."
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
+    "Inspeção da prévia: afastar o veio luminoso do fundo escuro para ele não ficar encoberto; variação mineral/fuligem vem de ruído de material definido nesta receita."
   ],
   "layoutVersion": 2,
-  "artRevision": 2
+  "artRevision": 2,
+  "weathering": {
+    "crust": {
+      "low": [
+        0.006995,
+        0.014444,
+        0.024158
+      ],
+      "high": [
+        0.059511,
+        0.052861,
+        0.043735
+      ],
+      "scale": 7,
+      "detail": 3
+    },
+    "edge": {
+      "low": [
+        0.038204,
+        0.023153,
+        0.021219
+      ],
+      "high": [
+        0.219526,
+        0.124772,
+        0.05448
+      ],
+      "scale": 9,
+      "detail": 3
+    }
+  }
 }

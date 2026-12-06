@@ -8,6 +8,13 @@ from kit import *
 R=recipe('magma-salamander')
 a=parse_args(R['render']['resolution'],R['render']['samples'])
 M=materials(R)
+for key,spec in R['weathering'].items():
+    nodes=M[key].node_tree.nodes;links=M[key].node_tree.links
+    noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=spec['scale'];noise.inputs['Detail'].default_value=spec['detail']
+    ramp=nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position=.23;ramp.color_ramp.elements[1].position=.78
+    ramp.color_ramp.elements[0].color=(*spec['low'],1);ramp.color_ramp.elements[1].color=(*spec['high'],1)
+    links.new(noise.outputs['Fac'],ramp.inputs['Fac']);links.new(ramp.outputs['Color'],nodes['Principled BSDF'].inputs['Base Color'])
 root=empty('root',(0,0,0))
 body=empty('body',(0,0,.5),root)
 head=empty('head',(0,-1.05,.57),body)
@@ -37,7 +44,7 @@ for k in range(10):
         fault=[(side*.1,y,.96),(side*.26,y+.065+offset,.95),
                (side*.37,y-.025,.86),(side*.5,y+.025+offset,.69)]
         tube(f'faultBed{side}{k}',fault,[.047,.044,.04,.034],M['dark'],parent=body)
-        tube(f'fissure{side}{k}',[(x,yy,zz+.018) for x,yy,zz in fault],
+        tube(f'fissure{side}{k}',[(x,yy,zz+.04) for x,yy,zz in fault],
              [.027,.024,.022,.017],M['ember'],parent=body)
         if k%2==0:
             tube(f'lavaBranch{side}{k}',[(side*.36,y+.01,.89),(side*.47,y+.13,.77),(side*.53,y+.17,.62)],

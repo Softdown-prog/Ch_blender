@@ -132,8 +132,39 @@
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
     "Preflight rejeitou o preparo após aprofundar o corpo. Enquadramento individual e célula ampliados, sem mudar estúdio ou reduzir resolução por unidade.",
     "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
-    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala."
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
+    "Inspeção da prévia: afastar o veio luminoso do fundo escuro para ele não ficar encoberto; variação mineral/fuligem vem de ruído de material definido nesta receita."
   ],
   "layoutVersion": 2,
-  "artRevision": 2
+  "artRevision": 2,
+  "weathering": {
+    "basalt": {
+      "low": [
+        0.021219,
+        0.033105,
+        0.045186
+      ],
+      "high": [
+        0.0865,
+        0.132868,
+        0.144128
+      ],
+      "scale": 5.5,
+      "detail": 3
+    },
+    "edge": {
+      "low": [
+        0.068478,
+        0.111932,
+        0.127438
+      ],
+      "high": [
+        0.242281,
+        0.300544,
+        0.270498
+      ],
+      "scale": 7,
+      "detail": 3
+    }
+  }
 }
