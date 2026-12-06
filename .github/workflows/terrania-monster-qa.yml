@@ -1,0 +1,55 @@
+name: Terrania - natural monster QA batches
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/terrania/qa/monster-batch.spec.ts'
+      - 'tools/terrania/qa/find-monster-batch.mts'
+      - '.github/workflows/terrania-monster-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [north, center, east]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: a68b053aab2e367229d50ff7c69c2c208648636c
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          cp tools/terrania/qa/find-monster-batch.mts game/scripts/sprites3d/ch-find-monster-batch.mts
+          cp tools/terrania/qa/monster-batch.spec.ts game/tests/browser/ch-monster-batch.spec.ts
+      - name: Resolve natural targets and run desktop / Android QA
+        working-directory: game
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm ci --prefix server --no-audit --no-fund
+          node --experimental-strip-types scripts/sprites3d/ch-find-monster-batch.mts "$BATCH"
+          npx playwright install --with-deps chromium
+          npx playwright test tests/browser/ch-monster-batch.spec.ts --project=desktop --project=android
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: monster-qa-${{ matrix.batch }}
+          path: |
+            game/out/monster-qa/
+            game/test-results/
+          if-no-files-found: warn
+          retention-days: 14
