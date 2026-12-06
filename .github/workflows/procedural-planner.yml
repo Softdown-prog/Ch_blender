@@ -75,6 +75,15 @@ jobs:
             --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render-proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
           grep '^CH_PROCEDURAL_PROXY ' out/procedural-test/proxy.log
           python3 -c 'import json; r=json.load(open("out/procedural-test/proxy-report.json")); assert r["groundFaces"] == 2048 and r["placementMismatches"] == 0 and len(r["renders"]) == 2'
+      - name: Compare registered terrain pixels and build review board
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/visual_audit.py /out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
