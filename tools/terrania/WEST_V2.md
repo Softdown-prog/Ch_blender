@@ -15,6 +15,25 @@ Cada modelo e receita está em seu próprio `handoffs/<espécie>/`. As paletas v
 dos painters equivalentes em `src/render/creatures/west/`; cores sRGB foram
 convertidas para RGB linear. Não houve mudança no estúdio nem no gameplay.
 
+## Revisão de cor e acabamento pedida pelo dono
+
+O dono aceitou a base e pediu mais cor e detalhe. A revisão 2 preserva escala,
+poses, pivô, câmera e luz, e exige novas prévias antes do final:
+
+- Golem: basalto azul-acinzentado mais escuro, falhas profundas, veios minerais,
+  musgo em pequenas manchas e olhos âmbar com cavidade visível.
+- Draconato: escamas azuladas sobrepostas, placas ventrais quentes, chifres de
+  osso, olhos com pupila e membranas de brasa com pregas e regiões de cor.
+- Grifo: corpo azul-ardósia, penas marfim e primárias escuras em duas camadas,
+  pontas afiladas e nervuras reais; olhos e bico dourados ganham contraste.
+- Salamandra: crosta escura e fosca, placas irregulares, fissuras ramificadas
+  laranja/douradas e detalhes nos olhos, focinho e mandíbula.
+
+As mudanças estão nos materiais e na geometria de cada receita/modelo. O
+estúdio continua canônico; os scripts também podem importar o kit quando
+copiados para `scripts/sprites3d/west/` no jogo. O aceite da base não é carimbo
+de aprovação dos novos hashes.
+
 `candidate_v2.py` complementa o executor canônico V2 com o portão das prévias,
 separado da fila V1 histórica. Usa o
 kit/preset/empacotador reais do checkout canônico fixado. Antes de renderizar,

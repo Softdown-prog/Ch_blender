@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "magma-salamander",
   "region": "west",
-  "adr": null,
+  "adr": "0238",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/magma_salamander.py",
@@ -41,66 +41,80 @@
     "crust": {
       "kind": "plain",
       "color": [
-        0.10462,
-        0.05286,
-        0.04231
+        0.022174,
+        0.025187,
+        0.031896
       ],
-      "rough": 0.72,
+      "rough": 0.88,
       "bump": [
-        55,
-        0.22
-      ]
+        85,
+        0.52
+      ],
+      "spec": 0.16
     },
     "dark": {
       "kind": "plain",
       "color": [
-        0.02217,
-        0.02843,
-        0.03955
+        0.006049,
+        0.01096,
+        0.017642
       ],
-      "rough": 0.72,
+      "rough": 0.9,
       "bump": [
-        55,
-        0.22
-      ]
+        110,
+        0.25
+      ],
+      "spec": 0.12
     },
     "edge": {
       "kind": "plain",
       "color": [
-        0.37124,
-        0.17789,
-        0.09759
+        0.130136,
+        0.066626,
+        0.036889
       ],
-      "rough": 0.72,
+      "rough": 0.84,
       "bump": [
-        55,
-        0.22
-      ]
+        90,
+        0.4
+      ],
+      "spec": 0.2
     },
     "ember": {
       "kind": "glow",
       "color": [
         1.0,
-        0.14413,
-        0.01938
+        0.366253,
+        0.024158
       ],
-      "strength": 2
+      "strength": 2.15
+    },
+    "lava": {
+      "kind": "glow",
+      "color": [
+        0.904661,
+        0.082283,
+        0.006512
+      ],
+      "strength": 1.9
     },
     "eye": {
       "kind": "glow",
       "color": [
         1.0,
-        0.50888,
-        0.13014
+        0.630757,
+        0.124772
       ],
-      "strength": 3
+      "strength": 1.8
     }
   },
   "lessons": [
     "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
-    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade."
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala."
   ],
-  "layoutVersion": 2
+  "layoutVersion": 2,
+  "artRevision": 2
 }

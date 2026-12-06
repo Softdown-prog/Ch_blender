@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "basalt-golem",
   "region": "west",
-  "adr": null,
+  "adr": "0238",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/basalt_golem.py",
@@ -41,59 +41,89 @@
     "basalt": {
       "kind": "plain",
       "color": [
-        0.16513,
-        0.15896,
-        0.14703
+        0.046665,
+        0.057805,
+        0.064803
       ],
-      "rough": 0.72,
+      "rough": 0.85,
       "bump": [
-        55,
-        0.22
-      ]
+        70,
+        0.45
+      ],
+      "spec": 0.2
     },
     "edge": {
       "kind": "plain",
       "color": [
-        0.45641,
-        0.38643,
-        0.32314
+        0.162029,
+        0.198069,
+        0.201556
       ],
-      "rough": 0.72,
+      "rough": 0.85,
       "bump": [
-        55,
-        0.22
+        90,
+        0.38
+      ],
+      "spec": 0.22
+    },
+    "fault": {
+      "kind": "plain",
+      "color": [
+        0.008568,
+        0.015209,
+        0.019382
+      ],
+      "rough": 0.85,
+      "bump": [
+        110,
+        0.2
+      ],
+      "spec": 0.12
+    },
+    "mineral": {
+      "kind": "plain",
+      "color": [
+        0.205079,
+        0.242281,
+        0.132868
+      ],
+      "rough": 0.62,
+      "bump": [
+        95,
+        0.2
       ]
     },
     "moss": {
       "kind": "plain",
       "color": [
-        0.16827,
-        0.28744,
-        0.13563
+        0.074214,
+        0.147027,
+        0.035601
       ],
-      "rough": 0.72,
+      "rough": 0.85,
       "bump": [
-        55,
-        0.22
-      ]
+        85,
+        0.65
+      ],
+      "spec": 0.1
     },
     "rune": {
       "kind": "glow",
       "color": [
-        0.16827,
-        0.28744,
-        0.13563
+        0.270498,
+        0.47932,
+        0.08022
       ],
-      "strength": 2
+      "strength": 1.15
     },
     "eye": {
       "kind": "glow",
       "color": [
         1.0,
-        0.521,
-        0.0999
+        0.42869,
+        0.036889
       ],
-      "strength": 3
+      "strength": 1.8
     }
   },
   "lessons": [
@@ -101,7 +131,9 @@
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
     "Preflight rejeitou o preparo após aprofundar o corpo. Enquadramento individual e célula ampliados, sem mudar estúdio ou reduzir resolução por unidade.",
-    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade."
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala."
   ],
-  "layoutVersion": 2
+  "layoutVersion": 2,
+  "artRevision": 2
 }

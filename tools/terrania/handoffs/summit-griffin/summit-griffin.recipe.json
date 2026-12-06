@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "summit-griffin",
   "region": "west",
-  "adr": null,
+  "adr": "0238",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/summit_griffin.py",
@@ -41,74 +41,121 @@
     "fur": {
       "kind": "fur",
       "base": [
-        0.2462,
-        0.27889,
-        0.34191
+        0.0865,
+        0.135633,
+        0.201556
       ],
       "tip": [
-        0.43415,
-        0.46778,
-        0.50888
+        0.266356,
+        0.371238,
+        0.48515
       ],
       "bump": [
-        90,
-        0.25
+        120,
+        0.38
       ],
-      "sss": 0.08
+      "sss": 0.05,
+      "sheen": 0.5
     },
     "feather": {
       "kind": "feather",
       "base": [
-        0.53328,
-        0.57112,
-        0.58408
+        0.723055,
+        0.693872,
+        0.571125
       ],
       "sheen": [
-        0.7454,
-        0.76815,
-        0.78354
-      ]
+        0.799103,
+        0.799103,
+        0.723055
+      ],
+      "rough": 0.54,
+      "coat": 0.06
+    },
+    "primary": {
+      "kind": "feather",
+      "base": [
+        0.03434,
+        0.068478,
+        0.122139
+      ],
+      "sheen": [
+        0.132868,
+        0.234551,
+        0.351533
+      ],
+      "rough": 0.47,
+      "coat": 0.08
     },
     "edge": {
       "kind": "plain",
       "color": [
-        0.2462,
-        0.27889,
-        0.34191
+        0.332452,
+        0.40724,
+        0.467784
       ],
-      "rough": 0.72,
+      "rough": 0.63,
       "bump": [
-        55,
-        0.22
+        170,
+        0.23
+      ]
+    },
+    "shaft": {
+      "kind": "plain",
+      "color": [
+        0.462077,
+        0.545724,
+        0.571125
+      ],
+      "rough": 0.59,
+      "bump": [
+        170,
+        0.1
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.008568,
+        0.024158,
+        0.040915
+      ],
+      "rough": 0.68,
+      "bump": [
+        100,
+        0.12
       ]
     },
     "gold": {
       "kind": "plain",
       "color": [
-        0.66539,
-        0.36131,
-        0.07227
+        0.715694,
+        0.3564,
+        0.043735
       ],
-      "rough": 0.72,
+      "rough": 0.4,
       "bump": [
-        55,
-        0.22
-      ]
+        160,
+        0.12
+      ],
+      "spec": 0.42
     },
     "eye": {
       "kind": "glow",
       "color": [
         1.0,
-        0.57758,
-        0.13287
+        0.564712,
+        0.104616
       ],
-      "strength": 2
+      "strength": 1.25
     }
   },
   "lessons": [
     "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
-    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz."
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala."
   ],
-  "layoutVersion": 2
+  "layoutVersion": 2,
+  "artRevision": 2
 }
