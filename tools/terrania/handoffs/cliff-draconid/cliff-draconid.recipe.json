@@ -1,0 +1,112 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "cliff-draconid",
+  "region": "west",
+  "adr": null,
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/cliff_draconid.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stride",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos"
+  },
+  "stage": {
+    "box": 6.5,
+    "targetZ": 1.6
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.5,
+    "footX": 96,
+    "footY": 138,
+    "shadowRadius": 24,
+    "barY": -75
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 76,
+    "growth": 1.9692307692307693,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "scale": {
+      "kind": "plain",
+      "color": [
+        0.13287,
+        0.12744,
+        0.14413
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.43415,
+        0.37124,
+        0.31855
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "membrane": {
+      "kind": "plain",
+      "color": [
+        0.25415,
+        0.07227,
+        0.0382
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.43415,
+        0.37124,
+        0.31855
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "ember": {
+      "kind": "glow",
+      "color": [
+        0.76815,
+        0.25818,
+        0.07819
+      ],
+      "strength": 1.3
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.93011,
+        0.49693,
+        0.07421
+      ],
+      "strength": 3
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono."
+  ],
+  "layoutVersion": 2
+}

@@ -1,0 +1,108 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "summit-griffin",
+  "region": "west",
+  "adr": null,
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/summit_griffin.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "gallop",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos"
+  },
+  "stage": {
+    "box": 6.8,
+    "targetZ": 1.45
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.5,
+    "footX": 96,
+    "footY": 132,
+    "shadowRadius": 26,
+    "barY": -65
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 86.3,
+    "growth": 1.8823529411764706,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.2462,
+        0.27889,
+        0.34191
+      ],
+      "tip": [
+        0.43415,
+        0.46778,
+        0.50888
+      ],
+      "bump": [
+        90,
+        0.25
+      ],
+      "sss": 0.08
+    },
+    "feather": {
+      "kind": "feather",
+      "base": [
+        0.53328,
+        0.57112,
+        0.58408
+      ],
+      "sheen": [
+        0.7454,
+        0.76815,
+        0.78354
+      ]
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.2462,
+        0.27889,
+        0.34191
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "gold": {
+      "kind": "plain",
+      "color": [
+        0.66539,
+        0.36131,
+        0.07227
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.57758,
+        0.13287
+      ],
+      "strength": 2
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono."
+  ],
+  "layoutVersion": 2
+}

@@ -1,0 +1,99 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "basalt-golem",
+  "region": "west",
+  "adr": null,
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/basalt_golem.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stomp",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos"
+  },
+  "stage": {
+    "box": 5.2,
+    "targetZ": 1.85
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.5,
+    "footX": 96,
+    "footY": 156,
+    "shadowRadius": 24,
+    "barY": -83
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 77.5,
+    "growth": 2.4615384615384617,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "basalt": {
+      "kind": "plain",
+      "color": [
+        0.16513,
+        0.15896,
+        0.14703
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.45641,
+        0.38643,
+        0.32314
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.16827,
+        0.28744,
+        0.13563
+      ],
+      "rough": 0.72,
+      "bump": [
+        55,
+        0.22
+      ]
+    },
+    "rune": {
+      "kind": "glow",
+      "color": [
+        0.16827,
+        0.28744,
+        0.13563
+      ],
+      "strength": 2
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.521,
+        0.0999
+      ],
+      "strength": 3
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono."
+  ],
+  "layoutVersion": 2
+}
