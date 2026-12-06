@@ -60,3 +60,14 @@ Não reaproveita os 75 frames antigos sem checkpoint de produtor. Novos renders
 gravam checkpoint com hash a cada frame; não se promove um checkpoint parcial.
 Seis regressões puras e duas fixtures de pixels no container cobrem a junção.
 Somente o coletor gera `mount-final-warhorse`; partes não são folhas finais.
+
+## Próxima montaria: Bode Montanhês Gigante
+
+Autorização explícita do dono para iniciar o próximo item do catálogo.
+[Autoria caprina](handoffs/mountain-goat/README.md), com modelo, receita,
+perfil dos chifres e referência medida próprios. O runner novo `preview.py`
+seleciona arquivos explícitos da receita, confere os painters do commit medido
+e mantém o kit único; não modifica `proxy.py` nem as fontes aprovadas do cavalo.
+Workflow isolado `terrania-mounts-goat-preview.yml`: somente a prévia do bode,
+sem fila das outras oito e sem final automático. Nove testes novos cobrem os
+arquivos permitidos, assento, pernas e chifres. Revisão visual ainda pendente.
