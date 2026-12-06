@@ -116,8 +116,12 @@ do render que falhou. A validação visual e o aceite do jogo continuam separado
 As quatro espécies passaram em 32/32 casos de navegador: quatro direções,
 caminhada e ambos os preparos de ataques naturais em desktop/Pixel 5.
 [Capturas reais junto ao herói, hashes e reprodução](https://github.com/Softdown-prog/Terrania/tree/feat/west-creatures-3d/docs/screenshots/west).
-O jogo usa [ADR 0243](https://github.com/Softdown-prog/Terrania/blob/feat/west-creatures-3d/docs/adr/0243-oeste-sprites-3d-ch-blender.md)
+O jogo usa [ADR 0244](https://github.com/Softdown-prog/Terrania/blob/feat/west-creatures-3d/docs/adr/0244-oeste-sprites-3d-ch-blender.md)
 para preservar os números ocupados por alterações concorrentes. A documentação
 do CH foi conciliada com main a16ec6e sem alterar nenhum hash de fonte incluído
 nos fingerprints aprovados das quatro espécies. A aprovação histórica permanece
 vinculada à mesma prévia, receita, modelo, kit e executor; sem novo bake.
+
+A main 675b3f4c publicou a árvore verde sob ADR 0243. O Oeste foi remapeado
+para 0244 e as montarias para 0245; são ajustes documentais, preservando
+receitas de autoria, fingerprints, estúdio, PNGs e aceites históricos.
