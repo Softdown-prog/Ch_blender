@@ -80,6 +80,36 @@ class FrameCacheTests(unittest.TestCase):
         recipe.write_text("v2")
         self.assertNotEqual(base, fingerprint(src, image, kit, {"cpu":"one"}))
 
+    def test_v2_cache_isolated_even_with_same_key(self):
+        self.saved()
+        self.assertEqual(load_checkpoint(self.cache,self.key,2),{})
+        self.assertFalse(Checkpoint(self.out,self.cache,self.key,64,2).restore(self.first))
+        cp=Checkpoint(self.out,self.cache,self.key,64,2)
+        for name in cp.names:
+            self.png(name)
+            cp.record(name)
+        self.assertEqual(len(cp.hashes),32)
+        self.assertIn("west_7.png",cp.hashes)
+        self.assertEqual(load_checkpoint(self.out,self.key),{})
+        self.assertEqual(export_checkpoint(self.out,self.cache,self.key,1),0)
+        self.assertEqual(export_checkpoint(self.out,self.cache,self.key,2),32)
+        for name in cp.names:
+            (self.out/"frames"/name).unlink()
+        resumed=Checkpoint(self.out,self.cache,self.key,64,2)
+        self.assertTrue(all(resumed.restore(name) for name in cp.names))
+        self.assertEqual(resumed.reused,32)
+        self.assertFalse(Checkpoint(self.out,self.cache,self.key,64).restore(self.first))
+        with self.assertRaisesRegex(ValueError,"Unknown frame"):
+            self.cp.record("west_7.png")
+
+    def test_layout_in_fingerprint(self):
+        src=self.root/"src"
+        src.mkdir()
+        (src/"recipe.json").write_text("same")
+        args=(src,"image@sha256:"+"a"*64,"b"*40,{"cpu":"one"})
+        self.assertEqual(fingerprint(*args),fingerprint(*args,1))
+        self.assertNotEqual(fingerprint(*args,1),fingerprint(*args,2))
+
     def test_cache_with_all_24_frames(self):
         for name in NAMES:
             self.png(name)

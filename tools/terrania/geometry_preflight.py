@@ -11,7 +11,7 @@ import bpy
 import kit
 from bake_request import asset_names, read_recipe
 from render_sheet import apply_canonical_stage
-from geometry_contract import CONTRACT, FRAMES, VIEWS, projected_bounds
+from geometry_contract import geometry_contract, frame_names, pose_plan, projected_bounds
 
 SRC = Path("/src")
 OUT = Path("/out")
@@ -66,30 +66,31 @@ def inspect_pose(scene, resolution):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--asset",required=True)
+    parser.add_argument("--layout-version",type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     started = time.monotonic()
     asset = args.asset
     model, recipe_name = asset_names(asset)
     recipe = read_recipe(SRC/"recipes"/recipe_name,asset)
     resolution = recipe["render"]["resolution"]
-    result = {"contract":CONTRACT,"assetId":asset,"status":"error","poses":{},
+    result = {"contract":geometry_contract(args.layout_version),"assetId":asset,"status":"error","poses":{},
               "promotion":"candidate-not-approved","resolution":resolution}
+    if args.layout_version==2:
+        result["layoutVersion"]=2
     current = "setup"
 
     def preflight_run(a,root,pose,frames=6):
         nonlocal current
-        if a.mode != "all" or frames != 6 or a.res != resolution or tuple(v for v,_ in kit.VIEWS) != VIEWS:
+        if a.mode != "all" or frames != 6 or a.res != resolution:
             raise ValueError("Canonical pose plan changed")
         scene = kit.sc
         scene.render.resolution_x = scene.render.resolution_y = resolution
         scene.render.resolution_percentage = 100
-        for name,yaw in kit.VIEWS:
+        for current,yaw,phase,wind in pose_plan(kit.VIEWS,args.layout_version):
             root.rotation_euler.z = yaw
-            for f in range(8):
-                current = f"{name}_{f}.png"
-                pose(2*math.pi*f/6,0.0) if f<6 else pose(0.0,.5 if f==6 else 1.0)
-                bpy.context.view_layer.update()
-                result["poses"][current] = inspect_pose(scene,resolution)
+            pose(phase,wind)
+            bpy.context.view_layer.update()
+            result["poses"][current] = inspect_pose(scene,resolution)
 
     try:
         if bpy.app.version != (5,3,0):
@@ -98,7 +99,7 @@ def main():
         kit.run = preflight_run
         sys.argv = [str(SRC/model),"--",str(OUT),str(resolution),str(recipe["render"]["samples"]),"all"]
         runpy.run_path(str(SRC/model),run_name="__main__")
-        if tuple(result["poses"]) != FRAMES:
+        if tuple(result["poses"]) != frame_names(args.layout_version):
             raise ValueError("Incomplete pose preflight")
         result.update(status="pass",minimumClearancePx=min(x["clearancePx"] for x in result["poses"].values()))
     except Exception as exc:

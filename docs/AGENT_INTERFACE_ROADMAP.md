@@ -4,7 +4,7 @@ Auditoria de 2026-12-05, base 92a61eca6e5b54ebf19483501bf4f02863af755a. 838 arqu
 
 | Prioridade | Entrega | Estado |
 |---|---|---|
-| P0 | **Terrania V2: 4 direções reais, 8×4, sem espelhamento; migrar todos os sprites e revisar orçamentos** | Terrania fdcaca5 integrou 28 folhas 8×4; leitura/auditoria CH V2 preparada, execução e homologação pendentes — [plano](TERRANIA_SPRITES_V2.md) |
+| P0 | **Terrania V2: 4 direções reais, 8×4, sem espelhamento; migrar todos os sprites e revisar orçamentos** | Terrania fdcaca5 integrou 28 folhas 8×4; leitura/auditoria CH V2 aprovada (47584859276); núcleo de preflight/cache/render V2 preparado, roteamento e homologação pendentes — [plano](TERRANIA_SPRITES_V2.md) |
 | P0 | Catálogo por projeto, descoberta compacta, instruções corretas | Concluída — CI 47546910235 aprovado |
 | P0 | Executor Terrania canônico compartilhado, um caminho de modelo, testes de roteamento | Validado — CI 47548266707 aprovado |
 | P0 | Relatório compacto, códigos de erro, artefatos sem binário no contexto | Validado em execução real — CI 47550380495 |
@@ -72,3 +72,7 @@ Servidor local stdio com SDK oficial mcp 1.30.0, sete ferramentas de consulta/va
 ## Prioridade atual — quatro vistas reais
 
 Decisão do dono: parar novas conversões definitivas no formato espelhado, coordenar Terrania e CH Blender para V2 e atualizar o catálogo/fila do Painel antes de liberar renderização remota de criaturas. [Contrato de migração](TERRANIA_SPRITES_V2.md). A fila/instalador do Painel continuam independentes e a prova sintética ainda depende de homologação da VPS. Documentação apenas; sem novos jobs nem alterações de pixels.
+
+## Núcleo V2 — plano compartilhado e cache separado
+
+V2 exige quatro rotações do kit (front 0°, back 180°, side +90°, west -90°) e 32 poses com ordem canônica. Preflight e renderer usam o mesmo plano puro. Cache V2 usa contrato/fingerprint próprio e 32 nomes; recusa checkpoints V1 mesmo com fingerprint igual, não reaproveita os 24 quadros antigos. CLI explícita --layout-version 2; padrão V1 preservado. Núcleo produz relatórios V2 separados, verifica versão/asset/resolução/poses do preflight e usa auditoria V2. CI unitário com PNGs sintéticos; nenhum bake novo. Ainda falta autorizar kit V2 no roteador, atualizar verificador de transporte, workflow/cache keys e MCP, e medir render real antes de liberar produção. Não alteramos a imagem Docker ou VPS.

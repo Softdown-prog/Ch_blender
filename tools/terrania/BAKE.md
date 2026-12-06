@@ -39,3 +39,5 @@ Correção após run 47552670687: a primeira pose do caranguejo encontrou uma in
 ## Auditoria de referência 8×4 (somente leitura)
 
 `python tools/terrania/visual_audit.py --layout-version 2 --sheet /path/to/candidate.png --recipe /path/to/recipe.json --out /tmp/audit-v2.json`. V2 usa nomes front/back/side/west e orçamento candidato 350000 bytes. V1 continua padrão; não passa folha 8×4 como V1. A receita estrutural atual do jogo ainda tem ID V1 (ADR 0237); não inferir versão pelo ID. Sem nova fila, cache, promoção ou render V2 neste passo.
+
+O núcleo de preflight/render e cache aceita `--layout-version 2` de forma explícita. **Não executar via workflow atual:** roteador, staging de revisão do kit, nomes de cache no Actions e verificador de resultado V2 ainda pendentes. Não usar a opção V2 com kit histórico de três direções; plano recusa quantidade e rotações divergentes. Nenhuma aprovação automática.
