@@ -14,7 +14,10 @@ KIT_REFS = frozenset({
     "fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5",
     "b14bdcdd94a40a6081cc00de6802f7dfd9397ea0",
 })
-KIT_REFS_V2 = frozenset({"fdcaca5b5f9c49c500ce16ee97c6372c9382f993"})  # reviewed four-view kit; candidate pilot only until measured
+KIT_REFS_V2 = frozenset({
+    "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+    "d9ac7155d9dff3166f495b3dc96e556127243d10",  # Terrania main: kit.py/build_atlas.py/estudio identicos aos do lote 3 do Centro (ADR 0241)
+})  # reviewed four-view kit; candidate pilot only until measured
 ASSET = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", re.ASCII)
 JOB = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*", re.ASCII)
 
