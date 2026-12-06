@@ -92,10 +92,22 @@ quadros a 64 amostras, RGBA 2496×1536, 1359381 bytes PNG e 15335424 bytes
 decodificados. Hash `827ad5625224489738fb3242224d9f54925a8a1b24a9604cf41b69fb2fed0dfd`.
 A conferência independente verificou os insumos contra os blobs fixados, os
 104 quadros, quatro recibos de partes, soquetes, anatomia e atlas. Capturas
-no jogo desktop/Android ainda são necessárias antes da admissão final. O aceite não autoriza merge, deploy ou worker na VPS.
+no jogo desktop/Android foram revisadas no Terrania #160: 50/50 casos e mais
+4/4 repetições após corrigir o painel que encobria o herói em paisagem. O aceite
+não autoriza merge, deploy ou worker na VPS.
 
 Os heróis novos citados pelo dono ainda não chegaram para esta revisão.
 Quando recebidos, validar cada aparência montada nas oito direções, em repouso
 e caminhada, verificando assento, mãos, pernas e sobreposição. O aceite atual
 não certifica personagens futuros. ADR de integração das montarias: 0245;
 autoria histórica equina 0242/caprina 0244 preservada byte a byte.
+
+## Próxima prévia: Alce Imperial
+
+Autoria em `handoffs/imperial-elk/`, com modelo, galhada ramificada, receita e
+referência próprios. O workflow `terrania-mounts-elk-preview.yml` é isolado:
+104 poses medidas e doze renders para revisão, mesmas câmeras, luzes e kit.
+Os cinco novos testes cobrem escala/assento, galhadas conectadas e simétricas,
+rejeição de medidas inválidas e comprimentos constantes das pernas.
+São 47 testes puros de montarias aprovados. Prévia e aceite visual pendentes;
+nenhum atlas final ou registro no jogo é autorizado por um teste verde.
