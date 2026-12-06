@@ -1,5 +1,10 @@
 # Terrania canonical bake — agent quick start
 
+**Montarias candidatas (pedido do dono, 2026-12-06):**
+[piloto equino](mounts/README.md), mesmo Blender 5.3.0 e estúdio, mas plano próprio
+13×8 para preservar oito direções e doze fases. O executor de monstros 8×4 não
+deve ser usado como atalho. Sem promoção ou fila das outras nove antes do aceite.
+
 **Candidatos Oeste V2:** [guia e medidas](WEST_V2.md). O executor isolado
 `candidate_v2.py` mede 32 poses, gera prévias das quatro vistas e bloqueia o
 final sem revisão humana vinculada aos hashes. Complementa o executor canônico

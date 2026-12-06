@@ -1,0 +1,250 @@
+{
+  "contract": "TERRANIA_MOUNT_RECIPE_V1",
+  "assetId": "warhorse",
+  "status": "candidate-not-approved",
+  "adr": "0242",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "derivedFrom": {
+    "recipe": "scripts/sprites3d/recipes/wild-boar.recipe.json",
+    "commit": "d9ac7155d9dff3166f495b3dc96e556127243d10",
+    "reason": "quadrúpede de malha contínua e trote do kit; convertido para anatomia equina e sela"
+  },
+  "model": {
+    "script": "warhorse.py",
+    "entrypoint": "build",
+    "facing": "-Y",
+    "axisScale": [
+      1.08,
+      1.14,
+      1
+    ]
+  },
+  "stage": {
+    "box": 7.2,
+    "targetZ": 2.3
+  },
+  "render": {
+    "resolution": 672,
+    "samples": 64,
+    "proxySamples": 16
+  },
+  "registry": {
+    "cell": 224,
+    "pxPerUnit": 2,
+    "footX": 112,
+    "footY": 175,
+    "shadowRadius": 29
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 90,
+    "growth": 1.5555555555555556,
+    "rule": "mesma largura do painter medido; cavaleiro de referência sem alterar o estúdio"
+  },
+  "rider": {
+    "referenceLift": 41,
+    "referenceShiftX": -2,
+    "seatModel": [
+      0,
+      0,
+      3.43
+    ],
+    "rule": "soquete medido por vista e fase; herói continua procedural; comparar assento, mãos e estribos antes de integrar"
+  },
+  "gait": {
+    "phaseOwner": "distância andada, como rideOf",
+    "walkFrames": 12,
+    "bobWorldUnits": 1.1,
+    "hipX": 0.5,
+    "hipZ": 2.25,
+    "frontY": -0.95,
+    "rearY": 0.93,
+    "upper": 1.08,
+    "lower": 1.03,
+    "stride": 0.38,
+    "lift": 0.34
+  },
+  "materials": {
+    "coat": {
+      "kind": "fur",
+      "base": [
+        0.177888,
+        0.056128,
+        0.027321
+      ],
+      "tip": [
+        0.391572,
+        0.147027,
+        0.059511
+      ],
+      "scale": 22,
+      "patch": 0.7,
+      "bump": [
+        150,
+        0.22
+      ],
+      "sss": 0.05,
+      "sheen": 0.28
+    },
+    "warm": {
+      "kind": "fur",
+      "base": [
+        0.177888,
+        0.05448,
+        0.027321
+      ],
+      "tip": [
+        0.439657,
+        0.194618,
+        0.082283
+      ],
+      "scale": 20,
+      "patch": 0.9,
+      "bump": [
+        130,
+        0.16
+      ],
+      "sss": 0.03,
+      "sheen": 0.2
+    },
+    "mane": {
+      "kind": "plain",
+      "color": [
+        0.022174,
+        0.017642,
+        0.024158
+      ],
+      "rough": 0.78,
+      "bump": [
+        110,
+        0.2
+      ],
+      "spec": 0.18
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.266356,
+        0.090842,
+        0.035601
+      ],
+      "rough": 0.65,
+      "bump": [
+        145,
+        0.12
+      ],
+      "coat": 0.07
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.184475,
+        0.270498,
+        0.327778
+      ],
+      "rough": 0.9,
+      "bump": [
+        135,
+        0.2
+      ]
+    },
+    "trim": {
+      "kind": "plain",
+      "color": [
+        0.693872,
+        0.55834,
+        0.258183
+      ],
+      "rough": 0.42,
+      "metal": 0.5
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.323143,
+        0.366253,
+        0.391572
+      ],
+      "rough": 0.34,
+      "metal": 0.8
+    },
+    "muzzle": {
+      "kind": "plain",
+      "color": [
+        0.417885,
+        0.23074,
+        0.138432
+      ],
+      "rough": 0.8,
+      "bump": [
+        100,
+        0.1
+      ]
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.327778,
+        0.152926,
+        0.109462
+      ],
+      "rough": 0.8
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.035601,
+        0.025187,
+        0.035601
+      ],
+      "rough": 0.76,
+      "spec": 0.16
+    },
+    "hoof": {
+      "kind": "plain",
+      "color": [
+        0.03434,
+        0.03434,
+        0.043735
+      ],
+      "rough": 0.48,
+      "bump": [
+        120,
+        0.12
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.025187,
+        0.011612,
+        0.006512
+      ],
+      "rough": 0.15,
+      "coat": 0.5
+    },
+    "mark": {
+      "kind": "plain",
+      "color": [
+        0.783538,
+        0.715694,
+        0.57758
+      ],
+      "rough": 0.6
+    }
+  },
+  "referencePaletteSrgb": {
+    "base": "#8d583c",
+    "dark": "#352c35",
+    "light": "#ce9b6a",
+    "accent": "#9caeb7",
+    "tack": "#a2673e"
+  },
+  "lessons": [
+    "Dono autorizou a pré-renderização das dez montarias em 2026-12-06; piloto Cavalo de Batalha antes do lote.",
+    "Preservar oito direções e doze fases, não copiar a folha 8×4 dos monstros.",
+    "Receita derivada de quadrúpede existente; câmera/luz vêm do kit único; cores convertidas de sRGB para linear.",
+    "Aprovação visual e encaixe do cavaleiro ainda pendentes. Não há PNG publicado no jogo.",
+    "Transições de moving e correção do bob exigem validação na integração; não declarar paridade só pelo preflight."
+  ]
+}

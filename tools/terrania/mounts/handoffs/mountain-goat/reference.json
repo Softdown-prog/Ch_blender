@@ -1,0 +1,129 @@
+{
+  "contract": "TERRANIA_MOUNT_REFERENCE_V1",
+  "assetId": "mountain-goat",
+  "sourceCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "method": "Canvas real, escala 2; alpha >=32; exclui cinco unidades junto ao chão/sombra",
+  "mount": {
+    "name": "Bode Montanhês Gigante",
+    "riderLift": 32,
+    "riderShiftX": -1.5,
+    "views": {
+      "front": {
+        "bounds": [
+          -14.5,
+          -55.5,
+          14.5,
+          -5
+        ],
+        "width": 29,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "back": {
+        "bounds": [
+          -14,
+          -54,
+          14,
+          -5
+        ],
+        "width": 28,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "side": {
+        "bounds": [
+          -26.5,
+          -56.5,
+          38,
+          -5
+        ],
+        "width": 64.5,
+        "heroOrigin": {
+          "x": -1.5,
+          "y": -32
+        }
+      },
+      "west": {
+        "bounds": [
+          -38.5,
+          -56.5,
+          26.5,
+          -5
+        ],
+        "width": 65,
+        "heroOrigin": {
+          "x": 1.5,
+          "y": -32
+        }
+      },
+      "frontSide": {
+        "bounds": [
+          -20,
+          -56,
+          34,
+          -5
+        ],
+        "width": 54,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "frontWest": {
+        "bounds": [
+          -34,
+          -56,
+          20,
+          -5
+        ],
+        "width": 54,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "backSide": {
+        "bounds": [
+          -21.5,
+          -58,
+          26.5,
+          -5
+        ],
+        "width": 48,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "backWest": {
+        "bounds": [
+          -26.5,
+          -58,
+          21.5,
+          -5
+        ],
+        "width": 48,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      }
+    }
+  },
+  "sources": {
+    "scripts/sprites3d/mounts/measure_reference.mjs": "6b5b751811105a39d144a506d158931a92698c792ca27b6b46a3c7c29fded60d",
+    "src/render/mounts.ts": "8bc8a24036ed05936ecf01a9c8f0f25516db64fe03dc7cff446dee70713666c7",
+    "src/render/hero/ride.ts": "82512e5a8fff4a40f4dff50eaf9a0a5aa022b0e7c03a7a5802121a768b4c25cc",
+    "src/render/creatures/shared/anatomy/gait.ts": "8d26440adfb5239d338e43f0074594d5bac95c7c8967f094a4def55edc39fe6f",
+    "src/render/creatures/mounts/quadrupeds.ts": "cc31c4a5b8520e1c278c2fb9f27178f8349270b6b94d05e5b5530eac2747a597",
+    "src/render/creatures/mounts/saddle.ts": "fbf541d7506fb0c430018e7b5ef128099c24a3e68598d042a1b22b0e68ca4724",
+    "src/render/creatures/mounts/geometry.ts": "bb7ddd411aaaf6c932ed947981b629a5e8b06b00fe5f69a9465779ed9674d51f",
+    "src/render/creatures/mounts/mountainGoat.ts": "1f8f9ac80b0ec028e7ab4e798ec12c043c6ac9cba877ac29f2e99e12118ff846",
+    "src/render/creatures/mounts/mountainGoatAxial.ts": "54255a3629f2b01a7f56317840125ac7b94d55c41d19256078fdb77e3e922e7e",
+    "src/render/creatures/mounts/mountainGoatDiagonal.ts": "7c8d2d7a3ee8d5169970ce0a4bcf2f1ff1f0ca217bc33d1e7adbaf38c24a502a"
+  }
+}
