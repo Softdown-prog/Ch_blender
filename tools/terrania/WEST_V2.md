@@ -15,7 +15,8 @@ Cada modelo e receita está em seu próprio `handoffs/<espécie>/`. As paletas v
 dos painters equivalentes em `src/render/creatures/west/`; cores sRGB foram
 convertidas para RGB linear. Não houve mudança no estúdio nem no gameplay.
 
-`candidate_v2.py` é um executor candidato separado da fila V1 histórica. Usa o
+`candidate_v2.py` complementa o executor canônico V2 com o portão das prévias,
+separado da fila V1 histórica. Usa o
 kit/preset/empacotador reais do checkout canônico fixado. Antes de renderizar,
 mede a geometria avaliada das **32 poses**, incluindo oeste a -90 graus.
 Não reutiliza cache V1. A prévia mostra frente/costas/leste/oeste com 16 amostras;
