@@ -1,0 +1,26 @@
+# Procedural conversion — experimental V1
+
+Goal: use existing procedural code as the source of truth, instead of requiring an agent to describe the original art manually. The adapter extracts observations; the planner proposes reusable asset roles and placement. Neither makes artistic claims nor invokes Blender.
+
+## First adapter: Terrania terrain
+
+Run only against a trusted, clean, committed Terrania checkout, using Node 24. The adapter imports real project code (including its dependencies); this is not a sandbox. Do not pass arbitrary untrusted repositories or scripts.
+
+From CH Blender's root:
+
+```sh
+node tools/procedural/sample-terrania.mts /path/to/Terrania 42 0,0 1,0 > /tmp/ch-observations.json
+python tools/procedural/planner.py /tmp/ch-observations.json > /tmp/ch-plan.json
+python -m unittest discover -s tools/procedural -p 'test_*.py'
+```
+
+The sample uses the actual getTile function, seed, revision and 16-by-16 tile chunks. Explicit selection only, maximum 16 chunks (4096 tiles) per batch; no historical render queue, no whole-world expansion. Plan groups instances by biome and semantic role, with tile coordinates and decoration value. The hash binds the observations, not independent proof of their authenticity. The plan is candidate-only.
+
+## Remaining stages
+
+1. Add an importer for each procedural family (terrain, buildings, vegetation, creature painters). Capture the original visual reference, not just semantic labels. Unknown properties stay unresolved rather than invented.
+2. Map semantic roles and original visual references to parametric Blender recipes; preserve source units, footprint, palette and silhouettes. Use cheap proxies and reusable instances.
+3. Compare source and proxy using geometry, colors, silhouettes and in-game scale; return compact evidence and image artifacts, no Base64. Only then submit a candidate through the existing project-specific preflight and approval gates.
+4. Expose read-only compact plan/report discovery through the existing CLI/MCP after validation. No arbitrary execution endpoint, no automatic publication, no new render worker on the VPS without homologation.
+
+V1 currently extracts terrain only; buildings, heights, materials, original pixels and 3D meshes are not yet resolved. Keep City Horizon and Terrania studio contracts separate.
