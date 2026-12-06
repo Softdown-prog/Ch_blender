@@ -86,7 +86,13 @@ def main():
                 phase, wind = (math.tau*i/6, 0.0) if i<6 else (0.0, .5 if i==6 else 1.0)
                 pose(phase, wind)
                 bpy.context.view_layer.update()
-                geometry[f'{view}_{i}.png'] = inspect_pose(scene, a.res)
+                name = f'{view}_{i}.png'
+                try:
+                    geometry[name] = inspect_pose(scene, a.res)
+                except Exception as exc:
+                    save(out/'geometry-preflight.json', {'contract':'CH_TERRANIA_GEOMETRY_PREFLIGHT_V2',
+                         'status':'error', 'failedPose':name, 'message':str(exc), 'poses':geometry})
+                    raise
         if tuple(geometry) != FRAMES:
             raise ValueError('Preflight V2 incompleto')
         save(out/'geometry-preflight.json', {'contract':'CH_TERRANIA_GEOMETRY_PREFLIGHT_V2', 'status':'pass', 'poses':geometry})
@@ -129,6 +135,14 @@ def main():
         if sheet.stat().st_size > MAX_GAME_BYTES:
             raise ValueError('PNG excede o limite atual do jogo; nenhuma redução automática de qualidade')
         report.update(status='pass', sheet=check(recipe,sheet,2))
+        with Image.open(sheet) as image:
+            distinct = {}
+            for row,view in enumerate(VIEWS):
+                cells = [image.crop((i*cell,row*cell,(i+1)*cell,(row+1)*cell)).tobytes() for i in range(8)]
+                if len(set(cells[:6])) < 4 or len(set(cells[6:])) != 2 or cells[0] in cells[6:]:
+                    raise ValueError(f'Caminhada/preparo sem variação suficiente: {view}')
+                distinct[view] = len(set(cells))
+            report['distinctCells'] = distinct
         save(out/'visual-audit.json', analyze(sheet,recipe,2))
         report['visualSha256'] = digest(out/'visual-audit.json')
         shutil.copy2(args.approval, out/'approval.json')

@@ -38,9 +38,12 @@ build(R)
 def pose(ph,wind=0):
     s,c=trot_pose(SH,HP,KN,ph,amp=.26,knee=.38)
     tail.rotation_euler.z=s*.15
+    tail.rotation_euler.x=(1-c)*.06
     head.rotation_euler.x=-wind*.22
     for side in (-1,1):
         wings[side].rotation_euler.y=side*(-.16-abs(s)*.22-wind*.42)
         SH[side].rotation_euler.x-=wind*.25
+        for kind in ('f','b'):
+            KN[(kind,side)].rotation_euler.x+=(1-c)*(.08 if kind=='f' else -.08)
 
 run(a,root,pose)

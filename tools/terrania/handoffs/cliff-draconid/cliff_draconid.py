@@ -62,6 +62,8 @@ def pose(ph,wind=0):
     breath.scale=(max(.0001,wind),)*3
     for side in (-1,1):
         hips[side].rotation_euler.x=side*s*.32
+        hips[side].rotation_euler.y=side*(1-math.cos(ph))*.05
         wings[side].rotation_euler.y=side*(-.15-abs(s)*.12+wind*.25)
+        wings[side].rotation_euler.x=(1-math.cos(ph))*.055
 
 run(a,root,pose)

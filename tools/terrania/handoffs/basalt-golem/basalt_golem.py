@@ -47,11 +47,14 @@ build(R)
 
 def pose(ph, wind=0):
     s = math.sin(ph)
+    bend = 1-math.cos(ph)
     torso.rotation_euler.z = s*.035
     head.rotation_euler.z = -s*.025
     for side in (-1,1):
         hips[side].rotation_euler.x = side*s*.28
+        hips[side].rotation_euler.y = side*bend*.055
         arms[side].rotation_euler.x = -side*s*.23 - wind*(1.15 if side==1 else .28)
+        arms[side].rotation_euler.y = side*bend*.045
         elbows[side].rotation_euler.x = -wind*(.5 if side==1 else .12)
 
 run(a,root,pose)
