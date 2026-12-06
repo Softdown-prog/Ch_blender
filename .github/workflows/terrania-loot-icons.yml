@@ -118,12 +118,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, os
-          from PIL import Image
+          import hashlib, json, os, struct
           d = 'out/loot'
           png = f'{d}/loot-icons.png'
-          im = Image.open(png)
-          assert im.mode == 'RGBA' and im.size[0] % 64 == 0 and im.size[1] % 64 == 0, im.size
+          head = open(png, 'rb').read(26)
+          assert head[:8] == b'\x89PNG\r\n\x1a\n' and head[12:16] == b'IHDR'
+          w, h = struct.unpack('>II', head[16:24])
+          depth, ctype = head[24], head[25]
+          assert depth == 8 and ctype == 6 and w % 64 == 0 and h % 64 == 0, (w, h, depth, ctype)
           size = os.path.getsize(png)
           assert size <= 450 * 1024, size
           files = {}
@@ -134,7 +136,7 @@ jobs:
           ref = 'canonical-terrania/public/loot/loot-icons.png'
           sha = files['loot-icons.png']['sha256']
           same = os.path.exists(ref) and hashlib.sha256(open(ref, 'rb').read()).hexdigest() == sha
-          report = {'contract': 'CH_TERRANIA_LOOT_ICONS_V1', 'png': {'bytes': size, 'size': list(im.size), 'sha256': sha},
+          report = {'contract': 'CH_TERRANIA_LOOT_ICONS_V1', 'png': {'bytes': size, 'size': [w, h], 'sha256': sha},
                     'identicalToPublishedSheet': same, 'files': len(files), 'status': 'candidate-not-approved'}
           json.dump({'report': report, 'files': files}, open(f'{d}/manifest.json', 'w'), indent=1)
           print('CH_LOOT_RESULT', json.dumps(report, separators=(',', ':')))
