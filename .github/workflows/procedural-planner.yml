@@ -1,0 +1,22 @@
+name: Procedural planner
+on:
+  push:
+    branches: [feat/procedural-batch-planner-v1]
+    paths:
+      - 'tools/procedural/**'
+      - '.github/workflows/procedural-planner.yml'
+  pull_request:
+    paths:
+      - 'tools/procedural/**'
+      - '.github/workflows/procedural-planner.yml'
+permissions:
+  contents: read
+jobs:
+  planner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/procedural -p 'test_*.py' -v
