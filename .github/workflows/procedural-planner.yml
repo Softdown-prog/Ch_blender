@@ -84,6 +84,27 @@ jobs:
             --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
             --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
             --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/visual_audit.py /out
+      - name: Checkout exact new hero review assets
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: 946a1319afb3ff0b8d12fcebf8a6e9fb2a178521
+          path: hero-review
+          persist-credentials: false
+          sparse-checkout: |
+            public/hero-sprites
+            scripts/sprites3d/heroes
+      - name: Compare new heroes on original and rendered terrain
+        run: |
+          set -euo pipefail
+          revision="$(git -C hero-review rev-parse HEAD)"
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --mount "type=bind,src=$PWD/hero-review,dst=/heroes,readonly" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/hero_context.py /out /heroes "$revision"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
