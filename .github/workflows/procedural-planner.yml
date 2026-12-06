@@ -1,0 +1,82 @@
+name: Procedural planner
+on:
+  push:
+    branches: [feat/procedural-batch-planner-v1]
+    paths:
+      - 'tools/procedural/**'
+      - '.github/workflows/procedural-planner.yml'
+  pull_request:
+    paths:
+      - 'tools/procedural/**'
+      - '.github/workflows/procedural-planner.yml'
+permissions:
+  contents: read
+  packages: read
+jobs:
+  planner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/procedural -p 'test_*.py' -v
+  real-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: a68b053aab2e367229d50ff7c69c2c208648636c
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sample real map and validate plan
+        run: |
+          set -euo pipefail
+          mkdir -p out/procedural-test
+          node tools/procedural/sample-terrania.mts game 842136 0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0 > out/procedural-test/observations.json
+          python3 tools/procedural/planner.py out/procedural-test/observations.json > out/procedural-test/plan.json
+          python3 -c 'import json; p=json.load(open("out/procedural-test/plan.json")); assert p["coverage"]["tiles"] == 2048; assert sum(a["instances"] for a in p["assets"] if "/ground:" in a["id"]) == 2048; print(json.dumps({k:p[k] for k in ("coverage","assets","unresolved")},indent=2))'
+      - name: Capture original procedural painter
+        working-directory: game
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          cp ../tools/procedural/capture-reference.mjs ch-capture-reference.mjs
+          node ch-capture-reference.mjs ../out/procedural-test
+      - name: Pull pinned Blender image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Render bounded terrain proxy
+        run: |
+          set -euo pipefail
+          chmod 0777 out/procedural-test
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render-proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
+          grep '^CH_PROCEDURAL_PROXY ' out/procedural-test/proxy.log
+          python3 -c 'import json; r=json.load(open("out/procedural-test/proxy-report.json")); assert r["groundFaces"] == 2048 and r["placementMismatches"] == 0 and len(r["renders"]) == 2'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: procedural-real-map
+          path: out/procedural-test/
