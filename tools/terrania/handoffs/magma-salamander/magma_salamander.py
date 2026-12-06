@@ -20,8 +20,18 @@ body=empty('body',(0,0,.5),root)
 head=empty('head',(0,-1.05,.57),body)
 jaw=empty('jaw',(0,-1.2,.45),head)
 tail=empty('tail',(0,1.0,.5),body)
-merge('body',[sphere('chest',(0,-.35,.56),(.56,.8,.38),M['crust']),
-               sphere('belly',(0,.45,.5),(.52,.83,.32),M['crust'])],M['crust'],parent=body,voxel=.045,disp=(.025,.2))
+body_lobes=(('chest',(0,-.35,.56),(.56,.8,.38)),('belly',(0,.45,.5),(.52,.83,.32)))
+merge('body',[sphere(name,center,scale,M['crust']) for name,center,scale in body_lobes],
+      M['crust'],parent=body,voxel=.045,disp=(.025,.2))
+
+def crust_surface(x,y):
+    """Projeta as fissuras sobre os mesmos volumes que formam a crosta."""
+    heights=[]
+    for _,(cx,cy,cz),(rx,ry,rz) in body_lobes:
+        inside=1-((x-cx)/rx)**2-((y-cy)/ry)**2
+        if inside>=0:heights.append(cz+rz*math.sqrt(inside))
+    if not heights:raise ValueError('Fissura fora da superfície da salamandra')
+    return max(heights)
 sphere('skull',(0,-1.15,.63),(.5,.49,.26),M['crust'],parent=head)
 sphere('muzzle',(0,-1.5,.55),(.4,.29,.15),M['crust'],parent=head)
 sphere('lowerJaw',(0,-1.43,.42),(.37,.32,.08),M['dark'],parent=jaw)
@@ -41,16 +51,22 @@ for k in range(10):
     cone(f'basaltRidge{k}',(0,y,.97-abs(y)*.09),.13,0,.28+(k%3)*.07,M['dark'],parent=body,rot=(.2,0,0))
     for side in (-1,1):
         offset=.035*math.sin(k*2.1)
-        fault=[(side*.1,y,.96),(side*.26,y+.065+offset,.95),
-               (side*.37,y-.025,.86),(side*.5,y+.025+offset,.69)]
-        tube(f'faultBed{side}{k}',fault,[.047,.044,.04,.034],M['dark'],parent=body)
-        tube(f'fissure{side}{k}',[(x,yy,zz+.04) for x,yy,zz in fault],
-             [.027,.024,.022,.017],M['ember'],parent=body)
+        path=[(side*.1,y),(side*.26,y+.065+offset),(side*.37,y-.025),(side*.46,y+.025+offset)]
+        fault=[(x,yy,crust_surface(x,yy)) for x,yy in path]
+        tube(f'faultBed{side}{k}',[(x,yy,zz-.012) for x,yy,zz in fault],
+             [.034,.033,.03,.025],M['dark'],parent=body)
+        tube(f'fissure{side}{k}',[(x,yy,zz+.017) for x,yy,zz in fault],
+             [.02,.018,.016,.012],M['ember'],parent=body)
         if k%2==0:
-            tube(f'lavaBranch{side}{k}',[(side*.36,y+.01,.89),(side*.47,y+.13,.77),(side*.53,y+.17,.62)],
-                 [.018,.015,.008],M['lava'],parent=body)
+            branch=[(side*.3,y+.02),(side*.4,y+.1),(side*.45,y+.14)]
+            tube(f'lavaBranch{side}{k}',[(x,yy,crust_surface(x,yy)+.015) for x,yy in branch],
+                 [.015,.012,.008],M['lava'],parent=body)
         sphere(f'crustPlate{side}{k}',(side*(.27+.02*(k%2)),y+.08,.86),(.15,.095,.048),
                M['edge'] if k%3==0 else M['crust'],sub=2,parent=body,flat=True,rot=(0,0,side*.15))
+for side in (-1,1):
+    path=[(side*(.22+.04*math.sin(i*1.7)),y) for i,y in enumerate((-.8,-.45,-.1,.25,.6,.9))]
+    tube(f'connectedLava{side}',[(x,y,crust_surface(x,y)+.016) for x,y in path],
+         [.014]*len(path),M['lava'],parent=body)
 for side in (-1,1):
     for k in range(4):
         sphere(f'cheekPlate{side}{k}',(side*(.32-k*.035),-1.05-k*.12,.78),(.085,.095,.055),
