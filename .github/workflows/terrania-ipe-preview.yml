@@ -1,0 +1,66 @@
+name: Terrania - ipe-amarelo static candidate preview
+on:
+  push:
+    branches: [art/terrania-ipe-amarelo-preview-20261206]
+    paths:
+      - 'tools/terrania/scenery/ipe-amarelo/**'
+      - '.github/workflows/terrania-ipe-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: terrania-ipe-static-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
+      TERRANIA_REF: 675b3f4cb85ecb6e2e1c5e21ff41d5aa9722fb2a
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: ${{ env.TERRANIA_REF }}
+          path: canonical-terrania
+          sparse-checkout: public/scenery
+          persist-credentials: false
+      - name: Prepare candidate inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical-terrania rev-parse HEAD)" = "$TERRANIA_REF"
+          mkdir -p out/ipe
+          chmod 0777 out/ipe
+          test -s canonical-terrania/public/scenery/broadleaf-3d.png
+          python3 -m py_compile tools/terrania/scenery/ipe-amarelo/*.py
+          sha256sum tools/terrania/scenery/ipe-amarelo/*.{py,json} > out/ipe/inputs.sha256
+      - name: Pull pinned Terrania Blender image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker pull "$PROBE_IMAGE"
+          test "$(docker image inspect "$PROBE_IMAGE" --format '{{.Id}}')" = sha256:ca898d7e5e20c180a00bd5036d3ba1b519998a956f150bcd0a0d3fdb171cdea8
+      - name: Geometry preflight and real Blender candidate
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m --mount "type=bind,src=$PWD/tools/terrania/scenery/ipe-amarelo,dst=/src,readonly" --mount "type=bind,src=$PWD/out/ipe,dst=/out" --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 720s python -u /src/render_ipe.py -- /out 2>&1 | tee out/ipe/render.log
+      - name: Export game-scale candidate and comparison
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m --mount "type=bind,src=$PWD/tools/terrania/scenery/ipe-amarelo,dst=/src,readonly" --mount "type=bind,src=$PWD/out/ipe,dst=/out" --mount "type=bind,src=$PWD/canonical-terrania/public/scenery,dst=/ref,readonly" --entrypoint python "$PROBE_IMAGE" /src/export_preview.py /out /ref/broadleaf-3d.png
+      - name: Upload candidate evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terrania-ipe-candidate-${{ github.run_id }}
+          path: out/ipe/
+          retention-days: 14
+          if-no-files-found: error
