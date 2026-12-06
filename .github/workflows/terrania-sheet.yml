@@ -232,6 +232,7 @@ jobs:
         env:
           JOB_ID: ${{ steps.plan.outputs.job_id }}
           ASSET: ${{ steps.plan.outputs.asset }}
+          LAYOUT_VERSION: ${{ steps.plan.outputs.layout_version }}
           PLAN: ${{ steps.plan.outcome }}
           KIT: ${{ steps.kit.outcome }}
           PREPARE: ${{ steps.prepare.outcome }}
@@ -248,7 +249,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           set -uo pipefail
-          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --fingerprint "$FINGERPRINT_STATUS" --preflight "$PREFLIGHT" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
+          result=$(python3 tools/terrania/bake_result.py summary --root out/candidate --layout-version "$LAYOUT_VERSION" --job "$JOB_ID" --asset "$ASSET" --plan "$PLAN" --kit "$KIT" --prepare "$PREPARE" --image "$IMAGE" --host "$HOST" --fingerprint "$FINGERPRINT_STATUS" --preflight "$PREFLIGHT" --render "$RENDER" --verify "$VERIFY" --references "$REFERENCES" --upload "$UPLOAD" --cleanup "$CLEANUP" --artifact-id "$ARTIFACT_ID" --artifact-url "$ARTIFACT_URL")
           rc=$?
           printf 'CH_BAKE_RESULT %s\n' "$result"
           printf '### CH Blender candidate result\n\n```json\n%s\n```\n' "$result" >> "$GITHUB_STEP_SUMMARY"

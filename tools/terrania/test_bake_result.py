@@ -205,6 +205,48 @@ class BakeResultTests(unittest.TestCase):
         self.outcomes["preflight"]="failure"
         self.assertEqual(self.summary()["code"],"CH_BAKE_GEOMETRY")
 
+    def test_v2_failure_preserves_resolved_layout(self):
+        for stage, code in STAGES:
+            if stage == "plan":
+                continue
+            with self.subTest(stage=stage):
+                outcomes = {**self.outcomes, stage: "failure"}
+                result = compact_result(self.root/"absent", outcomes, job=self.job,
+                                        asset=self.asset, layout_version=2)
+                self.assertEqual(result["contract"],"CH_TERRANIA_BAKE_RESULT_V2")
+                self.assertEqual(result["layoutVersion"],2)
+                self.assertEqual(result["code"],code)
+
+    def test_v2_oom_preserves_contract(self):
+        self.json("state.json", {"ExitCode":137,"OOMKilled":True})
+        result = compact_result(self.root, {**self.outcomes,"render":"failure"}, layout_version=2)
+        self.assertEqual(result["code"],"CH_BAKE_OOM")
+        self.assertEqual(result["layoutVersion"],2)
+
+    def test_unresolved_plan_keeps_legacy_envelope(self):
+        result = compact_result(self.root/"absent", {**self.outcomes,"plan":"failure"})
+        self.assertEqual(result["contract"],"CH_TERRANIA_BAKE_RESULT_V1")
+        self.assertNotIn("layoutVersion",result)
+
+    def test_resolved_layout_must_match_artifact(self):
+        url="https://github.com/Softdown-prog/Ch_blender/actions/runs/456/artifacts/123"
+        result=compact_result(self.root,self.outcomes,"123",url,self.job,self.asset,2)
+        self.assertEqual(result["code"],"CH_BAKE_INTEGRITY")
+        self.assertEqual(result["layoutVersion"],2)
+        self.v2_package()
+        self.json("artifact-manifest.json",verify(self.root))
+        result=compact_result(self.root,self.outcomes,"123",url,self.job,self.asset,2)
+        self.assertEqual(result["status"],"pass")
+        result=compact_result(self.root,self.outcomes,"123",url,self.job,self.asset,1)
+        self.assertEqual(result["code"],"CH_BAKE_INTEGRITY")
+
+    def test_v2_failure_cli(self):
+        run = subprocess.run([sys.executable, str(Path(__file__).with_name("bake_result.py")),
+                              "summary", "--root", str(self.root/"absent"), "--layout-version", "2",
+                              "--plan", "success", "--kit", "failure"], capture_output=True, text=True)
+        self.assertEqual(run.returncode,1)
+        self.assertEqual(json.loads(run.stdout)["contract"],"CH_TERRANIA_BAKE_RESULT_V2")
+
     def test_host_rejection(self):
         self.outcomes["host"] = "failure"
         self.assertEqual(self.summary()["code"], "CH_BAKE_HOST_CAPACITY")

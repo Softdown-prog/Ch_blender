@@ -134,8 +134,16 @@ def verify(root, expected_job=None, expected_asset=None):
     return manifest
 
 
-def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asset=""):
+def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asset="", layout_version=None):
+    # The trusted workflow plan is available even if prepare/render never ran.
+    # Before resolution no layout is known; retain the legacy error envelope.
     result = {"contract": CONTRACT, "status": "error", "jobId": job or None, "assetId": asset or None}
+    if layout_version is not None:
+        if type(layout_version) is not int or layout_version not in (1, 2):
+            return {**result, "stage": "plan", "code": "CH_BAKE_REQUEST_INVALID",
+                    "message": "Invalid resolved layout version"}
+        if layout_version == 2:
+            result.update(contract="CH_TERRANIA_BAKE_RESULT_V2", layoutVersion=2)
     for stage, code in STAGES:
         if outcomes.get(stage) != "success":
             result.update(stage=stage, code=code, outcome=outcomes.get(stage) or "unknown")
@@ -159,6 +167,7 @@ def compact_result(root, outcomes, artifact_id="", artifact_url="", job="", asse
                 "Invalid artifact URL")
         report = read_json(root, "report.json")
         version=manifest.get("layoutVersion",1)
+        require(layout_version is None or layout_version == version, "Resolved layout differs from artifact")
         count=report["sheet"]["poses"]
         result["contract"]=f"CH_TERRANIA_BAKE_RESULT_V{version}"
         if version==2:
@@ -183,6 +192,7 @@ def main():
     p.add_argument("--asset", default="")
     p.add_argument("--artifact-id", default="")
     p.add_argument("--artifact-url", default="")
+    p.add_argument("--layout-version", choices=("", "1", "2"), default="")
     for stage, _ in STAGES:
         p.add_argument("--" + stage, default="")
     a = p.parse_args()
@@ -198,7 +208,8 @@ def main():
             result = {"contract": MANIFEST, "status": "error", "code": "CH_BAKE_INTEGRITY", "message": str(exc)[:200]}
     else:
         result = compact_result(a.root, {stage: getattr(a, stage) for stage, _ in STAGES},
-                                a.artifact_id, a.artifact_url, a.job, a.asset)
+                                a.artifact_id, a.artifact_url, a.job, a.asset,
+                                int(a.layout_version) if a.layout_version else None)
     print(json.dumps(result, ensure_ascii=True, separators=(",", ":")))
     return 0 if result["status"] == "pass" else 1
 
