@@ -86,3 +86,38 @@ Run 47591533183, job inventory 145898813517 aprovado: 28 folhas/receitas/registr
 ### QA direcionado da serpente e correção de enquadramento do gigante
 
 [Run 47592703758](https://github.com/Softdown-prog/Ch_blender/actions/runs/47592703758): gigante aprovado no render de 32 quadros, todas as células sem corte, 1280×640 RGBA, 218129 bytes, SHA-256 f4cb418d8c08f29f8826ce81bdd365445d58a357dda175746b6902eda22637d8. [Artefato 15963308409](https://github.com/Softdown-prog/Ch_blender/actions/runs/47592703758/artifacts/15963308409). Escala mundial preservada, ortho 8.0 e cell 160; candidato não publicado, pivô e escala em jogo ainda sujeitos a inspeção. Nos dois testes Playwright da serpente, a criatura natural foi encontrada com 290 HP, a folha desenhada no Canvas, o alvo selecionado e o ID exato encontrado em defeated após combate. O último assert falhou porque OfflineSimulation.registerDefeat incrementa kills exclusivamente para slime; a contagem não é de criaturas regionais. Corrigir QA para exigir ausência inicial do ID, presença final e desaparecimento da linha daquele ID; manter erros de navegador e comprovação do sprite. Separar os workflows para não repetir render do gigante ao mudar apenas QA. Nenhuma mudança na lógica ou publicação do jogo.
+
+## Exportação do Oeste aprovado
+
+O dono aprovou as prévias refinadas do run 47592385658 (fonte visual a66d1f9).
+O run final 47594552188 completou 32 renders por espécie a 64 amostras e falhou
+no orçamento do PNG bruto. Não tratar esse run como verde. O comando separado
+`tools/terrania/export_candidate_v2.py` aceita somente artefato completo com log,
+fontes/fingerprint aprovados, prévia, aprovação e preflight. Não reexecuta Blender.
+
+Exemplo (a partir da raiz do CH, com artefatos já baixados):
+
+```sh
+python tools/terrania/export_candidate_v2.py --input <artefato>/final --proxy <proxy> --approval tools/terrania/reviews/west/basalt-golem.refined.001.approval.json --output <exportacao-nova> --oxipng <binario-oxipng-10.2.1> --render-run https://github.com/Softdown-prog/Ch_blender/actions/runs/47594552188
+```
+
+Usa `palette` canônico (256 cores sem dithering), mantém RGBA e resolução, aplica
+oxipng 10.2.1 sem mudança de pixels e exige até 250000 bytes. No Golem, um lóbulo
+Lanczos quase transparente alcançou a borda: guard limitado à caixa alpha original
++ 1 pixel, rejeitando qualquer alpha > 8/255 fora dela. Não corta corpo.
+`test_export_candidate_v2.py` cobre log parcial, ausência/dimensões de quadros,
+preflight reprovado e guard. O contrato `CH_TERRANIA_EXPORTED_SHEET_V2` registra
+explicitamente a falha original, SHA dos arquivos, reconstrução das poses pelo
+executor/log, opções de paleta/compressão e erro médio RGBA. Não inventa relatório
+do render que falhou. A validação visual e o aceite do jogo continuam separados.
+
+### Validação do Oeste no jogo e integração da documentação
+
+As quatro espécies passaram em 32/32 casos de navegador: quatro direções,
+caminhada e ambos os preparos de ataques naturais em desktop/Pixel 5.
+[Capturas reais junto ao herói, hashes e reprodução](https://github.com/Softdown-prog/Terrania/tree/feat/west-creatures-3d/docs/screenshots/west).
+O jogo usa [ADR 0243](https://github.com/Softdown-prog/Terrania/blob/feat/west-creatures-3d/docs/adr/0243-oeste-sprites-3d-ch-blender.md)
+para preservar os números ocupados por alterações concorrentes. A documentação
+do CH foi conciliada com main a16ec6e sem alterar nenhum hash de fonte incluído
+nos fingerprints aprovados das quatro espécies. A aprovação histórica permanece
+vinculada à mesma prévia, receita, modelo, kit e executor; sem novo bake.

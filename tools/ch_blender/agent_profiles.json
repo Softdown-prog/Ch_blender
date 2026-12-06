@@ -48,12 +48,16 @@
         "calibration": ".github/workflows/terrania-material-calibration.yml",
         "visualAudit": "tools/terrania/visual_audit.py",
         "geometry": "tools/terrania/geometry_preflight.py",
-        "spriteMigration": "docs/TERRANIA_SPRITES_V2.md"
+        "spriteMigration": "docs/TERRANIA_SPRITES_V2.md",
+        "candidateV2": "tools/terrania/candidate_v2.py",
+        "westV2Guide": "tools/terrania/WEST_V2.md",
+        "westV2ProxyWorkflow": ".github/workflows/terrania-west-v2-proxy.yml"
       },
       "limitations": [
         "No canonical Terrania CLI job yet",
         "No automatic game promotion",
-        "8x4 candidate routing available; real pilot and final budget pending"
+        "8x4 candidate routing available; real pilot and final budget pending",
+        "West V2 proxy/final candidate requires source-bound human review; not runtime homologated"
       ]
     },
     "terrania-experimental": {

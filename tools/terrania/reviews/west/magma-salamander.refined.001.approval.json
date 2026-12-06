@@ -1,0 +1,14 @@
+{
+  "contract": "CH_TERRANIA_PROXY_APPROVAL_V2",
+  "assetId": "magma-salamander",
+  "proxyReviewed": true,
+  "approvedProxySha256": "dd87a0aa296e020d4b99aa7b422d264a3f7f91b403466ce243e9fc03a1a58e6c",
+  "sourceFingerprint": "a000cf3b5f239157c4ed411f6923193eeb88bb23a8915388a554c95fccec0870",
+  "proxyRunId": 47592385658,
+  "reviewer": "proprietário do Terrania — aceite explícito na conversa",
+  "ownerApproval": "Ok perfeito",
+  "approvedAt": "2026-12-06T01:43:16.779357+00:00",
+  "approvedSourceCommit": "a66d1f9b0569ee96aa1f8ea5dc1aa1a81e7ae84d",
+  "reviewBoardSha256": "e485d01fb7a1db4a373a61bd93e4f9f156122f94073c0f726010ada9e806ad5c",
+  "scope": "acabamento refinado de cores e detalhes das quatro prévias; autoriza render final e integração na branch"
+}
