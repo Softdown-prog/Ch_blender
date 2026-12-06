@@ -15,16 +15,26 @@ wings={s:empty(f'wing{s}',(s*.45,-.2,1.6),torso) for s in (-1,1)}
 tail=empty('tail',(0,1.05,1.0),torso)
 
 def plume(name,base,tip,width,material,parent):
-    """Pena com ponta afilada e nervura em relevo, sem textura raster."""
+    """Pena curva com seção lenticular, ponta afilada e nervura em relevo."""
     start,end=Vector(base),Vector(tip)
     mid=start.lerp(end,.48)
     cross=Vector((end.y-start.y,start.x-end.x,0)).normalized()*width
-    verts=[tuple(start),tuple(mid+cross),tuple(end),tuple(mid-cross),tuple(mid+Vector((0,0,.045)))]
-    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)]);mesh.update()
+    verts=[];faces=[]
+    sections=((0,.22),(.18,.75),(.42,1),(.68,.84),(.88,.44),(1,.015))
+    for t,spread in sections:
+        center=start.lerp(end,t)+Vector((0,0,.055*math.sin(math.pi*t)))
+        for q in (-1,-.55,0,.55,1):
+            ridge=.035*(1-q*q)*math.sin(math.pi*t)
+            verts.append(tuple(center+cross*(spread*q)+Vector((0,0,ridge))))
+    for row in range(len(sections)-1):
+        for col in range(4):
+            k=row*5+col;faces.append((k,k+1,k+6,k+5))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    for polygon in mesh.polygons:polygon.use_smooth=True
     ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob);mesh.materials.append(material)
     ob.modifiers.new('featherThickness','SOLIDIFY').thickness=.014
     bpy.context.view_layer.update();P(ob,parent)
-    tube(name+'Shaft',[tuple(start),tuple(mid+Vector((0,0,.05))),tuple(end)],
+    tube(name+'Shaft',[tuple(start),tuple(mid+Vector((0,0,.098))),tuple(end)],
          [.014,.011,.004],M['shaft'],parent=parent)
 
 merge('lionBody',[sphere('chest',(0,-.35,1.15),(.6,.8,.68),M['fur']),
