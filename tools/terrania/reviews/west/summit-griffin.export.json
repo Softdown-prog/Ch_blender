@@ -1,0 +1,279 @@
+{
+  "contract": "CH_TERRANIA_EXPORTED_SHEET_V2",
+  "status": "pass",
+  "assetId": "summit-griffin",
+  "layoutVersion": 2,
+  "blender": "5.3.0",
+  "samples": 64,
+  "sourceFingerprint": "471488ed08b90b4438d6ecc7cd41d0ea1157f40d683d03c8ac46aa2a7781c2b2",
+  "inputs": {
+    "canonical/kit.py": "cd3dd3606ceca3856439abe40db52fca66b823041cb5274cfd916bb46971562c",
+    "canonical/build_atlas.py": "575a880246f23c861ea0c081c706989ebc53332c79c5d00e8dc2e056ffd14f27",
+    "canonical/studio/terrania_creature_studio_v1.json": "0cb5d5a172caf3b6eae8cb658065d943032c9af33ac1a0000667b592a5fb85dc",
+    "handoff/summit_griffin.py": "a5f785723f04cbd3fb2e5572102a830009cf7206070eb078b52e4fdd42ffedfd",
+    "handoff/summit-griffin.recipe.json": "4e5d8b451e44afc317170a6959634823bad41e37cdb0ee5f9fb0716799727919",
+    "ch/candidate_v2.py": "d4ab6be5bfa59cea97b80fce5e8fd0fa6fa5883a431d543d5ddbaed09d9f4685",
+    "ch/candidate_v2_contract.py": "7ec80f01a53a6063133acdcc1b3fc7faa0193a541c139fca5441f5f7c850d280",
+    "ch/runtime_contract.py": "c165435c20500cfa9ba4b91270bcd7e21895fa274d857b827b61d22d801c7f62",
+    "ch/bake_request.py": "b6593ae8c30e0292deea14b2ae40c29d5da650f5e9b85d0b42b9c81e2391ac0a",
+    "ch/geometry_contract.py": "7847cdd7ad3febb39679f7f703a0d6bea7859fe7ca3c4b52e651830da0193b03",
+    "ch/geometry_preflight.py": "ca59987de7f31a8d277e13cbf5c6cbc63a56cd23f6cf4cca0641cde504c2b2ce",
+    "ch/render_sheet.py": "57095b0c7c1f5844ee6d3ebfae2571a61dcb456f0beb9dbd2a0fbcaeaf59e1f8",
+    "ch/frame_cache.py": "1efa8bcbc46c75b8705cf5c99487972e0c6652ac882d8cb1399428d9c7c18213",
+    "ch/visual_audit.py": "469722f0c558d4d5a746ebb26c100471cff57a93bca27187aad140e3e18ad85f"
+  },
+  "approval": {
+    "contract": "CH_TERRANIA_PROXY_APPROVAL_V2",
+    "assetId": "summit-griffin",
+    "proxyReviewed": true,
+    "approvedProxySha256": "32bf239512d555aeccd90cdb3cc3d946de22608cbc45d94f718d61599c67183f",
+    "sourceFingerprint": "471488ed08b90b4438d6ecc7cd41d0ea1157f40d683d03c8ac46aa2a7781c2b2",
+    "proxyRunId": 47592385658,
+    "reviewer": "proprietário do Terrania — aceite explícito na conversa",
+    "ownerApproval": "Ok perfeito",
+    "approvedAt": "2026-12-06T01:43:16.770240+00:00",
+    "approvedSourceCommit": "a66d1f9b0569ee96aa1f8ea5dc1aa1a81e7ae84d",
+    "reviewBoardSha256": "e485d01fb7a1db4a373a61bd93e4f9f156122f94073c0f726010ada9e806ad5c",
+    "scope": "acabamento refinado de cores e detalhes das quatro prévias; autoriza render final e integração na branch"
+  },
+  "frameEvidence": {
+    "front_0.png": {
+      "sha256": "8e30a202d035642d062d2333140cd5c52b4c1c28b04b5b007d04bbccda3c52d1",
+      "yawDegrees": 0,
+      "phase": 0.0,
+      "windup": 0
+    },
+    "front_1.png": {
+      "sha256": "2efdc30dd649e1db6c4b5e52f71aaf8c2b26652f891b1e5863e063b2213a5f4b",
+      "yawDegrees": 0,
+      "phase": 1.0471975511965976,
+      "windup": 0
+    },
+    "front_2.png": {
+      "sha256": "82e10710c161249b59507deb37aa148c1fb76226004ef5e43158c78fe5fea529",
+      "yawDegrees": 0,
+      "phase": 2.0943951023931953,
+      "windup": 0
+    },
+    "front_3.png": {
+      "sha256": "8cebce16aac8e70defca77f277fdfc436e1473fdf7c09d5ed520ace6cc519e22",
+      "yawDegrees": 0,
+      "phase": 3.141592653589793,
+      "windup": 0
+    },
+    "front_4.png": {
+      "sha256": "08e917b621f28e4535844c93f6e68b0716a48551e03664e2dceb7e7bf2a3331f",
+      "yawDegrees": 0,
+      "phase": 4.1887902047863905,
+      "windup": 0
+    },
+    "front_5.png": {
+      "sha256": "d82b5da1132d9613de1f44938d9b112c861b29af4aadf9c710015354a727d337",
+      "yawDegrees": 0,
+      "phase": 5.235987755982989,
+      "windup": 0
+    },
+    "front_6.png": {
+      "sha256": "de20dd5774335b442685f3c500891d1c89f9e9dc71ce982959e9ff89f6e1ce7a",
+      "yawDegrees": 0,
+      "phase": 0,
+      "windup": 0.5
+    },
+    "front_7.png": {
+      "sha256": "f1a4b16f670c4872c8f160a96cdbadb7fbf4aa0432b254f7f126bf1d16eddbf4",
+      "yawDegrees": 0,
+      "phase": 0,
+      "windup": 1
+    },
+    "back_0.png": {
+      "sha256": "aedb7df355826bef2ba8c1bde0fed1cafbab927df030730c16a201093dc7a757",
+      "yawDegrees": 180,
+      "phase": 0.0,
+      "windup": 0
+    },
+    "back_1.png": {
+      "sha256": "d59d119de13299cde153283858e338285cb5786af3297f1f45bdbb9c27abaa03",
+      "yawDegrees": 180,
+      "phase": 1.0471975511965976,
+      "windup": 0
+    },
+    "back_2.png": {
+      "sha256": "b5882f5e47d183b2b006c7093a51ee7576bdba05cddfa2a00fa5f929df3bf7d5",
+      "yawDegrees": 180,
+      "phase": 2.0943951023931953,
+      "windup": 0
+    },
+    "back_3.png": {
+      "sha256": "ced685f155de4987756d18341db687e61e320d3e8906c566ca20d2d0ec33c642",
+      "yawDegrees": 180,
+      "phase": 3.141592653589793,
+      "windup": 0
+    },
+    "back_4.png": {
+      "sha256": "8bfd01c9f7800c60fa60012854264661325ca1ea371db82aeaa7ba4dddf62331",
+      "yawDegrees": 180,
+      "phase": 4.1887902047863905,
+      "windup": 0
+    },
+    "back_5.png": {
+      "sha256": "83e811c35fb290c35402801ab5d3f44deb6af3383e09313e46cfa9e287b9fb38",
+      "yawDegrees": 180,
+      "phase": 5.235987755982989,
+      "windup": 0
+    },
+    "back_6.png": {
+      "sha256": "cb294839cac6565296597aae42c7e76600380e08a301e4bbe8f30cf2cfe50b0f",
+      "yawDegrees": 180,
+      "phase": 0,
+      "windup": 0.5
+    },
+    "back_7.png": {
+      "sha256": "a07109ff9ac2cf67450c9015e419ad8fd203d4b196a6056c8ac4034ca809089a",
+      "yawDegrees": 180,
+      "phase": 0,
+      "windup": 1
+    },
+    "side_0.png": {
+      "sha256": "e2b906eaf1c5b41ee10de505f428a7cb7e857303dc824bdd7bf73e44a9ed1f10",
+      "yawDegrees": 90,
+      "phase": 0.0,
+      "windup": 0
+    },
+    "side_1.png": {
+      "sha256": "779050d8bd9130075d9de8a99908a47e86b7149a13b1d1ee19cc19068a62f927",
+      "yawDegrees": 90,
+      "phase": 1.0471975511965976,
+      "windup": 0
+    },
+    "side_2.png": {
+      "sha256": "49e222d4134cc3ee77116e8209385339a4d021673f6182e2fa505596cd31baf2",
+      "yawDegrees": 90,
+      "phase": 2.0943951023931953,
+      "windup": 0
+    },
+    "side_3.png": {
+      "sha256": "ac13ed2e37240a294e3cc49e1a9088db9682201d80e31e3bcf7551b6028dbad4",
+      "yawDegrees": 90,
+      "phase": 3.141592653589793,
+      "windup": 0
+    },
+    "side_4.png": {
+      "sha256": "2436cc12d1234cc58408a57adf3b8b01f14e1aad05f3a7cc0f77698887fce1fd",
+      "yawDegrees": 90,
+      "phase": 4.1887902047863905,
+      "windup": 0
+    },
+    "side_5.png": {
+      "sha256": "51a934c5597258cd92eea8257297a079437cb5446c0d815911819aa9eb548bec",
+      "yawDegrees": 90,
+      "phase": 5.235987755982989,
+      "windup": 0
+    },
+    "side_6.png": {
+      "sha256": "2c89e9edcd2f241077d59ede01aa8b999881c6bad75995ee0d2e6e992232b560",
+      "yawDegrees": 90,
+      "phase": 0,
+      "windup": 0.5
+    },
+    "side_7.png": {
+      "sha256": "be3d67b9d8207ffabefdb7536d929102d021a92173ecfdebc4eb8adeb1ca4c81",
+      "yawDegrees": 90,
+      "phase": 0,
+      "windup": 1
+    },
+    "west_0.png": {
+      "sha256": "ad96a000e22edf1d9069c95d67cdc81bbf63d55d533de6a18be49ab7d29187ff",
+      "yawDegrees": -90,
+      "phase": 0.0,
+      "windup": 0
+    },
+    "west_1.png": {
+      "sha256": "44ce3e167d59377da716eeff620fa9d1f6ff85c8bc5f4d90c3b5b33abdaa86d8",
+      "yawDegrees": -90,
+      "phase": 1.0471975511965976,
+      "windup": 0
+    },
+    "west_2.png": {
+      "sha256": "f2f91163a402245e414283a86b06e935120689f877d00f404e8265ff22e5ba54",
+      "yawDegrees": -90,
+      "phase": 2.0943951023931953,
+      "windup": 0
+    },
+    "west_3.png": {
+      "sha256": "88e9b8925a078f94505c5b7375839114424f208bbaa4cc86eb8127a647fb15b5",
+      "yawDegrees": -90,
+      "phase": 3.141592653589793,
+      "windup": 0
+    },
+    "west_4.png": {
+      "sha256": "3872c69d6472f733e23b5891b47391fb41e849ece9f766d1225b521b17e055c9",
+      "yawDegrees": -90,
+      "phase": 4.1887902047863905,
+      "windup": 0
+    },
+    "west_5.png": {
+      "sha256": "3ed67f1b4df9e4e1ed0d9295b6269adf26932d8d63c1a71fc8023ddbb2f50191",
+      "yawDegrees": -90,
+      "phase": 5.235987755982989,
+      "windup": 0
+    },
+    "west_6.png": {
+      "sha256": "ef22fc3020dd5b2f9aa91103363fe315e35ef9c332ad1ec258ffe0f57803d72a",
+      "yawDegrees": -90,
+      "phase": 0,
+      "windup": 0.5
+    },
+    "west_7.png": {
+      "sha256": "13164a34dc7e82b36ec8366c4a86128b4014a499b5d50b38e8d0bd9cc4ab4ea4",
+      "yawDegrees": -90,
+      "phase": 0,
+      "windup": 1
+    }
+  },
+  "frameEvidenceOrigin": "hashes dos arquivos; poses reconstruídas do executor aprovado e log completo",
+  "geometrySha256": "4f83a7f7a5444c9fa33f4daffedc35db94c778dda486e95c55196e615cbb5b4a",
+  "sheet": {
+    "status": "candidate",
+    "bytes": 81405,
+    "sha256": "61501939a3ab3ed395bbaccc21ea2423e71349161efb7498300a1e6297b98d4b",
+    "size": [
+      1536,
+      768
+    ],
+    "poses": 32,
+    "layoutVersion": 2,
+    "rows": 4,
+    "maxBytes": 250000,
+    "budgetStatus": "game-approved-existing-budget",
+    "views": [
+      "front",
+      "back",
+      "side",
+      "west"
+    ]
+  },
+  "renderRun": "https://github.com/Softdown-prog/Ch_blender/actions/runs/47594552188",
+  "originalResult": "failed-raw-png-budget-after-32-renders",
+  "originalSheetSha256": "e3b4f09b41c4a01c198f3ffbf5ae431e44316fe8c8b83c4213c7cba5898379e1",
+  "originalBytes": 293815,
+  "packing": {
+    "palette": "canonical FASTOCTREE 256, sem dithering",
+    "optimizer": "oxipng 10.2.1 -o 2 -z --fast --zi 5 --nb --nc --np",
+    "pixelIdenticalAfterOptimization": true,
+    "ringingGuard": "alpha original + 1 px; rejeita alpha > 8 fora do limite",
+    "ringingPixelsRemoved": 386,
+    "meanAbsoluteRgbaError": [
+      0.5941416422526041,
+      0.4462839762369792,
+      0.5340788099500868,
+      0.3661922878689236
+    ]
+  },
+  "distinctCells": {
+    "front": 8,
+    "back": 8,
+    "side": 8,
+    "west": 8
+  },
+  "visualSha256": "8c5328f6805864651ed0926c82009142e03add6aa092ba587c9440864a9e2633"
+}
