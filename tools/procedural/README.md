@@ -24,3 +24,7 @@ The sample uses the actual getTile function, seed, revision and 16-by-16 tile ch
 4. Expose read-only compact plan/report discovery through the existing CLI/MCP after validation. No arbitrary execution endpoint, no automatic publication, no new render worker on the VPS without homologation.
 
 V1 currently extracts terrain only; buildings, heights, materials, original pixels and 3D meshes are not yet resolved. Keep City Horizon and Terrania studio contracts separate.
+
+## Experimental preview pilot
+
+The CI samples the same eight explicit chunks of the pinned game. Chromium calls the actual terrain painter, preserving its 512×512 textures and hashes. Blender 5.3.0 uses those textures on flat tile meshes, with linked placeholder geometry for trees, rocks and glaciers. The eight patches are arranged in a review board (not geographically adjacent), with east +X and south -Y. One top view and one oblique view are generated. The worker regenerates the plan and compares scene placement against the observations; the report is not a visual similarity score or approval. Original terrain painter omits separate entity/building/prop layers. Height, artistic prop reconstruction, materials and full game composition remain unresolved. Isolated CPU-only container, no production queue or VPS changes.
