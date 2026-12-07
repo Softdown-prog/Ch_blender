@@ -1,0 +1,332 @@
+{
+  "contract": "CH_TERRANIA_GEOMETRY_PREFLIGHT_V2",
+  "assetId": "capital-morador-cecilia",
+  "status": "pass",
+  "poses": {
+    "front_0.png": {
+      "boundsPx": [
+        94.1286,
+        58.3982,
+        235.44,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "front_1.png": {
+      "boundsPx": [
+        93.4439,
+        61.2228,
+        235.5439,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "front_2.png": {
+      "boundsPx": [
+        93.8864,
+        60.1399,
+        235.5306,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "front_3.png": {
+      "boundsPx": [
+        94.1286,
+        58.3982,
+        235.44,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "front_4.png": {
+      "boundsPx": [
+        93.4927,
+        60.1474,
+        235.264,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "front_5.png": {
+      "boundsPx": [
+        92.7634,
+        61.2309,
+        235.1116,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "front_6.png": {
+      "boundsPx": [
+        42.6025,
+        58.3585,
+        235.44,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "front_7.png": {
+      "boundsPx": [
+        53.5366,
+        58.3272,
+        235.44,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "back_0.png": {
+      "boundsPx": [
+        52.56,
+        62.4545,
+        193.8714,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "back_1.png": {
+      "boundsPx": [
+        52.4561,
+        65.2869,
+        194.5561,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "back_2.png": {
+      "boundsPx": [
+        52.4694,
+        64.2036,
+        194.1136,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "back_3.png": {
+      "boundsPx": [
+        52.56,
+        62.4545,
+        193.8714,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "back_4.png": {
+      "boundsPx": [
+        52.736,
+        64.1961,
+        194.5073,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "back_5.png": {
+      "boundsPx": [
+        52.8884,
+        65.2788,
+        195.2366,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "back_6.png": {
+      "boundsPx": [
+        52.56,
+        62.4242,
+        245.3975,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "back_7.png": {
+      "boundsPx": [
+        52.56,
+        62.3886,
+        234.4634,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "side_0.png": {
+      "boundsPx": [
+        95.76,
+        60.0834,
+        192.864,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "side_1.png": {
+      "boundsPx": [
+        95.8192,
+        62.9388,
+        192.1808,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "side_2.png": {
+      "boundsPx": [
+        95.7825,
+        61.8442,
+        192.2175,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "side_3.png": {
+      "boundsPx": [
+        95.76,
+        60.0834,
+        192.864,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "side_4.png": {
+      "boundsPx": [
+        95.7825,
+        61.8194,
+        194.0733,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "side_5.png": {
+      "boundsPx": [
+        95.8192,
+        62.8986,
+        194.8123,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "side_6.png": {
+      "boundsPx": [
+        95.76,
+        60.1674,
+        192.864,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "side_7.png": {
+      "boundsPx": [
+        95.76,
+        60.2569,
+        192.864,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "west_0.png": {
+      "boundsPx": [
+        95.136,
+        60.1411,
+        192.24,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "west_1.png": {
+      "boundsPx": [
+        95.8192,
+        62.9563,
+        192.1808,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "west_2.png": {
+      "boundsPx": [
+        95.7825,
+        61.8771,
+        192.2175,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "west_3.png": {
+      "boundsPx": [
+        95.136,
+        60.1411,
+        192.24,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "west_4.png": {
+      "boundsPx": [
+        93.9267,
+        61.9019,
+        192.2175,
+        252.8788
+      ],
+      "clearancePx": 35.1212,
+      "vertices": 9796
+    },
+    "west_5.png": {
+      "boundsPx": [
+        93.1877,
+        62.9965,
+        192.1808,
+        253.9484
+      ],
+      "clearancePx": 34.0516,
+      "vertices": 9796
+    },
+    "west_6.png": {
+      "boundsPx": [
+        95.136,
+        60.0625,
+        192.24,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    },
+    "west_7.png": {
+      "boundsPx": [
+        95.136,
+        51.319,
+        192.24,
+        251.141
+      ],
+      "clearancePx": 36.859,
+      "vertices": 9796
+    }
+  },
+  "promotion": "candidate-not-approved",
+  "resolution": 288,
+  "layoutVersion": 2,
+  "minimumClearancePx": 34.0516,
+  "seconds": 0.762
+}
