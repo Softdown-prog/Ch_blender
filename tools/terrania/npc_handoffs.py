@@ -58,7 +58,7 @@ runpy.run_path(os.path.join(HERE, "npc.py"), run_name="__main__")
 
 
 JOB_SUFFIX = "npc-v2.001"
-KIT = "8443e8bc648fcb4b74f015957633a5a596310027"
+KIT = "16b52ce197953571ef7747f1d4272014e7c3f46e"
 
 
 def job(npc_id):

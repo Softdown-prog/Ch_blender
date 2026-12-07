@@ -16,7 +16,7 @@ KIT_REFS = frozenset({
 })
 KIT_REFS_V2 = frozenset({
     "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",  # reviewed four-view kit; candidate pilot only until measured
-    "8443e8bc648fcb4b74f015957633a5a596310027",  # same kit plus the parametric resident body npc.py/biped.py (ADR 0256), 33 residents
+    "16b52ce197953571ef7747f1d4272014e7c3f46e",  # same kit plus the parametric resident body npc.py/biped.py (ADR 0256), 33 residents
 })
 ASSET = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", re.ASCII)
 JOB = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*", re.ASCII)
