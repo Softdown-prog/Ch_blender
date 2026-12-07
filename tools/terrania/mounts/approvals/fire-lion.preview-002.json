@@ -1,0 +1,29 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_APPROVAL_V1",
+  "assetId": "fire-lion",
+  "proxyReviewed": true,
+  "reviewer": "Dono do Terrania, conversa Codex",
+  "ownerMessage": "ok vamos continuar",
+  "date": "2026-12-06",
+  "proxyRunId": 47719609459,
+  "reviewedSourceCommit": "775fdcbe09305ac3c2a77af1a54d75674c954956",
+  "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+  "approvedProxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+  "approvedWalkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+  "comparison": {
+    "terraniaCommit": "93574a253afdd628602a52a0983a43b9a59bdb3a",
+    "rendererBundleSha256": "0d6b75b30bde235be543942284fcc08467db3452b1ed0cd18ea408909c117561",
+    "previewScriptSha256": "5a6d9d93a0d6b30c2110a73249274fd67e708c8a2786ce8682b5660449603026",
+    "screenshots": {
+      "comparison.png": "055cf0d0914baedbc8884e04909052233478c53b831554e1af61a805fc08d2ae",
+      "rider-walk.png": "8100bb76a0c4ece7a5b25bc92f820cc7b88bbefa630d80562f5a1edce2eda252",
+      "riders-eight-views.png": "046b3f7a7e4fc78492b15a5d1d78c2d301051eb83df04d5926539c2b863fc228",
+      "riders-walk.png": "e97de1d3d1c5dd50938e373fbe759dbc11703a6970e2365c4cc34df73167678a"
+    },
+    "comparisonReportSha256": "e8d5fd77f85d66ec5648fb8654b0fb2cea1f7f07a7e33e95778e401f5ae6f98c",
+    "ridersReportSha256": "ec79bd775b43b58fd342ade0fec412c1774de8b266c2dcd8251415d1885dfe33",
+    "ridersRendererBundleSha256": "922ac2e6ae778a3774c2e2e11c70e96f12480a1bd663328aad9782dce3b0d0fb",
+    "ridersPreviewScriptSha256": "020b77a01b7a2a585814ac925b99bf62938cd73face8361e4615fa42c7e2e45b"
+  },
+  "scope": "Continuação autorizada após apresentação da prévia 002: aceite do visual e encaixe, final de 104 quadros e integração condicionada à validação real desktop/Android. Não autoriza merge ou deploy."
+}
