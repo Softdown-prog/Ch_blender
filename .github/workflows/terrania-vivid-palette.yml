@@ -1,0 +1,29 @@
+name: Terrania - opt-in vivid palette tests (no render)
+on:
+  pull_request:
+    paths:
+      - 'tools/terrania/palette_vivid.py'
+      - 'tools/terrania/test_palette_vivid.py'
+      - 'tools/terrania/materials/README.md'
+      - '.github/workflows/terrania-vivid-palette.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/terrania/palette_vivid.py'
+      - 'tools/terrania/test_palette_vivid.py'
+      - '.github/workflows/terrania-vivid-palette.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Validate color safety and candidate workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check color candidates without Blender or network
+        run: |
+          python3 -m unittest discover -s tools/terrania -p 'test_palette_vivid.py' -v
+          python3 -m unittest discover -s tools/terrania -p 'test_material_library.py' -v
