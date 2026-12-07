@@ -1,0 +1,165 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "cave-bat",
+  "region": "center",
+  "adr": "0238",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/cave_bat.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "flap",
+    "pose": "asas batem (tabela FLAP); parado = asas abertas e relaxadas; preparo = asas erguidas, boca aberta e garras para a frente"
+  },
+  "stage": {
+    "box": 4.0,
+    "targetZ": 1.8
+  },
+  "render": {
+    "resolution": 384,
+    "samples": 48,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1.8,
+    "footX": 64,
+    "footY": 115,
+    "shadowRadius": 16,
+    "barY": -62
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 54,
+    "growth": 1.78,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.07,
+        0.045,
+        0.12
+      ],
+      "tip": [
+        0.2,
+        0.13,
+        0.31
+      ],
+      "scale": 18,
+      "patch": 1.4,
+      "bump": [
+        120,
+        0.3
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.16,
+        0.1,
+        0.26
+      ],
+      "tip": [
+        0.36,
+        0.24,
+        0.5
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        120,
+        0.3
+      ]
+    },
+    "mem": {
+      "kind": "plain",
+      "color": [
+        0.32,
+        0.1,
+        0.36
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "sss": 0.2,
+      "sss_col": [
+        0.8,
+        0.3,
+        0.5
+      ]
+    },
+    "bone": {
+      "kind": "plain",
+      "color": [
+        0.2,
+        0.1,
+        0.22
+      ],
+      "rough": 0.55,
+      "spec": 0.3
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.36,
+        0.52
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.88,
+        0.74
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1,
+        0.82,
+        0.25
+      ],
+      "strength": 2.5
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.05,
+        0.04,
+        0.06
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/cave-bat.png",
+    "bytes": 155102,
+    "sha256": "910cbc8ed81ebcee3112ea1307edb122a74b055412e88cf667c11449a69c4d3e",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}

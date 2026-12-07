@@ -1,0 +1,252 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "rotten-marsh-ent",
+  "region": "south",
+  "adr": "0253",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/rotten_marsh_ent.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "biped",
+    "pose": "duas pernas de raiz e dois braços de galho por cinemática inversa, em oposição; preparo = braços abertos e erguidos, sacos de esporos acesos e boca aberta"
+  },
+  "stage": {
+    "box": 8.0,
+    "targetZ": 3.1
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": 96
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 2.2,
+    "footX": 96,
+    "footY": 162,
+    "shadowRadius": 26,
+    "barY": -73
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 48,
+    "growth": 1.09,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "bark": {
+      "kind": "plain",
+      "color": [
+        0.11,
+        0.09,
+        0.065
+      ],
+      "rough": 0.85,
+      "spec": 0.2,
+      "bump": [
+        35,
+        0.65
+      ]
+    },
+    "barkl": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.24,
+        0.16
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        45,
+        0.5
+      ]
+    },
+    "barkd": {
+      "kind": "plain",
+      "color": [
+        0.04,
+        0.033,
+        0.026
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        55,
+        0.4
+      ]
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.26,
+        0.33,
+        0.06
+      ],
+      "rough": 0.85,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.35
+      ]
+    },
+    "mossl": {
+      "kind": "plain",
+      "color": [
+        0.5,
+        0.6,
+        0.12
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "leaf": {
+      "kind": "plain",
+      "color": [
+        0.16,
+        0.1,
+        0.05
+      ],
+      "rough": 0.6,
+      "spec": 0.3
+    },
+    "heart": {
+      "kind": "glow",
+      "color": [
+        0.45,
+        1,
+        0.08
+      ],
+      "strength": 1.4
+    },
+    "cavity": {
+      "kind": "plain",
+      "color": [
+        0.006,
+        0.004,
+        0.002
+      ],
+      "rough": 0.9,
+      "spec": 0.05
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.8,
+        1,
+        0.12
+      ],
+      "strength": 3.5
+    },
+    "socket": {
+      "kind": "plain",
+      "color": [
+        0.01,
+        0.006,
+        0.004
+      ],
+      "rough": 0.7,
+      "spec": 0.1
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.5,
+        0.32
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "hoof": {
+      "kind": "plain",
+      "color": [
+        0.03,
+        0.025,
+        0.015
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        80,
+        0.3
+      ]
+    },
+    "twig": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.12,
+        0.09
+      ],
+      "rough": 0.7,
+      "spec": 0.25,
+      "bump": [
+        90,
+        0.3
+      ]
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    },
+    "fungus": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.42,
+        0.2
+      ],
+      "rough": 0.6,
+      "spec": 0.3,
+      "bump": [
+        70,
+        0.4
+      ]
+    },
+    "fungusd": {
+      "kind": "plain",
+      "color": [
+        0.25,
+        0.15,
+        0.07
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "spore": {
+      "kind": "glow",
+      "color": [
+        0.55,
+        1,
+        0.1
+      ],
+      "strength": 1.8
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/rotten-marsh-ent.png",
+    "bytes": 175746,
+    "sha256": "2bf1758c5365d113434e00ba6afd3b7da2922d28e9681c8e810dc14cae86c00d",
+    "width": 1536,
+    "height": 768,
+    "bpy": "5.3.0"
+  }
+}

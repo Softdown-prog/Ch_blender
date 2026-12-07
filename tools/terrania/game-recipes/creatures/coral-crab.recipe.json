@@ -1,0 +1,100 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "coral-crab",
+  "region": "east",
+  "adr": "0228",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/east/coral_crab.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "scuttle",
+    "pose": "Caminhada articulada lateral, quadro 0 parado; preparo fecha pinças, sem translação da raiz."
+  },
+  "stage": {
+    "box": 8,
+    "targetZ": 1.5
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 106,
+    "shadowRadius": 25,
+    "barY": -45
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 90,
+    "growth": 1.3333333333333335,
+    "rule": "Candidato: ~90 unidades estimadas pela geometria do painter antigo (pinças ±45); confirmar largura rasterizada e escala frente/lado junto ao herói antes de promoção."
+  },
+  "materials": {
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.43,
+        0.14,
+        0.07
+      ],
+      "rough": 0.55,
+      "bump": [
+        55,
+        0.25
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.065,
+        0.055
+      ],
+      "rough": 0.76
+    },
+    "coral": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.55,
+        0.38
+      ],
+      "rough": 0.65,
+      "bump": [
+        85,
+        0.22
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.95,
+        0.71,
+        0.25
+      ],
+      "rough": 0.22
+    }
+  },
+  "lessons": [
+    "Folha real aprovada estruturalmente no CH Blender; fixar AgX explicitamente evita fallback Standard no bpy 5.3.0.",
+    "Escala candidata: 1,5 px/unidade. Frente ~84 unidades; lado ~51,3 pela projeção física, comparar com o painter original. Não alterar colisão/alcance."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/coral-crab.png",
+    "bytes": 196523,
+    "sha256": "2afbf2ca90cac54d605d3e49fc841fdac91304b3c25331fbdb1f11783fcdd66f",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  },
+  "sourceRender": {
+    "repository": "Softdown-prog/Ch_blender",
+    "commit": "59d3cde668bce7274faeabb310db3567bde5c775",
+    "runId": 47539061672,
+    "studioRef": "fcf46d2efde4c8b6a37fc62d58a0019ae914f3d5",
+    "status": "candidate-not-approved-in-game"
+  }
+}

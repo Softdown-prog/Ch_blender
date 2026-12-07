@@ -1,0 +1,114 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "mountain-ghost",
+  "region": "north",
+  "adr": "0231",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/mountain_ghost.py",
+    "facing": "-Y",
+    "rootScale": 1.25,
+    "gait": "flutuar",
+    "pose": "desliza um palmo acima do chão: manto e franjas balançam, braços de fio balançam; preparo: os braços se erguem"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.8
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 127,
+    "shadowRadius": 24,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 67,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.62,
+        0.72,
+        0.82
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        40,
+        0.25
+      ]
+    },
+    "clothd": {
+      "kind": "plain",
+      "color": [
+        0.35,
+        0.46,
+        0.62
+      ],
+      "rough": 0.9,
+      "spec": 0.1
+    },
+    "hollow": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.04,
+        0.09
+      ],
+      "rough": 1.0,
+      "spec": 0.0
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.6,
+        0.92,
+        1.0
+      ],
+      "strength": 4.0
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.6,
+        0.88,
+        1.0
+      ],
+      "glow": 0.4
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/mountain-ghost.png",
+    "bytes": 213112,
+    "sha256": "e71998bd15c5127489a084f07059ab8a7afe697b441e9b41fcabdc123134bc2c",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

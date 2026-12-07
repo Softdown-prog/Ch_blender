@@ -1,0 +1,178 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "poison-scout-toad",
+  "region": "south",
+  "adr": "0253",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/poison_scout_toad.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "hop",
+    "pose": "pulos: estica no ar com as pernas de trás esticadas e achata ao pousar; preparo = agacha e dispara a língua comprida"
+  },
+  "stage": {
+    "box": 5.6,
+    "targetZ": 0.95
+  },
+  "render": {
+    "resolution": 384,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": true
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1.7,
+    "footX": 64,
+    "footY": 83,
+    "shadowRadius": 20,
+    "barY": -32
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 54,
+    "growth": 1.34,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.24,
+        0.05
+      ],
+      "rough": 0.45,
+      "spec": 0.5,
+      "bump": [
+        60,
+        0.5
+      ],
+      "sss": 0.2,
+      "coat": 0.3
+    },
+    "skinl": {
+      "kind": "plain",
+      "color": [
+        0.24,
+        0.42,
+        0.09
+      ],
+      "rough": 0.4,
+      "spec": 0.5,
+      "bump": [
+        60,
+        0.4
+      ],
+      "sss": 0.2,
+      "coat": 0.3
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.7,
+        0.68,
+        0.3
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "wart": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.35,
+        0.03
+      ],
+      "rough": 0.35,
+      "spec": 0.6,
+      "emit": [
+        0.5,
+        0.15,
+        0
+      ],
+      "emit_s": 0.25
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.75,
+        0.55,
+        0.04
+      ],
+      "rough": 0.2,
+      "spec": 0.9,
+      "emit": [
+        0.35,
+        0.22,
+        0
+      ],
+      "emit_s": 0.5
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.003,
+        0.003,
+        0.003
+      ],
+      "rough": 0.2,
+      "spec": 0.4
+    },
+    "mouth": {
+      "kind": "plain",
+      "color": [
+        0.05,
+        0.012,
+        0.01
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "tongue": {
+      "kind": "plain",
+      "color": [
+        0.7,
+        0.12,
+        0.14
+      ],
+      "rough": 0.35,
+      "spec": 0.5,
+      "sss": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    },
+    "toe": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.22,
+        0.05
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/poison-scout-toad.png",
+    "bytes": 157088,
+    "sha256": "9375cb73d48d2036a3737e081fb98e212aa0af73429436648c11ce425b3a533d",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}

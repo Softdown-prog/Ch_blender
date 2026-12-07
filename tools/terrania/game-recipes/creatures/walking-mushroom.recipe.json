@@ -1,0 +1,231 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "walking-mushroom",
+  "region": "center",
+  "adr": "0250",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/walking_mushroom.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "hop",
+    "pose": "pulinhos de dois pés que se revezam, o corpo balança; parado respira; preparo = chapéu para trás, boca aberta e nuvem de esporos"
+  },
+  "stage": {
+    "box": 4.6,
+    "targetZ": 1.5
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": true
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 2.15,
+    "footX": 80,
+    "footY": 126,
+    "shadowRadius": 18,
+    "barY": -58
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 46,
+    "growth": 1.62,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "cap": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.04,
+        0.022
+      ],
+      "rough": 0.55,
+      "spec": 0.35,
+      "bump": [
+        60,
+        0.18
+      ],
+      "sheen": 0.3
+    },
+    "caph": {
+      "kind": "plain",
+      "color": [
+        0.46,
+        0.075,
+        0.04
+      ],
+      "rough": 0.5,
+      "spec": 0.35,
+      "bump": [
+        60,
+        0.15
+      ]
+    },
+    "spot": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.68,
+        0.45
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        80,
+        0.2
+      ]
+    },
+    "gill": {
+      "kind": "plain",
+      "color": [
+        0.5,
+        0.32,
+        0.17
+      ],
+      "rough": 0.8,
+      "spec": 0.1
+    },
+    "stem": {
+      "kind": "plain",
+      "color": [
+        0.68,
+        0.5,
+        0.28
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.25
+      ]
+    },
+    "stemd": {
+      "kind": "plain",
+      "color": [
+        0.34,
+        0.2,
+        0.1
+      ],
+      "rough": 0.8,
+      "spec": 0.1,
+      "bump": [
+        90,
+        0.2
+      ]
+    },
+    "ring": {
+      "kind": "plain",
+      "color": [
+        0.78,
+        0.6,
+        0.36
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "foot": {
+      "kind": "plain",
+      "color": [
+        0.5,
+        0.35,
+        0.19
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.2
+      ]
+    },
+    "soil": {
+      "kind": "plain",
+      "color": [
+        0.11,
+        0.06,
+        0.03
+      ],
+      "rough": 0.95,
+      "spec": 0.05,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.95,
+        0.9,
+        0.7
+      ],
+      "rough": 0.15,
+      "spec": 0.8
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.015,
+        0.01
+      ],
+      "rough": 0.1,
+      "spec": 0.9
+    },
+    "lid": {
+      "kind": "plain",
+      "color": [
+        0.62,
+        0.44,
+        0.24
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "mouth": {
+      "kind": "plain",
+      "color": [
+        0.06,
+        0.02,
+        0.015
+      ],
+      "rough": 0.5,
+      "spec": 0.2
+    },
+    "spore": {
+      "kind": "glow",
+      "color": [
+        0.8,
+        0.95,
+        0.4
+      ],
+      "strength": 2.5
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/walking-mushroom.png",
+    "bytes": 169564,
+    "sha256": "da2b7bf1745afd1f5356271ccda9f982da4276becc60e2e528d4f3a72608405d",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

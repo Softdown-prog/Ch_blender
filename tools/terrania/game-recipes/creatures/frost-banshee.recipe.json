@@ -1,0 +1,138 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "frost-banshee",
+  "region": "north",
+  "adr": "0234",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/frost_banshee.py",
+    "facing": "-Y",
+    "rootScale": 0.95,
+    "gait": "flutuar",
+    "pose": "flutua um palmo acima do chão: barra, cabelo e braços balançam; preparo (lamento): boca aberta, braços abertos para cima, cacos crescem"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.6
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 122,
+    "shadowRadius": 24,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 54,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "dress": {
+      "kind": "plain",
+      "color": [
+        0.42,
+        0.66,
+        0.8
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        40,
+        0.25
+      ]
+    },
+    "dressd": {
+      "kind": "plain",
+      "color": [
+        0.17,
+        0.31,
+        0.41
+      ],
+      "rough": 0.9,
+      "spec": 0.1
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.84,
+        0.94,
+        0.98
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "hair": {
+      "kind": "plain",
+      "color": [
+        0.66,
+        0.83,
+        0.93
+      ],
+      "rough": 0.8,
+      "spec": 0.15,
+      "bump": [
+        60,
+        0.2
+      ]
+    },
+    "hollow": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.04,
+        0.09
+      ],
+      "rough": 1.0,
+      "spec": 0.0
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.6,
+        0.95,
+        1.0
+      ],
+      "strength": 4.0
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.56,
+        0.89,
+        1.0
+      ],
+      "glow": 0.4
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/frost-banshee.png",
+    "bytes": 178014,
+    "sha256": "dc829a2e3b0b985551410ea0ad9eab0bf1fb1334db4eed1434ffa685c2dbfbb8",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

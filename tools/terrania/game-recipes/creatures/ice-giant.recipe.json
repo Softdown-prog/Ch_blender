@@ -1,0 +1,67 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "ice-giant",
+  "region": "north",
+  "adr": "0224",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/ice_giant.py",
+    "legacy": true,
+    "legacyNote": "piloto (ADR 0224) feito antes do kit: o script é independente e NÃO lê esta receita; luz e câmera são as mesmas do estúdio, mas a célula é 128 com render a 256 (supersample 2). Ao refazer, migre para kit.py como os outros.",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "walk",
+    "pose": "quadros 0-5 caminhada, 6-7 preparo do arremesso (bloco de gelo aparece na mão)"
+  },
+  "stage": {
+    "box": 6.4,
+    "targetZ": 2.5,
+    "note": "box = ortho_scale do script; targetZ = alvo da câmera no script"
+  },
+  "render": {
+    "resolution": 256,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1,
+    "footX": 64,
+    "footY": 112,
+    "shadowRadius": 22,
+    "barY": -86
+  },
+  "scale": {
+    "oldDrawingWidthUnits": null,
+    "growth": null,
+    "rule": "piloto: o tamanho foi ajustado a olho; não há medida do desenho antigo"
+  },
+  "materials": {
+    "ice": {
+      "kind": "legacy",
+      "note": "gelo azul profundo (.06,.26,.58) a pálido (.58,.86,1.0), rough .12, sss .4, relevo voronoi"
+    },
+    "fur": {
+      "kind": "legacy",
+      "note": "pele branca (.93,.95,.97), rough .9"
+    },
+    "bone": {
+      "kind": "legacy",
+      "note": "osso (.9,.84,.68)"
+    },
+    "eye": {
+      "kind": "legacy",
+      "note": "olho de gelo emissivo (.5,.95,1.0), força 14"
+    }
+  },
+  "lessons": [
+    "unidade do sprite: sem ajuste de escala medido: conferir contra o desenho antigo nas próximas"
+  ],
+  "outputs": {
+    "sheet": "public/creatures/ice-giant.png",
+    "bytes": 204193,
+    "sha256": "c0934da708b5f058b4a0c7c4c619d064e0f2e6d7d94da6ba6f102d3d10bc3b99",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}

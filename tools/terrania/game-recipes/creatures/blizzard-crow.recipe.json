@@ -1,0 +1,143 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "blizzard-crow",
+  "region": "north",
+  "adr": "0226",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/blizzard_crow.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "flap",
+    "flapTable": "FLAP no script: (abertura 0..1, elevação em rad) por quadro; quadro 0 = asas dobradas e paradas",
+    "pose": "o jogo já ergue o corpo (flap): os quadros assam só asas, patas recolhidas, cauda e bico; preparo = asas abertas e erguidas, bico aberto, garras para a frente"
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.4
+  },
+  "render": {
+    "resolution": 384,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1.5,
+    "footX": 64,
+    "footY": 97,
+    "shadowRadius": 18,
+    "barY": -52
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 55,
+    "growth": 1.78,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fea": {
+      "kind": "feather",
+      "base": [
+        0.012,
+        0.016,
+        0.028
+      ],
+      "sheen": [
+        0.07,
+        0.12,
+        0.26
+      ]
+    },
+    "feal": {
+      "kind": "feather",
+      "base": [
+        0.03,
+        0.04,
+        0.065
+      ],
+      "sheen": [
+        0.12,
+        0.2,
+        0.4
+      ]
+    },
+    "beak": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.07,
+        0.08
+      ],
+      "rough": 0.3,
+      "spec": 0.7,
+      "coat": 0.5,
+      "bump": [
+        160,
+        0.15
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.93,
+        0.9,
+        0.8
+      ],
+      "rough": 0.1,
+      "spec": 1.0,
+      "coat": 1.0
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.01,
+        0.01,
+        0.015
+      ],
+      "rough": 0.05,
+      "spec": 1.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    },
+    "leg": {
+      "kind": "plain",
+      "color": [
+        0.09,
+        0.085,
+        0.09
+      ],
+      "rough": 0.6,
+      "bump": [
+        200,
+        0.4
+      ]
+    }
+  },
+  "lessons": [
+    "primeira versão clara e azulada demais: penas bem mais escuras",
+    "pernas de perna-de-pau: corpo mais baixo (BODY_Z .95) e patas curtas",
+    "tufos na cabeça pareciam crista: removidos",
+    "asas finas: elipse de preenchimento e penas primárias mais largas"
+  ],
+  "outputs": {
+    "sheet": "public/creatures/blizzard-crow.png",
+    "bytes": 144845,
+    "sha256": "9472676e97e232ef38457ff1ca82158577c8b7ac636a811d132cf18f36fcea40",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}

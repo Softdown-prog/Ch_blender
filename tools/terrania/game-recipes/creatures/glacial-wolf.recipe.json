@@ -1,0 +1,163 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "glacial-wolf",
+  "region": "north",
+  "adr": "0227",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/glacial_wolf.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "gallop",
+    "pose": "trote em diagonal pelo kit (trot_pose); o jogo já faz o galope no corpo; preparo = bote: agacha, baixa a cabeça, abre a mandíbula"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.25
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 113,
+    "shadowRadius": 24,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 88.8,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.19,
+        0.31,
+        0.47
+      ],
+      "tip": [
+        0.4,
+        0.56,
+        0.74
+      ],
+      "scale": 18,
+      "patch": 1.5,
+      "bump": [
+        130,
+        0.35
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.72,
+        0.83,
+        0.92
+      ],
+      "tip": [
+        0.96,
+        0.98,
+        1.0
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.08,
+        0.14,
+        0.25
+      ],
+      "tip": [
+        0.18,
+        0.3,
+        0.45
+      ],
+      "scale": 14,
+      "patch": 1.3,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.5,
+        0.85,
+        1.0
+      ],
+      "glow": 0.6
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.04,
+        0.05,
+        0.07
+      ],
+      "rough": 0.5,
+      "spec": 0.3,
+      "bump": [
+        120,
+        0.2
+      ]
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.93,
+        0.95
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.75,
+        0.95,
+        1.0
+      ],
+      "strength": 3.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [
+    "Pelagem v1 saiu quase branca ao lado do desenho antigo (azul-aço): com o sol forte o albedo precisa ser ~35% mais escuro que a cor desejada."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/glacial-wolf.png",
+    "bytes": 182145,
+    "sha256": "7c8609b15dd88e195cf74a1f219b797e1d7852a8bca6c0020922a24dd021b438",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

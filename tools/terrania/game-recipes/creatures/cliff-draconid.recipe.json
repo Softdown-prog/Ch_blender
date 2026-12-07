@@ -1,0 +1,186 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "cliff-draconid",
+  "region": "west",
+  "adr": "0244",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/cliff_draconid.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stride",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos",
+    "axisScale": [
+      1,
+      1.1,
+      1.1
+    ]
+  },
+  "stage": {
+    "box": 6.5,
+    "targetZ": 1.6
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.5,
+    "footX": 96,
+    "footY": 138,
+    "shadowRadius": 24,
+    "barY": -75
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 76,
+    "growth": 1.9692307692307693,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "scale": {
+      "kind": "plain",
+      "color": [
+        0.035601,
+        0.061246,
+        0.076185
+      ],
+      "rough": 0.67,
+      "bump": [
+        95,
+        0.36
+      ],
+      "coat": 0.08
+    },
+    "highlight": {
+      "kind": "plain",
+      "color": [
+        0.130136,
+        0.187821,
+        0.191202
+      ],
+      "rough": 0.64,
+      "bump": [
+        100,
+        0.28
+      ],
+      "coat": 0.1
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.008568,
+        0.019382,
+        0.026241
+      ],
+      "rough": 0.78,
+      "bump": [
+        100,
+        0.1
+      ],
+      "spec": 0.2
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.332452,
+        0.234551,
+        0.116971
+      ],
+      "rough": 0.72,
+      "bump": [
+        70,
+        0.22
+      ]
+    },
+    "membrane": {
+      "kind": "plain",
+      "color": [
+        0.496933,
+        0.088656,
+        0.022174
+      ],
+      "rough": 0.56,
+      "bump": [
+        120,
+        0.22
+      ],
+      "sss": 0.035
+    },
+    "membraneInner": {
+      "kind": "plain",
+      "color": [
+        0.205079,
+        0.03434,
+        0.017642
+      ],
+      "rough": 0.64,
+      "bump": [
+        95,
+        0.24
+      ]
+    },
+    "membraneVein": {
+      "kind": "plain",
+      "color": [
+        0.752942,
+        0.23074,
+        0.059511
+      ],
+      "rough": 0.6,
+      "bump": [
+        110,
+        0.15
+      ]
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.686685,
+        0.520996,
+        0.254152
+      ],
+      "rough": 0.48,
+      "bump": [
+        140,
+        0.18
+      ]
+    },
+    "ember": {
+      "kind": "glow",
+      "color": [
+        0.846873,
+        0.201556,
+        0.0185
+      ],
+      "strength": 1.35
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.539479,
+        0.074214
+      ],
+      "strength": 1.6
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
+    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0241 para preservar a decisão concorrente do Centro."
+  ],
+  "layoutVersion": 2,
+  "artRevision": 2,
+  "provenance": "scripts/sprites3d/west/provenance/cliff-draconid.json",
+  "outputs": {
+    "sheet": "public/creatures/cliff-draconid.png",
+    "bytes": 119847,
+    "sha256": "25ffb2322034f81cec89b2fa3038f520985b9c92e7ff7e6e3447bb3db0a971d3",
+    "width": 1536,
+    "height": 768,
+    "bpy": "5.3.0"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "eskimo-shaman",
+  "region": "north",
+  "adr": "0233",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/eskimo_shaman.py",
+    "facing": "-Y",
+    "rootScale": 1.04,
+    "gait": "walk",
+    "pose": "passo em oposição, cajado do totem em pé; preparo: cajado sobe, cristal cresce e a mão livre estende lascas de gelo",
+    "bulk": [
+      1.2,
+      1.12
+    ]
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.9
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.5,
+    "footX": 72,
+    "footY": 122,
+    "shadowRadius": 14,
+    "barY": -72
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 42,
+    "growth": 2.0,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.36,
+        0.27
+      ],
+      "rough": 0.6,
+      "spec": 0.25
+    },
+    "robe": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.1,
+        0.17
+      ],
+      "rough": 0.85,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.7,
+        0.72,
+        0.74
+      ],
+      "tip": [
+        0.95,
+        0.97,
+        0.98
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "boot": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.05,
+        0.04
+      ],
+      "rough": 0.85,
+      "spec": 0.1
+    },
+    "zig": {
+      "kind": "plain",
+      "color": [
+        0.85,
+        0.9,
+        0.95
+      ],
+      "rough": 0.5,
+      "spec": 0.2
+    },
+    "paint": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.35,
+        0.8
+      ],
+      "rough": 0.6,
+      "spec": 0.1
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.09,
+        0.05
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.4
+      ]
+    },
+    "bone": {
+      "kind": "plain",
+      "color": [
+        0.75,
+        0.7,
+        0.58
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "sock": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.02,
+        0.03
+      ],
+      "rough": 0.9,
+      "spec": 0.05
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.55,
+        0.9,
+        1.0
+      ],
+      "glow": 0.7
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.55,
+        0.9,
+        1.0
+      ],
+      "strength": 2.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/eskimo-shaman.png",
+    "bytes": 137997,
+    "sha256": "dc898aaf1df826be2fba7cd67c797e78ce4d8b94b21577849a01b913c937c61a",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}

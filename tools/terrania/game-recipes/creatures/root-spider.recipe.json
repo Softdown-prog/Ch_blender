@@ -1,0 +1,186 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "root-spider",
+  "region": "center",
+  "adr": "0238",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/root_spider.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "spider",
+    "pose": "oito patas de dois ossos por cinemática inversa, tetrápode alternado; parada em pé; preparo = ergue as patas da frente, quelíceras abertas"
+  },
+  "stage": {
+    "box": 4.0,
+    "targetZ": 1.0
+  },
+  "render": {
+    "resolution": 384,
+    "samples": 48,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1.4,
+    "footX": 64,
+    "footY": 92,
+    "shadowRadius": 20,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 59,
+    "growth": 2.29,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.13,
+        0.065,
+        0.035
+      ],
+      "tip": [
+        0.34,
+        0.18,
+        0.08
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        120,
+        0.3
+      ]
+    },
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.05,
+        0.03
+      ],
+      "rough": 0.5,
+      "spec": 0.4,
+      "bump": [
+        90,
+        0.3
+      ]
+    },
+    "shellh": {
+      "kind": "plain",
+      "color": [
+        0.34,
+        0.17,
+        0.07
+      ],
+      "rough": 0.5,
+      "spec": 0.4,
+      "bump": [
+        90,
+        0.3
+      ]
+    },
+    "leg": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.055,
+        0.045
+      ],
+      "rough": 0.5,
+      "spec": 0.35,
+      "bump": [
+        80,
+        0.2
+      ]
+    },
+    "legl": {
+      "kind": "plain",
+      "color": [
+        0.26,
+        0.14,
+        0.07
+      ],
+      "rough": 0.55,
+      "spec": 0.3
+    },
+    "root": {
+      "kind": "plain",
+      "color": [
+        0.06,
+        0.04,
+        0.025
+      ],
+      "rough": 0.7,
+      "spec": 0.2
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.17,
+        0.4,
+        0.07
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.4
+      ]
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.85,
+        0.7
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.85,
+        0.95,
+        0.4
+      ],
+      "strength": 2.5
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.04,
+        0.03,
+        0.025
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/root-spider.png",
+    "bytes": 178903,
+    "sha256": "04eb333ecd962ab2d082413342d2a8a55137e9ab9476ea2b007ea31556c485db",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}

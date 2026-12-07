@@ -1,0 +1,166 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "giant-rat",
+  "region": "center",
+  "adr": "0236",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/giant_rat.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "hop",
+    "pose": "passinhos curtos e rápidos (trot_pose); a cauda balança; preparo = bote: se encolhe, cabeça baixa, boca aberta"
+  },
+  "stage": {
+    "box": 3.6,
+    "targetZ": 1.39
+  },
+  "render": {
+    "resolution": 336,
+    "samples": 48,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 112,
+    "pxPerUnit": 1.4,
+    "footX": 56,
+    "footY": 94,
+    "shadowRadius": 17,
+    "barY": -52
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 88,
+    "growth": 2.22,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.13,
+        0.095,
+        0.075
+      ],
+      "tip": [
+        0.31,
+        0.22,
+        0.16
+      ],
+      "scale": 18,
+      "patch": 1.4,
+      "bump": [
+        120,
+        0.3
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.3,
+        0.23,
+        0.18
+      ],
+      "tip": [
+        0.54,
+        0.43,
+        0.33
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        100,
+        0.3
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.05,
+        0.04,
+        0.035
+      ],
+      "tip": [
+        0.15,
+        0.11,
+        0.09
+      ],
+      "scale": 14,
+      "patch": 1.3,
+      "bump": [
+        100,
+        0.3
+      ]
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.82,
+        0.4,
+        0.42
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        70,
+        0.2
+      ]
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.88,
+        0.72
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.2,
+        0.15
+      ],
+      "strength": 2.5
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.05,
+        0.04,
+        0.04
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [
+    "tufos de pelo na cauda pareciam garras: removidos",
+    "pé de trás comprido e chato: encurtado",
+    "branco chapado: base mais azulada em fur/furd"
+  ],
+  "outputs": {
+    "sheet": "public/creatures/giant-rat.png",
+    "bytes": 60793,
+    "sha256": "d1709ca564a8ae4eda7205838f7e1db5c1afd1aba648b9c3e9d267b9515bea13",
+    "width": 896,
+    "height": 448,
+    "bpy": "5.3.0"
+  }
+}
