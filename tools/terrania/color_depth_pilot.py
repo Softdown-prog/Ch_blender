@@ -14,12 +14,15 @@ CONTRACT = "CH_TERRANIA_COLOR_DEPTH_PILOT_V1"
 
 def load(source, asset):
     source = Path(source)
-    data = (source / (asset + ".png")).read_bytes()
+    asset_file = source / (asset + ".png")
+    if not asset_file.is_file():
+        raise ValueError("Missing source PNG for requested asset")
+    data = asset_file.read_bytes()
     report = json.loads((source / "report.json").read_text(encoding="utf-8"))
     if (report.get("status") != "pass" or report.get("assetId") != asset
             or hashlib.sha256(data).hexdigest() != report.get("sheet", {}).get("sha256")):
         raise ValueError("Unverified original render or wrong asset")
-    with Image.open(source / (asset + ".png")) as im:
+    with Image.open(asset_file) as im:
         if im.format != "PNG" or im.mode != "RGBA" or im.width % 8 or im.height != im.width // 2:
             raise ValueError("Expected exact RGBA 8x4 original")
         return im.copy(), len(data), hashlib.sha256(data).hexdigest()
