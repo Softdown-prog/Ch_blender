@@ -153,4 +153,25 @@ falhas herdadas de portabilidade. Nenhum merge ou deploy nesta continuação.
 referência medida no jogo `93574a25`. Oito testes novos passaram após falharem
 sem a implementação; são 55 testes puros de montarias. Workflow isolado
 `terrania-mounts-lion-preview.yml`: 104 poses e doze renders para revisão.
-Aparência e encaixe ainda aguardam aceite; não inicia final ou registro no jogo.
+A prévia 002 foi aceita pelo dono com “ok vamos continuar”; recibo preso aos
+dois PNGs e às quatro pranchas em `approvals/fire-lion.preview-002.json`.
+
+## Final do Leão do Fogo
+
+Run [47723978113](https://github.com/Softdown-prog/Ch_blender/actions/runs/47723978113),
+fonte `ef8a14ac2485628322b75945fbb1846c9281f680`: quatro partes e coletor
+aprovados, **104 quadros a 64 amostras/672×672**, oito vistas reais, repouso
+e doze fases distintas por vista. Atlas RGBA 2912×1792, **2043797 bytes PNG**,
+20873216 bytes decodificados. SHA-256
+`6ffbb4fbe22ed19af5d2c11c0a5ed2d671532c340cb74297a12f781a8a3d51a4`.
+
+No Terrania, conferidos independentemente digest do ZIP, 33 insumos contra
+blobs fixados, quatro recibos, 104 hashes de frames, geometria, soquetes,
+pixels e fases distintas. Assento em `[0, -37.00002193450928]`. Cores,
+fontes e estúdio aceitos preservados. PNG/RGBA dentro do orçamento próprio;
+o maior par LRU continua com 48136192 bytes RGBA teóricos, sem medir RSS/GPU.
+
+Integração e capturas reais em [Terrania #175](https://github.com/Softdown-prog/Terrania/pull/175),
+dependente de #173; esta autoria depende do CH #12. A revisão do jogo inclui
+as quatro classes, com pose procedural sentada e retorno ao PNG novo a pé
+ao desmontar. Não há novas poses 3D montadas. Sem merge, deploy ou VPS.
