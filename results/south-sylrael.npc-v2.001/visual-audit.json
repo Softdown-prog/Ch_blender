@@ -1,0 +1,910 @@
+{
+  "contract": "CH_TERRANIA_VISUAL_AUDIT_V2",
+  "assetId": "south-sylrael",
+  "sheet": {
+    "status": "candidate",
+    "bytes": 114590,
+    "sha256": "0e91c55bef0a3e52814036e1643bc112feef4416198ad31503ffadb4e002f9f5",
+    "size": [
+      768,
+      384
+    ],
+    "poses": 32,
+    "layoutVersion": 2,
+    "rows": 4,
+    "maxBytes": 350000,
+    "budgetStatus": "provisional",
+    "views": [
+      "front",
+      "back",
+      "side",
+      "west"
+    ]
+  },
+  "views": {
+    "front": {
+      "frames": [
+        {
+          "bounds": [
+            31,
+            16,
+            66,
+            82
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -0.15,
+            -22.62
+          ],
+          "coverage": 0.1533,
+          "opaquePixels": 1285,
+          "lumaP10P90": [
+            72.62,
+            182.57
+          ],
+          "medianRGB": "#A69C8C"
+        },
+        {
+          "bounds": [
+            31,
+            17,
+            67,
+            83
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.76,
+          "centerFromPivotUnits": [
+            -0.13,
+            -22.6
+          ],
+          "coverage": 0.149,
+          "opaquePixels": 1261,
+          "lumaP10P90": [
+            80.99,
+            182.55
+          ],
+          "medianRGB": "#A59B8C"
+        },
+        {
+          "bounds": [
+            31,
+            16,
+            67,
+            83
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 46.21,
+          "bottomFromPivotUnits": 2.76,
+          "centerFromPivotUnits": [
+            -0.13,
+            -22.57
+          ],
+          "coverage": 0.1516,
+          "opaquePixels": 1280,
+          "lumaP10P90": [
+            77.82,
+            182.36
+          ],
+          "medianRGB": "#A59C8C"
+        },
+        {
+          "bounds": [
+            31,
+            16,
+            66,
+            82
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -0.15,
+            -22.62
+          ],
+          "coverage": 0.1533,
+          "opaquePixels": 1285,
+          "lumaP10P90": [
+            72.62,
+            182.57
+          ],
+          "medianRGB": "#A69C8C"
+        },
+        {
+          "bounds": [
+            30,
+            16,
+            66,
+            83
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 46.21,
+          "bottomFromPivotUnits": 2.76,
+          "centerFromPivotUnits": [
+            -0.24,
+            -22.52
+          ],
+          "coverage": 0.1521,
+          "opaquePixels": 1280,
+          "lumaP10P90": [
+            77.68,
+            182.57
+          ],
+          "medianRGB": "#A69C8D"
+        },
+        {
+          "bounds": [
+            31,
+            17,
+            66,
+            83
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.76,
+          "centerFromPivotUnits": [
+            -0.2,
+            -22.5
+          ],
+          "coverage": 0.1495,
+          "opaquePixels": 1257,
+          "lumaP10P90": [
+            79.83,
+            183.26
+          ],
+          "medianRGB": "#A69C8C"
+        },
+        {
+          "bounds": [
+            12,
+            16,
+            66,
+            82
+          ],
+          "widthUnits": 37.24,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -1.21,
+            -23.3
+          ],
+          "coverage": 0.1609,
+          "opaquePixels": 1316,
+          "lumaP10P90": [
+            76.48,
+            182.57
+          ],
+          "medianRGB": "#A79D8E"
+        },
+        {
+          "bounds": [
+            16,
+            16,
+            66,
+            82
+          ],
+          "widthUnits": 34.48,
+          "heightUnits": 45.52,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -1.03,
+            -23.77
+          ],
+          "coverage": 0.1604,
+          "opaquePixels": 1315,
+          "lumaP10P90": [
+            75.84,
+            182.36
+          ],
+          "medianRGB": "#A79D8D"
+        }
+      ],
+      "walkTransitions": [
+        {
+          "silhouetteChange": 0.0852,
+          "visibleChange": 0.0771
+        },
+        {
+          "silhouetteChange": 0.0424,
+          "visibleChange": 0.0322
+        },
+        {
+          "silhouetteChange": 0.0459,
+          "visibleChange": 0.0465
+        },
+        {
+          "silhouetteChange": 0.0533,
+          "visibleChange": 0.0522
+        },
+        {
+          "silhouetteChange": 0.0395,
+          "visibleChange": 0.0326
+        },
+        {
+          "silhouetteChange": 0.087,
+          "visibleChange": 0.081
+        }
+      ],
+      "windupFromIdle": [
+        {
+          "silhouetteChange": 0.1158,
+          "visibleChange": 0.084
+        },
+        {
+          "silhouetteChange": 0.1178,
+          "visibleChange": 0.0848
+        }
+      ],
+      "maxWalkChange": 0.081,
+      "idleWidthUnits": 24.14,
+      "idleHeightUnits": 45.52
+    },
+    "back": {
+      "frames": [
+        {
+          "bounds": [
+            30,
+            18,
+            65,
+            79
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 42.07,
+          "bottomFromPivotUnits": 0.0,
+          "centerFromPivotUnits": [
+            -0.41,
+            -22.99
+          ],
+          "coverage": 0.1441,
+          "opaquePixels": 1211,
+          "lumaP10P90": [
+            88.28,
+            182.29
+          ],
+          "medianRGB": "#978B79"
+        },
+        {
+          "bounds": [
+            29,
+            19,
+            65,
+            82
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -0.42,
+            -22.49
+          ],
+          "coverage": 0.1439,
+          "opaquePixels": 1214,
+          "lumaP10P90": [
+            92.69,
+            182.57
+          ],
+          "medianRGB": "#978B78"
+        },
+        {
+          "bounds": [
+            29,
+            18,
+            66,
+            81
+          ],
+          "widthUnits": 25.52,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.39,
+            -22.67
+          ],
+          "coverage": 0.1446,
+          "opaquePixels": 1219,
+          "lumaP10P90": [
+            88.76,
+            182.57
+          ],
+          "medianRGB": "#978A78"
+        },
+        {
+          "bounds": [
+            30,
+            18,
+            65,
+            79
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 42.07,
+          "bottomFromPivotUnits": 0.0,
+          "centerFromPivotUnits": [
+            -0.41,
+            -22.99
+          ],
+          "coverage": 0.1441,
+          "opaquePixels": 1211,
+          "lumaP10P90": [
+            88.28,
+            182.29
+          ],
+          "medianRGB": "#978B79"
+        },
+        {
+          "bounds": [
+            30,
+            18,
+            65,
+            81
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.44,
+            -22.78
+          ],
+          "coverage": 0.1427,
+          "opaquePixels": 1202,
+          "lumaP10P90": [
+            88.57,
+            182.57
+          ],
+          "medianRGB": "#988C79"
+        },
+        {
+          "bounds": [
+            30,
+            19,
+            65,
+            82
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 2.07,
+          "centerFromPivotUnits": [
+            -0.44,
+            -22.64
+          ],
+          "coverage": 0.1402,
+          "opaquePixels": 1187,
+          "lumaP10P90": [
+            92.06,
+            182.5
+          ],
+          "medianRGB": "#998C79"
+        },
+        {
+          "bounds": [
+            30,
+            18,
+            84,
+            79
+          ],
+          "widthUnits": 37.24,
+          "heightUnits": 42.07,
+          "bottomFromPivotUnits": 0.0,
+          "centerFromPivotUnits": [
+            0.79,
+            -23.57
+          ],
+          "coverage": 0.1539,
+          "opaquePixels": 1257,
+          "lumaP10P90": [
+            104.58,
+            182.38
+          ],
+          "medianRGB": "#998D7B"
+        },
+        {
+          "bounds": [
+            30,
+            18,
+            80,
+            79
+          ],
+          "widthUnits": 34.48,
+          "heightUnits": 42.07,
+          "bottomFromPivotUnits": 0.0,
+          "centerFromPivotUnits": [
+            0.61,
+            -24.05
+          ],
+          "coverage": 0.1531,
+          "opaquePixels": 1257,
+          "lumaP10P90": [
+            101.9,
+            182.36
+          ],
+          "medianRGB": "#998D7B"
+        }
+      ],
+      "walkTransitions": [
+        {
+          "silhouetteChange": 0.0975,
+          "visibleChange": 0.0607
+        },
+        {
+          "silhouetteChange": 0.042,
+          "visibleChange": 0.0217
+        },
+        {
+          "silhouetteChange": 0.0633,
+          "visibleChange": 0.0374
+        },
+        {
+          "silhouetteChange": 0.0595,
+          "visibleChange": 0.0352
+        },
+        {
+          "silhouetteChange": 0.0457,
+          "visibleChange": 0.0206
+        },
+        {
+          "silhouetteChange": 0.0959,
+          "visibleChange": 0.057
+        }
+      ],
+      "windupFromIdle": [
+        {
+          "silhouetteChange": 0.1101,
+          "visibleChange": 0.0688
+        },
+        {
+          "silhouetteChange": 0.1136,
+          "visibleChange": 0.0692
+        }
+      ],
+      "maxWalkChange": 0.0607,
+      "idleWidthUnits": 24.14,
+      "idleHeightUnits": 42.07
+    },
+    "side": {
+      "frames": [
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.2,
+            -22.42
+          ],
+          "coverage": 0.1329,
+          "opaquePixels": 1087,
+          "lumaP10P90": [
+            57.75,
+            183.57
+          ],
+          "medianRGB": "#968978"
+        },
+        {
+          "bounds": [
+            32,
+            18,
+            67,
+            81
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.58,
+            -21.44
+          ],
+          "coverage": 0.1357,
+          "opaquePixels": 1106,
+          "lumaP10P90": [
+            52.81,
+            183.36
+          ],
+          "medianRGB": "#968978"
+        },
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.4,
+            -21.77
+          ],
+          "coverage": 0.1355,
+          "opaquePixels": 1111,
+          "lumaP10P90": [
+            53.61,
+            183.5
+          ],
+          "medianRGB": "#908474"
+        },
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.2,
+            -22.42
+          ],
+          "coverage": 0.1329,
+          "opaquePixels": 1087,
+          "lumaP10P90": [
+            57.75,
+            183.57
+          ],
+          "medianRGB": "#968978"
+        },
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.39,
+            -21.55
+          ],
+          "coverage": 0.138,
+          "opaquePixels": 1131,
+          "lumaP10P90": [
+            52.75,
+            183.36
+          ],
+          "medianRGB": "#998E7C"
+        },
+        {
+          "bounds": [
+            32,
+            18,
+            68,
+            81
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.37,
+            -21.31
+          ],
+          "coverage": 0.1395,
+          "opaquePixels": 1131,
+          "lumaP10P90": [
+            56.89,
+            183.57
+          ],
+          "medianRGB": "#9B8F7D"
+        },
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.2,
+            -22.41
+          ],
+          "coverage": 0.1329,
+          "opaquePixels": 1087,
+          "lumaP10P90": [
+            57.2,
+            183.57
+          ],
+          "medianRGB": "#978C7A"
+        },
+        {
+          "bounds": [
+            36,
+            17,
+            67,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.2,
+            -22.4
+          ],
+          "coverage": 0.1328,
+          "opaquePixels": 1086,
+          "lumaP10P90": [
+            55.55,
+            183.57
+          ],
+          "medianRGB": "#958978"
+        }
+      ],
+      "walkTransitions": [
+        {
+          "silhouetteChange": 0.1467,
+          "visibleChange": 0.1033
+        },
+        {
+          "silhouetteChange": 0.0814,
+          "visibleChange": 0.0539
+        },
+        {
+          "silhouetteChange": 0.0896,
+          "visibleChange": 0.0669
+        },
+        {
+          "silhouetteChange": 0.1197,
+          "visibleChange": 0.076
+        },
+        {
+          "silhouetteChange": 0.115,
+          "visibleChange": 0.0651
+        },
+        {
+          "silhouetteChange": 0.2013,
+          "visibleChange": 0.1189
+        }
+      ],
+      "windupFromIdle": [
+        {
+          "silhouetteChange": 0.0016,
+          "visibleChange": 0.0158
+        },
+        {
+          "silhouetteChange": 0.0024,
+          "visibleChange": 0.0219
+        }
+      ],
+      "maxWalkChange": 0.1189,
+      "idleWidthUnits": 21.38,
+      "idleHeightUnits": 44.14
+    },
+    "west": {
+      "frames": [
+        {
+          "bounds": [
+            29,
+            17,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.44,
+            -21.82
+          ],
+          "coverage": 0.1308,
+          "opaquePixels": 1073,
+          "lumaP10P90": [
+            63.87,
+            183.26
+          ],
+          "medianRGB": "#9C9385"
+        },
+        {
+          "bounds": [
+            29,
+            18,
+            64,
+            81
+          ],
+          "widthUnits": 24.14,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            0.03,
+            -20.98
+          ],
+          "coverage": 0.1328,
+          "opaquePixels": 1087,
+          "lumaP10P90": [
+            57.03,
+            183.22
+          ],
+          "medianRGB": "#9B9183"
+        },
+        {
+          "bounds": [
+            29,
+            17,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.18,
+            -21.08
+          ],
+          "coverage": 0.1344,
+          "opaquePixels": 1102,
+          "lumaP10P90": [
+            55.75,
+            183.36
+          ],
+          "medianRGB": "#9B9183"
+        },
+        {
+          "bounds": [
+            29,
+            17,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.44,
+            -21.82
+          ],
+          "coverage": 0.1308,
+          "opaquePixels": 1073,
+          "lumaP10P90": [
+            63.87,
+            183.26
+          ],
+          "medianRGB": "#9C9385"
+        },
+        {
+          "bounds": [
+            29,
+            17,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.34,
+            -21.19
+          ],
+          "coverage": 0.1349,
+          "opaquePixels": 1110,
+          "lumaP10P90": [
+            54.82,
+            182.92
+          ],
+          "medianRGB": "#9B9183"
+        },
+        {
+          "bounds": [
+            28,
+            18,
+            64,
+            81
+          ],
+          "widthUnits": 24.83,
+          "heightUnits": 43.45,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.38,
+            -20.87
+          ],
+          "coverage": 0.1388,
+          "opaquePixels": 1133,
+          "lumaP10P90": [
+            55.54,
+            183.26
+          ],
+          "medianRGB": "#9B9184"
+        },
+        {
+          "bounds": [
+            29,
+            17,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 44.14,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.43,
+            -21.81
+          ],
+          "coverage": 0.1306,
+          "opaquePixels": 1078,
+          "lumaP10P90": [
+            64.1,
+            183.43
+          ],
+          "medianRGB": "#9C9284"
+        },
+        {
+          "bounds": [
+            29,
+            8,
+            60,
+            81
+          ],
+          "widthUnits": 21.38,
+          "heightUnits": 50.34,
+          "bottomFromPivotUnits": 1.38,
+          "centerFromPivotUnits": [
+            -0.44,
+            -22.68
+          ],
+          "coverage": 0.1356,
+          "opaquePixels": 1108,
+          "lumaP10P90": [
+            65.59,
+            183.33
+          ],
+          "medianRGB": "#9C9385"
+        }
+      ],
+      "walkTransitions": [
+        {
+          "silhouetteChange": 0.1873,
+          "visibleChange": 0.1096
+        },
+        {
+          "silhouetteChange": 0.0966,
+          "visibleChange": 0.0501
+        },
+        {
+          "silhouetteChange": 0.1186,
+          "visibleChange": 0.0687
+        },
+        {
+          "silhouetteChange": 0.089,
+          "visibleChange": 0.0518
+        },
+        {
+          "silhouetteChange": 0.0995,
+          "visibleChange": 0.049
+        },
+        {
+          "silhouetteChange": 0.1614,
+          "visibleChange": 0.0889
+        }
+      ],
+      "windupFromIdle": [
+        {
+          "silhouetteChange": 0.0008,
+          "visibleChange": 0.0039
+        },
+        {
+          "silhouetteChange": 0.0391,
+          "visibleChange": 0.0292
+        }
+      ],
+      "maxWalkChange": 0.1096,
+      "idleWidthUnits": 21.38,
+      "idleHeightUnits": 44.14
+    }
+  },
+  "flags": [
+    {
+      "view": "west",
+      "code": "SUBTLE_WINDUP"
+    }
+  ],
+  "status": "review-required",
+  "promotion": "candidate-not-approved"
+}
