@@ -69,3 +69,12 @@ O verificador de transferência exige métricas válidas de duração (até 1200
 ## Icones 3D dos itens de monstro (Terrania ADR 0242)
 
 Workflow `terrania-loot-icons.yml` (somente `workflow_dispatch`): `kit_ref` (commit do Terrania com `scripts/sprites3d/loot_icons.py`, listado em `tools/terrania/loot/kit_refs.txt`) e `samples` (padrao 64). Stage isolado (kit.py, estudio, `loot_icons.py`, `build_loot_atlas.py`, `loot/looks.json`), Blender 5.3 sem rede (2 vCPU, 1536 MiB), 192 px por icone, empacotamento igual ao do jogo (celulas de 64 px). Artefato `terrania-loot-icons-<run>`: `loot-icons.png`, `loot-icon-atlas.ts`, quadros, `manifest.json` (SHA-256 de cada arquivo e se a folha e identica a publicada no Terrania) e logs. Estado `candidate-not-approved`; nao grava no Terrania. Item novo: refazer `looks.json` no Terrania (`dump-loot-looks.mts`) e liberar o commit novo em `kit_refs.txt`.
+
+## Moradores (NPCs) do Terrania em lote (ADR 0256 do jogo)
+
+Os 33 moradores são UM modelo paramétrico (`npc.py` + `biped.py`, copiados do kit fixado) com a ficha de cada um em `game-recipes/npcs/roster.json`. `python tools/terrania/npc_handoffs.py write` gera `handoffs/<id>/<id_com_sublinhado>.py` (invólucro que entrega a ficha e a receita) e `<id>.recipe.json` (formato de criatura: caixa 4,0, célula 96, 64 amostras, 288 px). O pedido V2 de cada um é `<id>.npc-v2.001.job.json` (`write-jobs`); eles ficam só no branch do lote, porque um push na main só aceita um pedido novo.
+
+- Um morador: `workflow_dispatch` de `terrania-sheet.yml` com `job_id` e `publish=true`.
+- Todos, em sequência (um por vez, `max-parallel: 1`): `terrania-npc-batch.yml` com `suffix` (padrão `npc-v2.001`).
+- `publish=true` grava a folha verificada e as evidências (sem os 32 quadros) no branch `terrania-bake-output`, em `results/<job>/`, para quem não consegue baixar artefatos: `report.json` e `artifact-manifest.json` trazem os SHA-256. A folha do CH não tem paleta; o jogo reduz para 80 cores com `build_atlas.py palette=80` sobre ela (mesma operação, mesmo resultado).
+- O preflight exige 2 px de margem em todas as 32 poses: a primeira rodada local pegou o cajado do Gorrak e do Khemet cortado no topo (corrigido no `npc.py`). A verificação de movimento exige 4 poses de caminhada distintas em 6 quadros (o `walk` antigo repetia poses: só 3).

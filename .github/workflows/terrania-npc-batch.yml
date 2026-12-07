@@ -1,0 +1,55 @@
+name: Terrania - resident NPC batch (one canonical bake per NPC, in sequence)
+on:
+  workflow_dispatch:
+    inputs:
+      suffix:
+        description: Request suffix; bakes every tools/terrania/bake_jobs/<asset>.<suffix>.job.json that exists
+        required: true
+        default: npc-v2.001
+        type: string
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: List the requests to run
+        id: list
+        env:
+          SUFFIX: ${{ inputs.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$SUFFIX" =~ ^[a-z0-9]+([.-][a-z0-9]+)*$ ]]
+          jobs=$(python3 - <<'PY'
+          import json, os, pathlib
+          suffix = os.environ["SUFFIX"]
+          names = sorted(p.name[:-len(".job.json")] for p in pathlib.Path("tools/terrania/bake_jobs").glob(f"*.{suffix}.job.json"))
+          assert names, "no requests for this suffix"
+          print(json.dumps(names, separators=(",", ":")))
+          PY
+          )
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "$jobs"
+  bake:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        job_id: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/terrania-sheet.yml
+    with:
+      job_id: ${{ matrix.job_id }}
+      publish: true
