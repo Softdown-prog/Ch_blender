@@ -7,6 +7,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
 from planner import build_plan
 
 ROOT = Path("/out")
@@ -132,7 +133,7 @@ def verify_and_build(observations, plan, reference):
             "placementMismatches":0,"layout":layout}
 
 
-def render():
+def render(layout):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
@@ -164,7 +165,15 @@ def render():
     files = []
     for name, offset in [("top",Vector((0,0,90))),("oblique",Vector((0,-45,80)))]:
         camera.location = target + offset
-        camera.rotation_euler = (target-camera.location).to_track_quat("-Z","Y").to_euler()
+        camera.rotation_euler = (0,0,0) if name == "top" else (target-camera.location).to_track_quat("-Z","Y").to_euler()
+        bpy.context.view_layer.update()
+        if name == "top":
+            for patch in layout:
+                ox, oy = patch["displayOrigin"]
+                corners = [world_to_camera_view(scene, camera, Vector(p))
+                           for p in ((ox,oy,0),(ox+16,oy-16,0))]
+                patch["topBoundsPx"] = [corners[0].x*1536, (1-corners[0].y)*1024,
+                                        corners[1].x*1536, (1-corners[1].y)*1024]
         path = ROOT / f"proxy-{name}.png"
         scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
@@ -185,7 +194,7 @@ def main():
                   seed=plan["seed"],blender=bpy.app.version_string,
                   ground="original terrain painter texture on flat mesh",
                   unresolved=["true height","building geometry","prop shape and materials","full game composition","artistic fidelity"],
-                  renders=render())
+                  renders=render(report["layout"]))
     (ROOT/"proxy-report.json").write_text(json.dumps(report,indent=2)+"\n")
     print("CH_PROCEDURAL_PROXY "+json.dumps(report,separators=(",",":")))
 

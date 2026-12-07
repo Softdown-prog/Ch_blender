@@ -1,7 +1,7 @@
 name: Procedural planner
 on:
   push:
-    branches: [feat/procedural-batch-planner-v1]
+    branches: [test/native-ground-pilot-eight]
     paths:
       - 'tools/procedural/**'
       - '.github/workflows/procedural-planner.yml'
@@ -23,8 +23,17 @@ jobs:
       - run: python3 -m unittest discover -s tools/procedural -p 'test_*.py' -v
   real-map:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - region: pilot
+            chunks: '0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0'
     env:
+      CHUNKS: ${{ matrix.chunks }}
+      REGION: ${{ matrix.region }}
       PROBE_IMAGE: ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -33,7 +42,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
-          ref: a68b053aab2e367229d50ff7c69c2c208648636c
+          ref: 28120c503172584a43865b7456f079f72b25e5a1
           path: game
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -43,7 +52,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out/procedural-test
-          node tools/procedural/sample-terrania.mts game 842136 0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0 > out/procedural-test/observations.json
+          read -r -a chunks <<< "$CHUNKS"
+          test "${#chunks[@]}" -eq 8
+          node tools/procedural/sample-terrania.mts game 842136 "${chunks[@]}" > out/procedural-test/observations.json
+          printf '%s\n' "$REGION" > out/procedural-test/region.txt
           python3 tools/procedural/planner.py out/procedural-test/observations.json > out/procedural-test/plan.json
           python3 -c 'import json; p=json.load(open("out/procedural-test/plan.json")); assert p["coverage"]["tiles"] == 2048; assert sum(a["instances"] for a in p["assets"] if "/ground:" in a["id"]) == 2048; print(json.dumps({k:p[k] for k in ("coverage","assets","unresolved")},indent=2))'
       - name: Capture original procedural painter
@@ -72,11 +84,59 @@ jobs:
             --env PYTHONDONTWRITEBYTECODE=1 \
             --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
             --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
-            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render-proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render_proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
           grep '^CH_PROCEDURAL_PROXY ' out/procedural-test/proxy.log
           python3 -c 'import json; r=json.load(open("out/procedural-test/proxy-report.json")); assert r["groundFaces"] == 2048 and r["placementMismatches"] == 0 and len(r["renders"]) == 2'
+      - name: Compare registered terrain pixels and build review board
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/visual_audit.py /out
+      - name: Export native ground-only Blender chunks and verify transfer
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/export_ground.py > out/procedural-test/ground-native.log 2>&1 || { tail -n 30 out/procedural-test/ground-native.log; exit 1; }
+          grep '^CH_NATIVE_GROUND ' out/procedural-test/ground-native.log
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/audit_ground.py /out
+      - name: Checkout exact new hero review assets
+        if: matrix.region == 'pilot'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Softdown-prog/Terrania
+          ref: 0afd2ef90029fd3b5b29e39a982d9ebe107dce09
+          path: hero-review
+          persist-credentials: false
+          sparse-checkout: |
+            public/hero-sprites
+            scripts/sprites3d/heroes
+      - name: Compare new heroes on original and rendered terrain
+        if: matrix.region == 'pilot'
+        run: |
+          set -euo pipefail
+          revision="$(git -C hero-review rev-parse HEAD)"
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --mount "type=bind,src=$PWD/hero-review,dst=/heroes,readonly" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/hero_context.py /out /heroes "$revision"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: procedural-real-map
+          name: procedural-real-map-${{ matrix.region }}
           path: out/procedural-test/
