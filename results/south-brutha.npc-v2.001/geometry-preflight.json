@@ -1,0 +1,332 @@
+{
+  "contract": "CH_TERRANIA_GEOMETRY_PREFLIGHT_V2",
+  "assetId": "south-brutha",
+  "status": "pass",
+  "poses": {
+    "front_0.png": {
+      "boundsPx": [
+        66.6993,
+        61.9512,
+        231.3,
+        245.2509
+      ],
+      "clearancePx": 42.7491,
+      "vertices": 11114
+    },
+    "front_1.png": {
+      "boundsPx": [
+        65.8642,
+        64.7846,
+        231.7488,
+        249.2627
+      ],
+      "clearancePx": 38.7373,
+      "vertices": 11114
+    },
+    "front_2.png": {
+      "boundsPx": [
+        66.3875,
+        63.6984,
+        231.6021,
+        249.2461
+      ],
+      "clearancePx": 38.7539,
+      "vertices": 11114
+    },
+    "front_3.png": {
+      "boundsPx": [
+        66.6993,
+        61.9512,
+        231.3,
+        245.2509
+      ],
+      "clearancePx": 42.7491,
+      "vertices": 11114
+    },
+    "front_4.png": {
+      "boundsPx": [
+        65.936,
+        63.7008,
+        232.0546,
+        249.2461
+      ],
+      "clearancePx": 38.7539,
+      "vertices": 11114
+    },
+    "front_5.png": {
+      "boundsPx": [
+        65.0913,
+        64.7886,
+        232.4824,
+        249.2627
+      ],
+      "clearancePx": 38.7373,
+      "vertices": 11114
+    },
+    "front_6.png": {
+      "boundsPx": [
+        12.8941,
+        61.9476,
+        231.3,
+        245.2509
+      ],
+      "clearancePx": 12.8941,
+      "vertices": 11114
+    },
+    "front_7.png": {
+      "boundsPx": [
+        26.7322,
+        60.4807,
+        231.3,
+        245.2509
+      ],
+      "clearancePx": 26.7322,
+      "vertices": 11114
+    },
+    "back_0.png": {
+      "boundsPx": [
+        56.7,
+        61.9512,
+        221.3007,
+        238.4905
+      ],
+      "clearancePx": 49.5095,
+      "vertices": 11114
+    },
+    "back_1.png": {
+      "boundsPx": [
+        56.2512,
+        64.7886,
+        222.1358,
+        246.1066
+      ],
+      "clearancePx": 41.8934,
+      "vertices": 11114
+    },
+    "back_2.png": {
+      "boundsPx": [
+        56.3979,
+        63.7008,
+        221.6125,
+        244.2199
+      ],
+      "clearancePx": 43.7801,
+      "vertices": 11114
+    },
+    "back_3.png": {
+      "boundsPx": [
+        56.7,
+        61.9512,
+        221.3007,
+        238.4905
+      ],
+      "clearancePx": 49.5095,
+      "vertices": 11114
+    },
+    "back_4.png": {
+      "boundsPx": [
+        55.9454,
+        63.6984,
+        222.064,
+        244.2199
+      ],
+      "clearancePx": 43.7801,
+      "vertices": 11114
+    },
+    "back_5.png": {
+      "boundsPx": [
+        55.5177,
+        64.7846,
+        222.9086,
+        246.1066
+      ],
+      "clearancePx": 41.8934,
+      "vertices": 11114
+    },
+    "back_6.png": {
+      "boundsPx": [
+        56.7,
+        61.9636,
+        275.1059,
+        238.4905
+      ],
+      "clearancePx": 12.8941,
+      "vertices": 11114
+    },
+    "back_7.png": {
+      "boundsPx": [
+        56.7,
+        60.4807,
+        261.2678,
+        238.4905
+      ],
+      "clearancePx": 26.7322,
+      "vertices": 11114
+    },
+    "side_0.png": {
+      "boundsPx": [
+        90.432,
+        58.1059,
+        214.308,
+        251.469
+      ],
+      "clearancePx": 36.531,
+      "vertices": 11114
+    },
+    "side_1.png": {
+      "boundsPx": [
+        90.4978,
+        61.2181,
+        214.2217,
+        249.1452
+      ],
+      "clearancePx": 38.8548,
+      "vertices": 11114
+    },
+    "side_2.png": {
+      "boundsPx": [
+        90.457,
+        60.0132,
+        214.2752,
+        250.9132
+      ],
+      "clearancePx": 37.0868,
+      "vertices": 11114
+    },
+    "side_3.png": {
+      "boundsPx": [
+        90.432,
+        58.1059,
+        214.308,
+        251.469
+      ],
+      "clearancePx": 36.531,
+      "vertices": 11114
+    },
+    "side_4.png": {
+      "boundsPx": [
+        90.457,
+        59.7335,
+        214.2752,
+        251.6274
+      ],
+      "clearancePx": 36.3726,
+      "vertices": 11114
+    },
+    "side_5.png": {
+      "boundsPx": [
+        90.4978,
+        60.7646,
+        214.2217,
+        249.5396
+      ],
+      "clearancePx": 38.4604,
+      "vertices": 11114
+    },
+    "side_6.png": {
+      "boundsPx": [
+        90.432,
+        58.1059,
+        214.308,
+        251.469
+      ],
+      "clearancePx": 36.531,
+      "vertices": 11114
+    },
+    "side_7.png": {
+      "boundsPx": [
+        90.432,
+        58.1059,
+        214.308,
+        251.469
+      ],
+      "clearancePx": 36.531,
+      "vertices": 11114
+    },
+    "west_0.png": {
+      "boundsPx": [
+        73.692,
+        61.6587,
+        197.568,
+        251.3395
+      ],
+      "clearancePx": 36.6605,
+      "vertices": 11114
+    },
+    "west_1.png": {
+      "boundsPx": [
+        73.7783,
+        64.4941,
+        197.5022,
+        249.6401
+      ],
+      "clearancePx": 38.3599,
+      "vertices": 11114
+    },
+    "west_2.png": {
+      "boundsPx": [
+        73.7248,
+        63.4071,
+        197.543,
+        251.5482
+      ],
+      "clearancePx": 36.4518,
+      "vertices": 11114
+    },
+    "west_3.png": {
+      "boundsPx": [
+        73.692,
+        61.6587,
+        197.568,
+        251.3395
+      ],
+      "clearancePx": 36.6605,
+      "vertices": 11114
+    },
+    "west_4.png": {
+      "boundsPx": [
+        73.7248,
+        63.4071,
+        197.543,
+        250.9369
+      ],
+      "clearancePx": 37.0631,
+      "vertices": 11114
+    },
+    "west_5.png": {
+      "boundsPx": [
+        73.7783,
+        64.4941,
+        197.5022,
+        249.0771
+      ],
+      "clearancePx": 38.9229,
+      "vertices": 11114
+    },
+    "west_6.png": {
+      "boundsPx": [
+        73.692,
+        38.8869,
+        197.568,
+        251.3395
+      ],
+      "clearancePx": 36.6605,
+      "vertices": 11114
+    },
+    "west_7.png": {
+      "boundsPx": [
+        73.692,
+        12.5959,
+        197.568,
+        251.3395
+      ],
+      "clearancePx": 12.5959,
+      "vertices": 11114
+    }
+  },
+  "promotion": "candidate-not-approved",
+  "resolution": 288,
+  "layoutVersion": 2,
+  "minimumClearancePx": 12.5959,
+  "seconds": 0.825
+}
