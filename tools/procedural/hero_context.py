@@ -1,20 +1,21 @@
 """Compare new hero sprites against original and pre-rendered terrain at candidate game scale."""
 import argparse
 import json
-import math
 from pathlib import Path
 
-from visual_audit import checked_image, digest, bounds_ok
+from visual_audit import checked_image, digest
 
-HERO_REVISION = "946a1319afb3ff0b8d12fcebf8a6e9fb2a178521"
-HEROES = ("knight", "mage", "druid")
+HERO_REVISION = "0afd2ef90029fd3b5b29e39a982d9ebe107dce09"
+HEROES = ("knight", "mage", "druid", "archer")
+IDLE_SOURCE_HEIGHT = {"knight": 86, "mage": 105, "druid": 78, "archer": 72}
+HERO_VISIBLE_HEIGHT = 70
 CHUNKS = ((0,0),(100,100),(0,485))
 TILE_PX = 32
 
 
 def choose_positions(tiles):
     chosen = []
-    for tx, ty in ((4,8),(8,8),(12,8)):
+    for tx, ty in ((4,8),(8,8),(12,8),(8,4)):
         options = [(x,y) for y in range(3,13) for x in range(3,13)
                    if tiles[y*16+x]["ground"] != "water"
                    and not any(tiles[y*16+x][k] for k in ("tree","rock","glacier"))
@@ -44,11 +45,15 @@ def hero_frame(root, hero):
     with Image.open(path) as sheet:
         if sheet.size != (1280,640) or sheet.mode != "RGBA" or sheet.format != "PNG":
             raise ValueError("hero sheet format")
-        frame = sheet.crop((0,0,160,160)).resize((80,80),Image.Resampling.LANCZOS)
+        scale = HERO_VISIBLE_HEIGHT / IDLE_SOURCE_HEIGHT[hero]
+        cell = round(160 * scale)
+        frame = sheet.crop((0,0,160,160)).resize((cell,cell),Image.Resampling.LANCZOS)
     bounds = frame.getchannel("A").point(lambda a: 255 if a>=128 else 0).getbbox()
     if not bounds:
         raise ValueError("empty hero frame")
-    pivot = [round(meta["pivot"][k]/2) for k in ("footX","footY")]
+    if abs(bounds[3] - bounds[1] - HERO_VISIBLE_HEIGHT) > 1:
+        raise ValueError("hero silhouette differs from the 70 px target")
+    pivot = [round(meta["pivot"][k]*scale) for k in ("footX","footY")]
     return frame,pivot,{"heroId":hero,"sheetSha256":info["sha256"],"metadataSha256":digest(meta_path),
                         "recipeSha256":digest(recipe_path),"candidatePivotPx":pivot,
                         "visibleBoundsPx":list(bounds),"visibleHeightPx":bounds[3]-bounds[1]}
@@ -86,13 +91,9 @@ def main(root, hero_root, revision):
     from PIL import Image, ImageDraw
     if revision != HERO_REVISION:
         raise ValueError("unexpected hero revision")
-    obs,ref,proxy,audit=(json.loads((root/f).read_text()) for f in ("observations.json","reference.json","proxy-report.json","visual-audit.json"))
-    if audit["inputSha256"] != proxy["inputSha256"] or ref["revision"] != proxy["revision"] or ref["seed"] != obs["seed"] or proxy["seed"] != obs["seed"]:
-        raise ValueError("terrain identity mismatch")
-    top_record=next(r for r in proxy["renders"] if r["file"]=="proxy-top.png")
-    if audit["proxyTopSha256"] != top_record["sha256"]:
-        raise ValueError("proxy audit hash mismatch")
-    top=checked_image(root/"proxy-top.png",top_record["sha256"],(1536,1024))
+    obs,ref,pack,audit=(json.loads((root/f).read_text()) for f in ("observations.json","reference.json","ground-candidate.json","ground-native-audit.json"))
+    if audit["pass"] is not True or audit["inputSha256"] != pack["inputSha256"] or ref["revision"] != pack["revision"] or ref["seed"] != obs["seed"] or pack["seed"] != obs["seed"]:
+        raise ValueError("native terrain identity or audit mismatch")
     heroes=[hero_frame(hero_root,hero) for hero in HEROES]
     board=Image.new("RGB",(1024,540*len(CHUNKS)),(22,25,29))
     draw=ImageDraw.Draw(board)
@@ -101,14 +102,11 @@ def main(root, hero_root, revision):
         cx,cy=key
         chunk=next(c for c in obs["chunks"] if (c["cx"],c["cy"])==key)
         source=next(c for c in ref["chunks"] if (c["cx"],c["cy"])==key)
-        layout=next(c for c in proxy["layout"] if (c["cx"],c["cy"])==key)
-        if source["file"] != f"reference/{cx}_{cy}.png":
-            raise ValueError("unexpected reference file")
+        native=next(c for c in pack["chunks"] if (c["cx"],c["cy"])==key)
+        if source["file"] != f"reference/{cx}_{cy}.png" or native["file"] != f"ground-native/{cx}_{cy}.png" or native["sourceSha256"] != source["sha256"]:
+            raise ValueError("unexpected terrain file or source hash")
         original=checked_image(root/source["file"],source["sha256"],(512,512))
-        bounds=layout["topBoundsPx"]
-        if not bounds_ok(bounds,*top.size):
-            raise ValueError("bad proxy projection")
-        candidate=top.transform((512,512),Image.Transform.EXTENT,tuple(bounds),Image.Resampling.BILINEAR)
+        candidate=checked_image(root/native["file"],native["sha256"],(512,512))
         positions=choose_positions(chunk["tiles"])
         before,old=compose(original,heroes,positions)
         after,new=compose(candidate,heroes,positions)
@@ -120,11 +118,11 @@ def main(root, hero_root, revision):
         scenes.append({"chunk":[cx,cy],"original":old,"candidate":new})
     board.save(root/"hero-terrain-review.png")
     report={"contract":"CH_PROCEDURAL_HERO_CONTEXT_V1","status":"diagnostic-not-approved",
-            "terrainRevision":proxy["revision"],"heroRevision":revision,"seed":obs["seed"],
-            "tilePx":TILE_PX,"heroScale":"2 sheet px per candidate game px; runtime integration not validated",
+            "terrainRevision":pack["revision"],"heroRevision":revision,"seed":obs["seed"],
+            "tilePx":TILE_PX,"heroTargetVisibleHeightPx":HERO_VISIBLE_HEIGHT,
             "heroes":[r for _,_,r in heroes],"scenes":scenes,"boardSha256":digest(root/"hero-terrain-review.png"),
-            "limitations":["static front idle composition, not actual runtime capture","archer not present in review branch",
-                           "terrain proxy is flat with reused source textures; resampled from lower render resolution",
+            "limitations":["static front idle composition, not actual runtime capture",
+                           "flat native terrain reuses source textures",
                            "no building or full entity layer, no color modifications, no artistic approval",
                            "contrast is diagnostic, not a quality score"]}
     (root/"hero-terrain-report.json").write_text(json.dumps(report,indent=2)+"\n")

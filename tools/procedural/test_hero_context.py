@@ -7,7 +7,7 @@ class HeroContextTests(unittest.TestCase):
         tiles=[dict(ground="grass",tree=False,rock=False,glacier=False) for _ in range(256)]
         tiles[8*16+4]["rock"]=True
         positions=choose_positions(tiles)
-        self.assertEqual(len(positions),3)
+        self.assertEqual(len(positions),4)
         self.assertNotIn((4,8),positions)
         self.assertEqual(positions,choose_positions(tiles))
         for i,(x,y) in enumerate(positions):

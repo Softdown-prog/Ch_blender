@@ -1,7 +1,7 @@
 name: Procedural planner
 on:
   push:
-    branches: [feat/procedural-batch-planner-v1]
+    branches: [test/native-ground-pilot-eight]
     paths:
       - 'tools/procedural/**'
       - '.github/workflows/procedural-planner.yml'
@@ -31,16 +31,6 @@ jobs:
         include:
           - region: pilot
             chunks: '0,0 1,0 -1,-1 100,100 0,-400 0,485 400,0 -400,0'
-          - region: center
-            chunks: '5,5 6,5 5,6 6,6 -10,12 -11,12 12,-10 13,-10'
-          - region: north
-            chunks: '20,-400 21,-400 -40,-450 -41,-450 100,-500 101,-500 -120,-550 -121,-550'
-          - region: south
-            chunks: '20,400 21,400 -40,450 -41,450 100,500 101,500 -120,550 -121,550'
-          - region: east
-            chunks: '400,20 401,20 450,-40 451,-40 500,100 501,100 550,-120 551,-120'
-          - region: west
-            chunks: '-400,20 -401,20 -450,-40 -451,-40 -500,100 -501,100 -550,-120 -551,-120'
     env:
       CHUNKS: ${{ matrix.chunks }}
       REGION: ${{ matrix.region }}
@@ -94,7 +84,7 @@ jobs:
             --env PYTHONDONTWRITEBYTECODE=1 \
             --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
             --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
-            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render-proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/render_proxy.py > out/procedural-test/proxy.log 2>&1 || { tail -n 30 out/procedural-test/proxy.log; exit 1; }
           grep '^CH_PROCEDURAL_PROXY ' out/procedural-test/proxy.log
           python3 -c 'import json; r=json.load(open("out/procedural-test/proxy-report.json")); assert r["groundFaces"] == 2048 and r["placementMismatches"] == 0 and len(r["renders"]) == 2'
       - name: Compare registered terrain pixels and build review board
@@ -127,7 +117,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
-          ref: 946a1319afb3ff0b8d12fcebf8a6e9fb2a178521
+          ref: 0afd2ef90029fd3b5b29e39a982d9ebe107dce09
           path: hero-review
           persist-credentials: false
           sparse-checkout: |
