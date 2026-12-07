@@ -1,0 +1,35 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "capital-morador-marta",
+  "region": "center",
+  "adr": "0256",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/center/capital_morador_marta.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "walk",
+    "pose": "passo em oposição; adereço na mão direita do desenho; no preparo (colunas 6 e 7) a mão esquerda sobe e acena"
+  },
+  "stage": {
+    "box": 4.0,
+    "targetZ": 1.45
+  },
+  "render": {
+    "resolution": 288,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 96,
+    "pxPerUnit": 1.45,
+    "footX": 48,
+    "footY": 79,
+    "shadowRadius": 13,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingHeightUnits": 44,
+    "growth": 1.6551724137931036,
+    "rule": "o sprite novo tem a altura do desenho antigo (uns 44 px, do chão ao topo do cabelo)"
+  }
+}

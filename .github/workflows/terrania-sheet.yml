@@ -9,9 +9,23 @@ on:
         description: Existing explicit bake request ID (without .job.json)
         required: true
         type: string
+      publish:
+        description: Also commit the verified sheet and evidence (no frames) to branch terrania-bake-output
+        required: false
+        default: false
+        type: boolean
+  workflow_call:
+    inputs:
+      job_id:
+        required: true
+        type: string
+      publish:
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write  # only the optional publish step writes (branch terrania-bake-output); checkout keeps no credentials
   packages: read
 
 concurrency:
@@ -38,7 +52,7 @@ jobs:
           REQUESTED: ${{ inputs.job_id }}
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+          if [[ "$EVENT_NAME" != push ]]; then
             job="$REQUESTED"
           else
             [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BEFORE^{commit}"
@@ -77,6 +91,10 @@ jobs:
           mkdir -p preview-src/recipes preview-src/studio out/candidate out/frame-cache
           cp canonical-terrania/scripts/sprites3d/{kit,build_atlas}.py preview-src/
           cp canonical-terrania/scripts/sprites3d/studio/terrania_creature_studio_v1.json preview-src/studio/
+          # Resident NPC bodies (ADR 0256) reuse one parametric model from the pinned kit; creatures do not have these files.
+          for extra in biped npc; do
+            if [[ -f "canonical-terrania/scripts/sprites3d/$extra.py" ]]; then cp "canonical-terrania/scripts/sprites3d/$extra.py" preview-src/; fi
+          done
           cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache,visual_audit,geometry_contract,geometry_preflight}.py preview-src/
           cp "$HANDOFF/$MODEL" preview-src/
           cp "$HANDOFF/$RECIPE" preview-src/recipes/
@@ -202,6 +220,37 @@ jobs:
           JOB_ID: ${{ steps.plan.outputs.job_id }}
           ASSET: ${{ steps.plan.outputs.asset }}
         run: python3 tools/terrania/bake_result.py verify --root out/candidate --job "$JOB_ID" --asset "$ASSET"
+      - name: Publish verified sheet and evidence to the output branch
+        id: publish
+        if: inputs.publish == true && steps.verify.outcome == 'success'
+        env:
+          JOB_ID: ${{ steps.plan.outputs.job_id }}
+          ASSET: ${{ steps.plan.outputs.asset }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          dest="results/$JOB_ID"
+          rm -rf publish-tree && mkdir publish-tree && cd publish-tree
+          git init -q && git config user.name "ch-blender-bake" && git config user.email "ch-blender-bake@users.noreply.github.com"
+          git remote add origin "https://github.com/$REPO.git"
+          for attempt in 1 2 3 4 5; do
+            if git -c "http.extraheader=$auth" fetch -q --depth=1 origin terrania-bake-output 2>/dev/null; then
+              git checkout -q -B terrania-bake-output FETCH_HEAD
+            else
+              git checkout -q --orphan terrania-bake-output
+            fi
+            rm -rf "$dest" && mkdir -p "$dest"
+            for f in "$ASSET.png" report.json artifact-manifest.json geometry-preflight.json visual-audit.json request.json kit-commit.txt image.txt inputs.sha256; do
+              cp "../out/candidate/$f" "$dest/$f"
+            done
+            git add -A "$dest"
+            git commit -q -m "terrania bake output: $JOB_ID" || true
+            if git -c "http.extraheader=$auth" push -q origin terrania-bake-output; then echo "published $dest"; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::CH_BAKE_PUBLISH: could not push to terrania-bake-output"; exit 1
       - name: Save actual reference sprites if available
         id: references
         run: |
