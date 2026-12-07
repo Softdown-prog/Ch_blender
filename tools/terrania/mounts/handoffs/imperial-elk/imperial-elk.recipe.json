@@ -1,0 +1,401 @@
+{
+  "contract": "TERRANIA_MOUNT_RECIPE_V1",
+  "assetId": "imperial-elk",
+  "status": "candidate-not-reviewed",
+  "adr": "0245",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "derivedFrom": {
+    "repository": "Softdown-prog/Ch_blender",
+    "recipe": "tools/terrania/mounts/handoffs/mountain-goat/mountain-goat.recipe.json",
+    "commit": "651da10a8e0185188953f158e8a86ca29747be04",
+    "reason": "quadrúpede de cascos fendidos com IK e sela medidos; tronco, pernas, focinho e galhada próprios de cervídeo"
+  },
+  "model": {
+    "script": "imperial_elk.py",
+    "files": [
+      "imperial_elk.py",
+      "antler_profile.py"
+    ],
+    "entrypoint": "build",
+    "facing": "-Y",
+    "axisScale": [
+      1,
+      1.05,
+      1
+    ]
+  },
+  "stage": {
+    "box": 8,
+    "targetZ": 2.7
+  },
+  "render": {
+    "resolution": 768,
+    "samples": 64,
+    "proxySamples": 16
+  },
+  "registry": {
+    "cell": 256,
+    "pxPerUnit": 2,
+    "footX": 128,
+    "footY": 204,
+    "shadowRadius": 29
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 83.5,
+    "growth": 1.6,
+    "rule": "comparar oito vistas ao painter real; galhada própria sem aumentar artificialmente o corpo"
+  },
+  "rider": {
+    "referenceLift": 45,
+    "referenceShiftX": -2,
+    "seatModel": [
+      0,
+      0,
+      3.6202131661848447
+    ],
+    "rule": "soquete de -51 unidades; o herói aplica o bob uma vez, separado da montaria"
+  },
+  "gait": {
+    "phaseOwner": "distância andada, como rideOf",
+    "walkFrames": 12,
+    "bobWorldUnits": 1.1,
+    "hipX": 0.49,
+    "hipZ": 2.25,
+    "frontY": -0.83,
+    "rearY": 0.9,
+    "upper": 1.09,
+    "lower": 1.08,
+    "stride": 0.37,
+    "lift": 0.29
+  },
+  "materials": {
+    "coat": {
+      "kind": "fur",
+      "base": [
+        0.246201,
+        0.116971,
+        0.049707
+      ],
+      "tip": [
+        0.467784,
+        0.262251,
+        0.119538
+      ],
+      "scale": 24,
+      "patch": 0.85,
+      "bump": [
+        145,
+        0.16
+      ],
+      "sss": 0.015,
+      "sheen": 0.27
+    },
+    "cream": {
+      "kind": "fur",
+      "base": [
+        0.434154,
+        0.323143,
+        0.201556
+      ],
+      "tip": [
+        0.752942,
+        0.610496,
+        0.434154
+      ],
+      "scale": 27,
+      "patch": 0.8,
+      "bump": [
+        150,
+        0.15
+      ],
+      "sss": 0.015,
+      "sheen": 0.32
+    },
+    "ridge": {
+      "kind": "fur",
+      "base": [
+        0.082283,
+        0.051269,
+        0.033105
+      ],
+      "tip": [
+        0.23074,
+        0.124772,
+        0.057805
+      ],
+      "scale": 25,
+      "patch": 0.75,
+      "bump": [
+        155,
+        0.17
+      ],
+      "sheen": 0.28
+    },
+    "antler": {
+      "kind": "plain",
+      "color": [
+        0.571125,
+        0.371238,
+        0.177888
+      ],
+      "rough": 0.5,
+      "bump": [
+        115,
+        0.12
+      ]
+    },
+    "antlerTip": {
+      "kind": "plain",
+      "color": [
+        0.806952,
+        0.679542,
+        0.462077
+      ],
+      "rough": 0.44,
+      "bump": [
+        135,
+        0.08
+      ]
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.187821,
+        0.116971,
+        0.061246
+      ],
+      "rough": 0.68,
+      "bump": [
+        145,
+        0.12
+      ],
+      "coat": 0.05
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.036889,
+        0.078187,
+        0.06301
+      ],
+      "rough": 0.92,
+      "bump": [
+        135,
+        0.2
+      ]
+    },
+    "trim": {
+      "kind": "plain",
+      "color": [
+        0.571125,
+        0.371238,
+        0.177888
+      ],
+      "rough": 0.46,
+      "metal": 0.45
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.366253,
+        0.401978,
+        0.391572
+      ],
+      "rough": 0.38,
+      "metal": 0.75
+    },
+    "muzzle": {
+      "kind": "fur",
+      "base": [
+        0.502886,
+        0.386429,
+        0.250158
+      ],
+      "tip": [
+        0.745404,
+        0.617207,
+        0.439657
+      ],
+      "scale": 33,
+      "patch": 0.7,
+      "bump": [
+        140,
+        0.1
+      ],
+      "sss": 0.01,
+      "sheen": 0.15
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.313989,
+        0.174647,
+        0.122139
+      ],
+      "rough": 0.82
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.057805,
+        0.035601,
+        0.028426
+      ],
+      "rough": 0.78,
+      "spec": 0.15
+    },
+    "hoof": {
+      "kind": "plain",
+      "color": [
+        0.029557,
+        0.024158,
+        0.022174
+      ],
+      "rough": 0.5,
+      "bump": [
+        125,
+        0.12
+      ]
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        0.467784,
+        0.266356,
+        0.074214
+      ],
+      "rough": 0.24,
+      "coat": 0.2
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.009134,
+        0.01096,
+        0.01033
+      ],
+      "rough": 0.18,
+      "coat": 0.25
+    },
+    "highlight": {
+      "kind": "plain",
+      "color": [
+        0.904661,
+        0.838799,
+        0.686685
+      ],
+      "rough": 0.4
+    }
+  },
+  "referencePaletteSrgb": {
+    "base": "#9c7653",
+    "dark": "#44352f",
+    "light": "#cdb18e",
+    "accent": "#c7a475",
+    "tack": "#786046"
+  },
+  "lessons": [
+    "Continuação autorizada pelo dono após cavalo e bode; terceira montaria do catálogo.",
+    "Cervídeo de pernas longas, pescoço alto, focinho claro comprido, papo e galhada ramificada com coroa; não copiar anatomia caprina.",
+    "Paleta do painter convertida de sRGB para linear; mesma câmera, luz e estúdio.",
+    "Receita candidata: exige preflight real e prévia aprovada antes de qualquer final ou registro no jogo.",
+    "Heróis novos ainda não recebidos: não os declarar compatíveis por esta prévia."
+  ],
+  "antlers": {
+    "rootRadius": 0.095,
+    "tipRadius": 0.013,
+    "beam": [
+      [
+        0.25,
+        -1.63,
+        4.98
+      ],
+      [
+        0.43,
+        -1.56,
+        5.15
+      ],
+      [
+        0.59,
+        -1.43,
+        5.29
+      ],
+      [
+        0.76,
+        -1.29,
+        5.43
+      ],
+      [
+        0.91,
+        -1.14,
+        5.57
+      ],
+      [
+        1.02,
+        -1.0,
+        5.7
+      ],
+      [
+        1.1,
+        -0.88,
+        5.8
+      ],
+      [
+        1.15,
+        -0.78,
+        5.86
+      ]
+    ],
+    "branches": [
+      {
+        "beamIndex": 1,
+        "tip": [
+          0.67,
+          -1.95,
+          5.4
+        ]
+      },
+      {
+        "beamIndex": 3,
+        "tip": [
+          1.03,
+          -1.7,
+          5.75
+        ]
+      },
+      {
+        "beamIndex": 5,
+        "tip": [
+          1.34,
+          -1.25,
+          6.0
+        ]
+      },
+      {
+        "beamIndex": 6,
+        "tip": [
+          0.78,
+          -0.65,
+          6.04
+        ]
+      },
+      {
+        "beamIndex": 7,
+        "tip": [
+          1.28,
+          -0.38,
+          6.05
+        ]
+      },
+      {
+        "beamIndex": 7,
+        "tip": [
+          1.25,
+          -1.03,
+          6.07
+        ]
+      }
+    ]
+  }
+}

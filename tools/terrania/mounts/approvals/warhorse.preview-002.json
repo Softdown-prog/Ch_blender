@@ -1,0 +1,21 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_APPROVAL_V1",
+  "assetId": "warhorse",
+  "proxyReviewed": true,
+  "reviewer": "Dono do Terrania, conversa Codex",
+  "ownerMessage": "Ok vamos lá",
+  "date": "2026-12-06",
+  "proxyRunId": 47606148502,
+  "reviewedSourceCommit": "e35dbe325d9874191a2001c628e2887acb7b7a73",
+  "sourceFingerprint": "842a5112ef05df7a915c775cfc36c66a24205cfe99122bf3acd91bb0f778c8ef",
+  "approvedProxySha256": "19651c5f87ce021699efcd478a472e73539e8891a4c6735c34879b0aea3264c2",
+  "approvedWalkProxySha256": "6c2fcc3e492ab447b260a6fa27101b8260366b1dcde5e20e28f2fcff4768aa8e",
+  "comparison": {
+    "terraniaCommit": "619c279621ec95f99b9097aa0ad09f3e4042a6a1",
+    "screenshots": {
+      "comparison.png": "ced634f63f4f1ad17a2223054a87e651053224dc6676dfd3c224e94b882d9330",
+      "rider-walk.png": "e2aa8709804ceb4ffba8f804c5c10c4be3ca1ea8036680fee7e28bbbb9b83a1e"
+    }
+  },
+  "scope": "Aceite da prévia e do encaixe; autoriza final e integração com validação desktop/Android. Não autoriza merge ou deploy."
+}

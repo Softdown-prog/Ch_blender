@@ -1,0 +1,310 @@
+{
+  "contract": "TERRANIA_MOUNT_RECIPE_V1",
+  "assetId": "mountain-goat",
+  "status": "candidate-not-reviewed",
+  "adr": "0244",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "derivedFrom": {
+    "repository": "Softdown-prog/Ch_blender",
+    "recipe": "tools/terrania/mounts/handoffs/warhorse/warhorse.recipe.json",
+    "commit": "e35dbe325d9874191a2001c628e2887acb7b7a73",
+    "reason": "quadrúpede montado com IK e soquete já medidos; anatomia, pelagem, chifres e cascos próprios de caprino"
+  },
+  "model": {
+    "script": "mountain_goat.py",
+    "files": [
+      "mountain_goat.py",
+      "horn_profile.py"
+    ],
+    "entrypoint": "build",
+    "facing": "-Y",
+    "axisScale": [
+      1.04,
+      1.04,
+      1
+    ]
+  },
+  "stage": {
+    "box": 6,
+    "targetZ": 1.95
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64,
+    "proxySamples": 16
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 2,
+    "footX": 96,
+    "footY": 151,
+    "shadowRadius": 29
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 64.5,
+    "growth": 1.6,
+    "rule": "comparar oito vistas ao painter real; não aumentar a montaria para aparentar detalhe"
+  },
+  "rider": {
+    "referenceLift": 32,
+    "referenceShiftX": -1.5,
+    "seatModel": [
+      0,
+      0,
+      2.693249095764682
+    ],
+    "rule": "soquete calculado para o mesmo assento de -38 unidades; verificar no Blender e junto ao herói antes de integrar"
+  },
+  "gait": {
+    "phaseOwner": "distância andada, como rideOf",
+    "walkFrames": 12,
+    "bobWorldUnits": 1.1,
+    "hipX": 0.48,
+    "hipZ": 1.57,
+    "frontY": -0.67,
+    "rearY": 0.65,
+    "upper": 0.72,
+    "lower": 0.7,
+    "stride": 0.28,
+    "lift": 0.27
+  },
+  "materials": {
+    "coat": {
+      "kind": "fur",
+      "base": [
+        0.215861,
+        0.171441,
+        0.124772
+      ],
+      "tip": [
+        0.520996,
+        0.434154,
+        0.296138
+      ],
+      "scale": 25,
+      "patch": 0.75,
+      "bump": [
+        135,
+        0.2
+      ],
+      "sss": 0.015,
+      "sheen": 0.25
+    },
+    "cream": {
+      "kind": "fur",
+      "base": [
+        0.396755,
+        0.327778,
+        0.215861
+      ],
+      "tip": [
+        0.745404,
+        0.651406,
+        0.456411
+      ],
+      "scale": 26,
+      "patch": 0.8,
+      "bump": [
+        145,
+        0.18
+      ],
+      "sss": 0.015,
+      "sheen": 0.3
+    },
+    "ridge": {
+      "kind": "fur",
+      "base": [
+        0.082283,
+        0.07036,
+        0.056128
+      ],
+      "tip": [
+        0.246201,
+        0.191202,
+        0.124772
+      ],
+      "scale": 24,
+      "patch": 0.7,
+      "bump": [
+        150,
+        0.19
+      ],
+      "sheen": 0.22
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.672443,
+        0.564712,
+        0.337164
+      ],
+      "rough": 0.58,
+      "bump": [
+        100,
+        0.13
+      ]
+    },
+    "hornRing": {
+      "kind": "plain",
+      "color": [
+        0.262251,
+        0.194618,
+        0.099899
+      ],
+      "rough": 0.64,
+      "bump": [
+        125,
+        0.11
+      ]
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.215861,
+        0.102242,
+        0.056128
+      ],
+      "rough": 0.68,
+      "bump": [
+        145,
+        0.12
+      ],
+      "coat": 0.05
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.138432,
+        0.165132,
+        0.114435
+      ],
+      "rough": 0.92,
+      "bump": [
+        135,
+        0.2
+      ]
+    },
+    "trim": {
+      "kind": "plain",
+      "color": [
+        0.679542,
+        0.564712,
+        0.323143
+      ],
+      "rough": 0.46,
+      "metal": 0.45
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.366253,
+        0.401978,
+        0.391572
+      ],
+      "rough": 0.38,
+      "metal": 0.75
+    },
+    "muzzle": {
+      "kind": "plain",
+      "color": [
+        0.552011,
+        0.445201,
+        0.296138
+      ],
+      "rough": 0.8,
+      "bump": [
+        110,
+        0.1
+      ]
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.327778,
+        0.219526,
+        0.165132
+      ],
+      "rough": 0.82
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.040915,
+        0.042311,
+        0.046665
+      ],
+      "rough": 0.78,
+      "spec": 0.15
+    },
+    "hoof": {
+      "kind": "plain",
+      "color": [
+        0.03434,
+        0.036889,
+        0.039546
+      ],
+      "rough": 0.5,
+      "bump": [
+        125,
+        0.12
+      ]
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        0.584078,
+        0.450786,
+        0.107023
+      ],
+      "rough": 0.24,
+      "coat": 0.2
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.009721,
+        0.011612,
+        0.012286
+      ],
+      "rough": 0.18,
+      "coat": 0.25
+    },
+    "highlight": {
+      "kind": "plain",
+      "color": [
+        0.904661,
+        0.838799,
+        0.686685
+      ],
+      "rough": 0.4
+    }
+  },
+  "referencePaletteSrgb": {
+    "base": "#948775",
+    "dark": "#393a3d",
+    "light": "#d6c6a5",
+    "accent": "#e5d7aa",
+    "tack": "#805a43"
+  },
+  "lessons": [
+    "Dono autorizou a próxima montaria após o Cavalo de Batalha; autoria do Bode Montanhês Gigante iniciada em 2026-12-06.",
+    "Partir de receita existente, mantendo estúdio, oito giros reais, repouso próprio e doze fases.",
+    "Caprino compacto com chifres anelados, barba, pupila horizontal, orelhas laterais, cauda curta e casco fendido; não copiar a silhueta equina.",
+    "Cores derivadas da paleta do painter, convertidas de sRGB para linear; detalhe sem trocar câmera ou iluminação.",
+    "Receita/modelo candidatos: preflight Blender, prévia visual, aceite do dono e captura real ainda pendentes; não há PNG integrado do bode."
+  ],
+  "horns": {
+    "baseX": 0.25,
+    "baseY": -1.37,
+    "baseZ": 3.36,
+    "spread": 0.06,
+    "sweep": 0.9,
+    "rise": 0.62,
+    "arc": 0.72,
+    "drop": 0.14,
+    "baseRadius": 0.19,
+    "tipRadius": 0.018,
+    "rings": 9
+  }
+}

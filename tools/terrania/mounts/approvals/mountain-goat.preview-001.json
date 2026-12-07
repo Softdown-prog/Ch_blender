@@ -1,0 +1,21 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_APPROVAL_V1",
+  "assetId": "mountain-goat",
+  "proxyReviewed": true,
+  "reviewer": "Dono do Terrania, conversa Codex",
+  "ownerMessage": "Aprovo o visual",
+  "date": "2026-12-06",
+  "proxyRunId": 47671249415,
+  "reviewedSourceCommit": "651da10a8e0185188953f158e8a86ca29747be04",
+  "sourceFingerprint": "21a55cea11d80420322db111100ee41c8e4c9831b31c607cde68468f08cec620",
+  "approvedProxySha256": "f14d34f56848ee1afff8f4b91d4cec16da031d698557ea31b08e9ac48d780907",
+  "approvedWalkProxySha256": "d4e6a563cac12e1caec77a323f34d713fc82912df67a181ee153734fcc4d591f",
+  "comparison": {
+    "screenshots": {
+      "comparison.png": "1c8878ce0d79e2dd436f723217ec3eef8c404942d932e362ef0a9913be08ec68",
+      "rider-walk.png": "65ec82440f181642349a3561d8f2a93fce1d3b92f67e780d366bcacbbeb627f5"
+    },
+    "comparisonReportSha256": "2f861cb51314e2ec65faef336d441916f99c75dbb7c45914a72451be60a4294c"
+  },
+  "scope": "Aceite da prévia e do encaixe; autoriza final e integração com validação desktop/Android. Não autoriza merge ou deploy."
+}

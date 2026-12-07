@@ -1,0 +1,131 @@
+{
+  "contract": "TERRANIA_MOUNT_REFERENCE_V1",
+  "assetId": "imperial-elk",
+  "sourceCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "method": "Canvas real, escala 2; alpha >=32; exclui cinco unidades junto ao chão/sombra",
+  "mount": {
+    "name": "Alce Imperial",
+    "riderLift": 45,
+    "riderShiftX": -2,
+    "views": {
+      "front": {
+        "bounds": [
+          -21.5,
+          -90,
+          21.5,
+          -5
+        ],
+        "width": 43,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "back": {
+        "bounds": [
+          -19.5,
+          -90,
+          19.5,
+          -5
+        ],
+        "width": 39,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "side": {
+        "bounds": [
+          -31,
+          -90,
+          52.5,
+          -5
+        ],
+        "width": 83.5,
+        "heroOrigin": {
+          "x": -2,
+          "y": -45
+        }
+      },
+      "west": {
+        "bounds": [
+          -52.5,
+          -90,
+          31,
+          -5
+        ],
+        "width": 83.5,
+        "heroOrigin": {
+          "x": 2,
+          "y": -45
+        }
+      },
+      "frontSide": {
+        "bounds": [
+          -20,
+          -90,
+          46.5,
+          -5
+        ],
+        "width": 66.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "frontWest": {
+        "bounds": [
+          -47,
+          -90,
+          20,
+          -5
+        ],
+        "width": 67,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "backSide": {
+        "bounds": [
+          -21.5,
+          -90,
+          34,
+          -5
+        ],
+        "width": 55.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "backWest": {
+        "bounds": [
+          -34,
+          -90,
+          21.5,
+          -5
+        ],
+        "width": 55.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      }
+    }
+  },
+  "sources": {
+    "scripts/sprites3d/mounts/measure_reference.mjs": "6b5b751811105a39d144a506d158931a92698c792ca27b6b46a3c7c29fded60d",
+    "src/render/mounts.ts": "8bc8a24036ed05936ecf01a9c8f0f25516db64fe03dc7cff446dee70713666c7",
+    "src/render/hero/ride.ts": "82512e5a8fff4a40f4dff50eaf9a0a5aa022b0e7c03a7a5802121a768b4c25cc",
+    "src/render/creatures/shared/anatomy/gait.ts": "8d26440adfb5239d338e43f0074594d5bac95c7c8967f094a4def55edc39fe6f",
+    "src/render/creatures/shared/anatomy/quadruped.ts": "ca0742afe853654fddc565c1c874d12bc4ea868d4123bfde0451e4e9f3e575ee",
+    "src/render/creatures/mounts/quadrupeds.ts": "cc31c4a5b8520e1c278c2fb9f27178f8349270b6b94d05e5b5530eac2747a597",
+    "src/render/creatures/mounts/saddle.ts": "fbf541d7506fb0c430018e7b5ef128099c24a3e68598d042a1b22b0e68ca4724",
+    "src/render/creatures/mounts/geometry.ts": "bb7ddd411aaaf6c932ed947981b629a5e8b06b00fe5f69a9465779ed9674d51f",
+    "src/render/creatures/mounts/neck.ts": "78e3464c0fe2d0073a15e4da9588764b660a2bb9241db80620f44cd876b9f81e",
+    "src/render/creatures/mounts/imperialElk.ts": "c0b437dbacb9e265fc38c17ad8e38503948357aeb2ffd4883f496204f14f439e",
+    "src/render/creatures/mounts/imperialElkAxial.ts": "9cc2f637a6ef096aed47f458215e52466a94ff74885e2a83da6d92c59f380711",
+    "src/render/creatures/mounts/imperialElkDiagonal.ts": "a0f0e06feb00e9d15fea1023473acbccec41117b0cb3d084a6bb9041e1749668"
+  }
+}
