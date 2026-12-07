@@ -25,3 +25,12 @@ históricos ou final automático. Aparência, escala e encaixe precisam de
 revisão humana antes do final. Não há PNG ou registro no jogo nesta etapa.
 Os quatro heróis atuais têm folhas a pé; a revisão montada usa suas poses
 procedurais existentes. Poses 3D montadas não estão disponíveis nos pacotes.
+
+## Revisão interna da prévia 001
+
+Run `47718864808`, fonte `1611298`: integridade e 104 poses aprovadas, mas a
+inspeção mostrou a juba plana em perfil e cabeça pequena. Essa prévia não foi
+submetida ao dono nem aprovada. A versão 002 acrescenta profundidade às duas
+coroas, uma base de pelo volumétrica, cabeça mais larga e tronco mais robusto,
+encurtando a cauda para conservar a largura geral. Uma regressão exige
+profundidade lateral positiva das chamas. Câmera, escala, sela e kit iguais.

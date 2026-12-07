@@ -63,8 +63,8 @@
     "bobWorldUnits": 1.1,
     "hipX": 0.58,
     "hipZ": 1.95,
-    "frontY": -1.05,
-    "rearY": 1.0,
+    "frontY": -1.12,
+    "rearY": 1.1,
     "upper": 0.9,
     "lower": 0.95,
     "stride": 0.37,
@@ -319,6 +319,26 @@
         0.715694
       ],
       "rough": 0.32
+    },
+    "maneFur": {
+      "kind": "fur",
+      "base": [
+        0.270498,
+        0.035601,
+        0.011612
+      ],
+      "tip": [
+        0.715694,
+        0.152926,
+        0.01033
+      ],
+      "scale": 25,
+      "patch": 0.85,
+      "bump": [
+        145,
+        0.16
+      ],
+      "sheen": 0.18
     }
   },
   "referencePaletteSrgb": {
@@ -334,7 +354,8 @@
     "Juba em duas coroas conectadas, focinho largo, olhos de brasa, cauda longa com tufo de fogo e arreio próprio.",
     "Repouso usa uma pose estática; as chamas variam nas fases da passada. Sem nova faixa de animação ou alteração do contrato 13×8.",
     "Pacotes de herói da main cobrem estados a pé: revisar as quatro poses procedurais montadas e o retorno ao PNG ao desmontar.",
-    "Prévia exige revisão humana antes do final de 104 quadros; sem registro no jogo nesta etapa."
+    "Prévia exige revisão humana antes do final de 104 quadros; sem registro no jogo nesta etapa.",
+    "Prévia 001 íntegra, rejeitada na revisão interna por juba plana e cabeça pequena; versão 002 acrescenta volume e corrige proporções sem mudar o estúdio."
   ],
   "mane": {
     "center": [
@@ -342,11 +363,12 @@
       -1.3,
       3.05
     ],
-    "rootRadius": 0.92,
-    "length": 0.61,
+    "rootRadius": 1.0,
+    "length": 0.65,
     "tubeRadius": 0.14,
     "outerCount": 24,
-    "innerCount": 18
+    "innerCount": 18,
+    "depth": 0.65
   },
   "paws": {
     "toes": 4,

@@ -27,6 +27,7 @@ class LionFlamesTest(unittest.TestCase):
             center=self.spec['center']
             self.assertGreater(math.hypot(end[0]-center[0],end[2]-center[2]),math.hypot(start[0]-center[0],start[2]-center[2]))
             self.assertGreater(start[1],-1.8,'chamas não nascem na frente do focinho')
+            self.assertGreater(end[1]-start[1],.4,'a juba precisa de profundidade também na vista lateral')
 
     def test_idle_is_stable_and_walk_variation_is_bounded_and_repeatable(self):
         rest=mane_paths(self.spec,0,0)
@@ -40,7 +41,7 @@ class LionFlamesTest(unittest.TestCase):
                 self.assertTrue(all(math.isfinite(v) for point in a['points'] for v in point))
 
     def test_invalid_dimensions_and_nonfinite_animation_are_rejected(self):
-        for field,value in [('outerCount',0),('rootRadius',-1),('length',float('nan'))]:
+        for field,value in [('outerCount',0),('rootRadius',-1),('length',float('nan')),('depth',0)]:
             spec=copy.deepcopy(self.spec);spec[field]=value
             with self.assertRaises(ValueError):mane_paths(spec,0,0)
         with self.assertRaises(ValueError):mane_paths(self.spec,float('nan'),1)
