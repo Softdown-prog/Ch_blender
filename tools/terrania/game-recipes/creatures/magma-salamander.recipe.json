@@ -1,0 +1,161 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "magma-salamander",
+  "region": "west",
+  "adr": "0244",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/magma_salamander.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "crawl",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos",
+    "axisScale": [
+      1,
+      1,
+      1.5
+    ]
+  },
+  "stage": {
+    "box": 6.2,
+    "targetZ": 1.05
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.65,
+    "footX": 96,
+    "footY": 125,
+    "shadowRadius": 25,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 84,
+    "growth": 1.8768328445747802,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "crust": {
+      "kind": "plain",
+      "color": [
+        0.022174,
+        0.025187,
+        0.031896
+      ],
+      "rough": 0.88,
+      "bump": [
+        85,
+        0.52
+      ],
+      "spec": 0.16
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.006049,
+        0.01096,
+        0.017642
+      ],
+      "rough": 0.9,
+      "bump": [
+        110,
+        0.25
+      ],
+      "spec": 0.12
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.130136,
+        0.066626,
+        0.036889
+      ],
+      "rough": 0.84,
+      "bump": [
+        90,
+        0.4
+      ],
+      "spec": 0.2
+    },
+    "ember": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.366253,
+        0.024158
+      ],
+      "strength": 2.15
+    },
+    "lava": {
+      "kind": "glow",
+      "color": [
+        0.904661,
+        0.082283,
+        0.006512
+      ],
+      "strength": 1.9
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.630757,
+        0.124772
+      ],
+      "strength": 1.8
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
+    "Inspeção da prévia: afastar o veio luminoso do fundo escuro para ele não ficar encoberto; variação mineral/fuligem vem de ruído de material definido nesta receita.",
+    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0241 para preservar a decisão concorrente do Centro."
+  ],
+  "layoutVersion": 2,
+  "artRevision": 2,
+  "weathering": {
+    "crust": {
+      "low": [
+        0.006995,
+        0.014444,
+        0.024158
+      ],
+      "high": [
+        0.059511,
+        0.052861,
+        0.043735
+      ],
+      "scale": 7,
+      "detail": 3
+    },
+    "edge": {
+      "low": [
+        0.038204,
+        0.023153,
+        0.021219
+      ],
+      "high": [
+        0.219526,
+        0.124772,
+        0.05448
+      ],
+      "scale": 9,
+      "detail": 3
+    }
+  },
+  "provenance": "scripts/sprites3d/west/provenance/magma-salamander.json",
+  "outputs": {
+    "sheet": "public/creatures/magma-salamander.png",
+    "bytes": 70996,
+    "sha256": "0adb97df7b3dbf5e55e8a059216dc416bd4fe233b8cb2b808430f4b6c840a6f1",
+    "width": 1536,
+    "height": 768,
+    "bpy": "5.3.0"
+  }
+}

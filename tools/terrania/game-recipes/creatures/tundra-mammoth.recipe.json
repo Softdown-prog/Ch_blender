@@ -1,0 +1,167 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "tundra-mammoth",
+  "region": "north",
+  "adr": "0227",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/tundra_mammoth.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stomp",
+    "pose": "passo lento e pesado (trot_pose do kit com amplitude e joelho pequenos), tromba que balança e orelhas; preparo do pisão = ergue a pata da frente, baixa a cabeça e ergue a tromba"
+  },
+  "stage": {
+    "box": 7.2,
+    "targetZ": 1.7
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 1.5,
+    "footX": 96,
+    "footY": 136,
+    "shadowRadius": 30,
+    "barY": -54
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 85.8,
+    "growth": 1.78,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.2,
+        0.12,
+        0.075
+      ],
+      "tip": [
+        0.42,
+        0.28,
+        0.18
+      ],
+      "scale": 14,
+      "patch": 1.4,
+      "bump": [
+        110,
+        0.4
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.3,
+        0.2,
+        0.13
+      ],
+      "tip": [
+        0.55,
+        0.4,
+        0.28
+      ],
+      "scale": 12,
+      "patch": 1.3,
+      "bump": [
+        100,
+        0.35
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.1,
+        0.06,
+        0.045
+      ],
+      "tip": [
+        0.2,
+        0.13,
+        0.09
+      ],
+      "scale": 12,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.35
+      ]
+    },
+    "ice": {
+      "kind": "crystal",
+      "color": [
+        0.85,
+        0.95,
+        1.0
+      ],
+      "glow": 0.25
+    },
+    "ivory": {
+      "kind": "plain",
+      "color": [
+        0.85,
+        0.8,
+        0.66
+      ],
+      "rough": 0.45,
+      "spec": 0.4,
+      "bump": [
+        60,
+        0.2
+      ]
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.1,
+        0.09
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.4
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.015,
+        0.01
+      ],
+      "rough": 0.05,
+      "spec": 1.0,
+      "coat": 1.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/tundra-mammoth.png",
+    "bytes": 172430,
+    "sha256": "c53977ee106be5b2e0972d2b7731e7f86b0ac42a1c289f5b12b8eb20476a97f2",
+    "width": 1536,
+    "height": 768,
+    "bpy": "5.3.0"
+  }
+}

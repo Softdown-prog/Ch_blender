@@ -1,0 +1,173 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "eskimo-hunter",
+  "region": "north",
+  "adr": "0233",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/eskimo_hunter.py",
+    "facing": "-Y",
+    "rootScale": 1.12,
+    "gait": "walk",
+    "pose": "passo em oposição, lança em pé na mão esquerda do desenho; preparo: recua a lança com a ponta para a frente",
+    "bulk": [
+      1.25,
+      1.15
+    ]
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.9
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.5,
+    "footX": 72,
+    "footY": 122,
+    "shadowRadius": 14,
+    "barY": -72
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 40,
+    "growth": 2.0,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.62,
+        0.38,
+        0.26
+      ],
+      "rough": 0.6,
+      "spec": 0.25
+    },
+    "parka": {
+      "kind": "plain",
+      "color": [
+        0.18,
+        0.1,
+        0.05
+      ],
+      "rough": 0.85,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.7,
+        0.7,
+        0.68
+      ],
+      "tip": [
+        0.95,
+        0.95,
+        0.93
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "boot": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.05,
+        0.04
+      ],
+      "rough": 0.85,
+      "spec": 0.1
+    },
+    "bead": {
+      "kind": "crystal",
+      "color": [
+        0.3,
+        0.65,
+        1.0
+      ],
+      "glow": 0.3
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.09,
+        0.05
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.4
+      ]
+    },
+    "steel": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.6,
+        0.65
+      ],
+      "rough": 0.3,
+      "spec": 0.7,
+      "metal": 0.8
+    },
+    "bone": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.75,
+        0.65
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.015,
+        0.015
+      ],
+      "rough": 0.3,
+      "spec": 0.5
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/eskimo-hunter.png",
+    "bytes": 137452,
+    "sha256": "8e76b8ef5f4ac4f909a8088037a17a53ff46098c05810f53a9c657d32941727c",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}

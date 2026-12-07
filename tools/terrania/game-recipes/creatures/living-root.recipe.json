@@ -1,0 +1,186 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "living-root",
+  "region": "center",
+  "adr": "0250",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/living_root.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "roots",
+    "pose": "seis raízes de dois ossos por cinemática inversa, tripés alternados; parado em pé; preparo = dois chicotes de raiz estendem para a frente, boca aberta"
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.3
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": true
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 2.0,
+    "footX": 80,
+    "footY": 118,
+    "shadowRadius": 24,
+    "barY": -53
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 49.5,
+    "growth": 1.67,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "bark": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.048,
+        0.02
+      ],
+      "rough": 0.8,
+      "spec": 0.25,
+      "bump": [
+        40,
+        0.6
+      ]
+    },
+    "barkl": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.15,
+        0.055
+      ],
+      "rough": 0.75,
+      "spec": 0.25,
+      "bump": [
+        50,
+        0.5
+      ]
+    },
+    "barkd": {
+      "kind": "plain",
+      "color": [
+        0.022,
+        0.011,
+        0.006
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.4
+      ]
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.3,
+        0.04
+      ],
+      "rough": 0.85,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.35
+      ]
+    },
+    "mossl": {
+      "kind": "plain",
+      "color": [
+        0.28,
+        0.58,
+        0.08
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "sap": {
+      "kind": "glow",
+      "color": [
+        0.55,
+        1.0,
+        0.18
+      ],
+      "strength": 4.0
+    },
+    "socket": {
+      "kind": "plain",
+      "color": [
+        0.012,
+        0.007,
+        0.004
+      ],
+      "rough": 0.7,
+      "spec": 0.1
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.5,
+        0.32
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "thorn": {
+      "kind": "plain",
+      "color": [
+        0.5,
+        0.36,
+        0.18
+      ],
+      "rough": 0.6,
+      "spec": 0.25,
+      "bump": [
+        90,
+        0.2
+      ]
+    },
+    "leaf": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.45,
+        0.05
+      ],
+      "rough": 0.6,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/living-root.png",
+    "bytes": 246604,
+    "sha256": "7891c0aa79492057fa54520d1d4f1940bc0b9bc97f8ac84e25904c96d4de42d1",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

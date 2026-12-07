@@ -1,0 +1,159 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "snow-hare",
+  "region": "north",
+  "adr": "0226",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/snow_hare.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "hop",
+    "pose": "o jogo já ergue o corpo (hop): os quadros assam só pernas, orelhas e o encolher-esticar do corpo; quadro 0 = parado"
+  },
+  "stage": {
+    "box": 3.6,
+    "targetZ": 1.39
+  },
+  "render": {
+    "resolution": 336,
+    "samples": 48,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 112,
+    "pxPerUnit": 1.6,
+    "footX": 56,
+    "footY": 94,
+    "shadowRadius": 17,
+    "barY": -52
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 47,
+    "growth": 1.94,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.7,
+        0.77,
+        0.86
+      ],
+      "tip": [
+        0.93,
+        0.95,
+        0.98
+      ],
+      "scale": 18,
+      "patch": 1.6,
+      "bump": [
+        120,
+        0.35
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.5,
+        0.6,
+        0.72
+      ],
+      "tip": [
+        0.72,
+        0.8,
+        0.9
+      ],
+      "scale": 12,
+      "patch": 1.4,
+      "bump": [
+        100,
+        0.3
+      ]
+    },
+    "ear": {
+      "kind": "fur",
+      "base": [
+        0.9,
+        0.78,
+        0.8
+      ],
+      "tip": [
+        0.98,
+        0.9,
+        0.92
+      ],
+      "scale": 10,
+      "patch": 1.2,
+      "bump": [
+        80,
+        0.2
+      ],
+      "sss": 0.35
+    },
+    "tip": {
+      "kind": "plain",
+      "color": [
+        0.08,
+        0.08,
+        0.1
+      ],
+      "rough": 0.8,
+      "spec": 0.1,
+      "bump": [
+        90,
+        0.3
+      ]
+    },
+    "nose": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.5,
+        0.56
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.05,
+        0.08
+      ],
+      "rough": 0.05,
+      "spec": 1.0,
+      "coat": 1.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [
+    "tufos de pelo na cauda pareciam garras: removidos",
+    "pé de trás comprido e chato: encurtado",
+    "branco chapado: base mais azulada em fur/furd"
+  ],
+  "outputs": {
+    "sheet": "public/creatures/snow-hare.png",
+    "bytes": 121470,
+    "sha256": "f061e8c3ada84074196986ce8fe47a8e028d1e877167adf524f3f502cb78c782",
+    "width": 896,
+    "height": 448,
+    "bpy": "5.3.0"
+  }
+}

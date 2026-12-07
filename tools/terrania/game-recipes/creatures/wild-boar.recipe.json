@@ -1,0 +1,168 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "wild-boar",
+  "region": "center",
+  "adr": "0236",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/wild_boar.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "gallop",
+    "pose": "trote de pernas curtas pelo kit; preparo = investida: corpo baixo, cabeça baixa, uma pata raspa o chão"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.25
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.42,
+    "footX": 80,
+    "footY": 113,
+    "shadowRadius": 24,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 77.8,
+    "growth": 2.09,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.15,
+        0.065,
+        0.03
+      ],
+      "tip": [
+        0.36,
+        0.17,
+        0.075
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        130,
+        0.35
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.3,
+        0.15,
+        0.07
+      ],
+      "tip": [
+        0.52,
+        0.3,
+        0.14
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.04,
+        0.02,
+        0.012
+      ],
+      "tip": [
+        0.13,
+        0.07,
+        0.04
+      ],
+      "scale": 14,
+      "patch": 1.3,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.03,
+        0.025,
+        0.02
+      ],
+      "rough": 0.5,
+      "spec": 0.3,
+      "bump": [
+        120,
+        0.2
+      ]
+    },
+    "tusk": {
+      "kind": "plain",
+      "color": [
+        0.93,
+        0.9,
+        0.78
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.6,
+        0.2
+      ],
+      "strength": 2.0
+    },
+    "snout": {
+      "kind": "plain",
+      "color": [
+        0.62,
+        0.34,
+        0.3
+      ],
+      "rough": 0.6,
+      "spec": 0.25,
+      "bump": [
+        80,
+        0.2
+      ]
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [
+    "Pelagem v1 saiu quase branca ao lado do desenho antigo (azul-aço): com o sol forte o albedo precisa ser ~35% mais escuro que a cor desejada."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/wild-boar.png",
+    "bytes": 108248,
+    "sha256": "ac97904a5ffead766b14a46145611868da7a51db85eaa5dc7385b8b045f86d68",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

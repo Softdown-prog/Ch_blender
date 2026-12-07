@@ -1,0 +1,124 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "mist-specter",
+  "region": "north",
+  "adr": "0231",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/mist_specter.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "flutuar",
+    "pose": "flutua: as nuvens do corpo respiram, a cauda de fiapos balança; preparo: a boca se abre, a nuvem incha e as mangas sobem"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.6
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 122,
+    "shadowRadius": 24,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 49,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "mist": {
+      "kind": "plain",
+      "color": [
+        0.52,
+        0.5,
+        0.66
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        45,
+        0.3
+      ]
+    },
+    "mistd": {
+      "kind": "plain",
+      "color": [
+        0.33,
+        0.32,
+        0.5
+      ],
+      "rough": 0.9,
+      "spec": 0.1
+    },
+    "mask": {
+      "kind": "plain",
+      "color": [
+        0.78,
+        0.8,
+        0.88
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "hollow": {
+      "kind": "plain",
+      "color": [
+        0.03,
+        0.03,
+        0.08
+      ],
+      "rough": 1.0,
+      "spec": 0.0
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.7,
+        0.95,
+        1.0
+      ],
+      "strength": 4.0
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.6,
+        0.88,
+        1.0
+      ],
+      "glow": 0.4
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/mist-specter.png",
+    "bytes": 160611,
+    "sha256": "7a3c7e7b1549d21f465b29ec89d384166f0836d0b712b217332784c35df9b95c",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

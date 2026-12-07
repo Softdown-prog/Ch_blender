@@ -1,0 +1,215 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "snow-archer",
+  "region": "north",
+  "adr": "0233",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/snow_archer.py",
+    "facing": "-Y",
+    "rootScale": 1.2,
+    "gait": "walk",
+    "pose": "passo leve, arco longo na mão +X; preparo: braço do arco estica, flecha de gelo puxada ao queixo",
+    "bulk": [
+      1.15,
+      1.08
+    ]
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.9
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.5,
+    "footX": 72,
+    "footY": 122,
+    "shadowRadius": 14,
+    "barY": -72
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 58,
+    "growth": 2.0,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.37,
+        0.27
+      ],
+      "rough": 0.6,
+      "spec": 0.25
+    },
+    "paint": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.35,
+        0.85
+      ],
+      "rough": 0.6,
+      "spec": 0.1
+    },
+    "vest": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.2,
+        0.12
+      ],
+      "rough": 0.8,
+      "spec": 0.15,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "legg": {
+      "kind": "plain",
+      "color": [
+        0.25,
+        0.2,
+        0.16
+      ],
+      "rough": 0.9,
+      "spec": 0.05,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "wolf": {
+      "kind": "fur",
+      "base": [
+        0.2,
+        0.2,
+        0.21
+      ],
+      "tip": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "boot": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.08,
+        0.07
+      ],
+      "rough": 0.9,
+      "spec": 0.1
+    },
+    "hair": {
+      "kind": "fur",
+      "base": [
+        0.45,
+        0.3,
+        0.15
+      ],
+      "tip": [
+        0.75,
+        0.55,
+        0.3
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.4
+      ]
+    },
+    "bone": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.75,
+        0.65
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "string": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.78,
+        0.7
+      ],
+      "rough": 0.7,
+      "spec": 0.1
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.55,
+        0.9,
+        1.0
+      ],
+      "glow": 0.5
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.015,
+        0.015
+      ],
+      "rough": 0.3,
+      "spec": 0.5
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/snow-archer.png",
+    "bytes": 147059,
+    "sha256": "b6fabba2ab57dadec0ffe97fd2738c48738bd4074378951c74143fe15a15c75c",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}

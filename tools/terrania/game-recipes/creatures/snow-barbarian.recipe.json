@@ -1,0 +1,216 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "snow-barbarian",
+  "region": "north",
+  "adr": "0233",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/snow_barbarian.py",
+    "facing": "-Y",
+    "rootScale": 1.05,
+    "gait": "walk",
+    "pose": "passo pesado, machado de gelo no ombro; preparo: machado sobe acima da cabeça",
+    "bulk": [
+      1.2,
+      1.1
+    ]
+  },
+  "stage": {
+    "box": 4.8,
+    "targetZ": 1.9
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.5,
+    "footX": 72,
+    "footY": 122,
+    "shadowRadius": 14,
+    "barY": -72
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 49,
+    "growth": 2.0,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.37,
+        0.27
+      ],
+      "rough": 0.6,
+      "spec": 0.25
+    },
+    "paint": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.35,
+        0.85
+      ],
+      "rough": 0.6,
+      "spec": 0.1
+    },
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.16,
+        0.1,
+        0.07
+      ],
+      "tip": [
+        0.38,
+        0.26,
+        0.17
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "pants": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.1,
+        0.07
+      ],
+      "rough": 0.85,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "boot": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.09,
+        0.07
+      ],
+      "rough": 0.9,
+      "spec": 0.1
+    },
+    "helm": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.08,
+        0.05
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        60,
+        0.5
+      ]
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.8,
+        0.74,
+        0.62
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "hair": {
+      "kind": "fur",
+      "base": [
+        0.45,
+        0.2,
+        0.06
+      ],
+      "tip": [
+        0.8,
+        0.42,
+        0.12
+      ],
+      "scale": 30,
+      "patch": 1.2,
+      "bump": [
+        100,
+        0.4
+      ]
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.09,
+        0.05
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        90,
+        0.4
+      ]
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.55,
+        0.9,
+        1.0
+      ],
+      "glow": 0.5
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.015,
+        0.015
+      ],
+      "rough": 0.3,
+      "spec": 0.5
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    },
+    "ice": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.75,
+        0.9
+      ],
+      "rough": 0.25,
+      "spec": 0.8,
+      "metal": 0.4
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/snow-barbarian.png",
+    "bytes": 134949,
+    "sha256": "e744b714a5bdcd6dd27bb6e14ab79c4dcaca29bf2360f12f6b1beee79e6145a7",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}

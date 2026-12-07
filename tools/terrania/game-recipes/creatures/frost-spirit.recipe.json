@@ -1,0 +1,137 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "frost-spirit",
+  "region": "north",
+  "adr": "0234",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/frost_spirit.py",
+    "facing": "-Y",
+    "rootScale": 1.05,
+    "gait": "flutuar",
+    "pose": "flutua: seis anéis de neve giram em ritmos diferentes, o coração pulsa, cacos giram em volta; preparo: coração acende e cresce, cacos sobem, lanças irradiam"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.6
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 122,
+    "shadowRadius": 24,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 54,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "snow": {
+      "kind": "plain",
+      "color": [
+        0.84,
+        0.94,
+        0.99
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        50,
+        0.3
+      ]
+    },
+    "snowd": {
+      "kind": "plain",
+      "color": [
+        0.42,
+        0.62,
+        0.78
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        50,
+        0.3
+      ]
+    },
+    "mask": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.97,
+        1.0
+      ],
+      "rough": 0.6,
+      "spec": 0.25
+    },
+    "hollow": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.04,
+        0.09
+      ],
+      "rough": 1.0,
+      "spec": 0.0
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.6,
+        0.95,
+        1.0
+      ],
+      "strength": 2.5
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.56,
+        0.89,
+        1.0
+      ],
+      "glow": 0.4
+    },
+    "heart": {
+      "kind": "glow",
+      "color": [
+        0.5,
+        0.9,
+        1.0
+      ],
+      "strength": 3.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/frost-spirit.png",
+    "bytes": 172214,
+    "sha256": "47fe5bc366f6c3effbb2cbdf58feafdbf12664fcd7b8d7040606bb98b49b3391",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

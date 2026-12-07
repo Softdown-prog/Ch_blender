@@ -1,0 +1,219 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "elder-cave-ent",
+  "region": "center",
+  "adr": "0250",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/elder_cave_ent.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "biped",
+    "pose": "duas pernas de raiz e dois braços de galho por cinemática inversa, em oposição; preparo = dois braços erguidos, pisão com a perna de perto e boca aberta"
+  },
+  "stage": {
+    "box": 8.0,
+    "targetZ": 3.1
+  },
+  "render": {
+    "resolution": 576,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": 160
+  },
+  "registry": {
+    "cell": 192,
+    "pxPerUnit": 2.2,
+    "footX": 96,
+    "footY": 162,
+    "shadowRadius": 26,
+    "barY": -73
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 48,
+    "growth": 1.09,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "bark": {
+      "kind": "plain",
+      "color": [
+        0.09,
+        0.045,
+        0.02
+      ],
+      "rough": 0.8,
+      "spec": 0.25,
+      "bump": [
+        35,
+        0.65
+      ]
+    },
+    "barkl": {
+      "kind": "plain",
+      "color": [
+        0.28,
+        0.14,
+        0.05
+      ],
+      "rough": 0.75,
+      "spec": 0.25,
+      "bump": [
+        45,
+        0.5
+      ]
+    },
+    "barkd": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.01,
+        0.006
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        55,
+        0.4
+      ]
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.3,
+        0.04
+      ],
+      "rough": 0.85,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.35
+      ]
+    },
+    "mossl": {
+      "kind": "plain",
+      "color": [
+        0.28,
+        0.58,
+        0.08
+      ],
+      "rough": 0.8,
+      "spec": 0.2,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "leaf": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.46,
+        0.05
+      ],
+      "rough": 0.6,
+      "spec": 0.3
+    },
+    "heart": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.34,
+        0.02
+      ],
+      "strength": 1.2
+    },
+    "cavity": {
+      "kind": "plain",
+      "color": [
+        0.006,
+        0.004,
+        0.002
+      ],
+      "rough": 0.9,
+      "spec": 0.05
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.5,
+        1.0,
+        0.15
+      ],
+      "strength": 4.0
+    },
+    "socket": {
+      "kind": "plain",
+      "color": [
+        0.01,
+        0.006,
+        0.004
+      ],
+      "rough": 0.7,
+      "spec": 0.1
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.6,
+        0.5,
+        0.32
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "hoof": {
+      "kind": "plain",
+      "color": [
+        0.035,
+        0.02,
+        0.012
+      ],
+      "rough": 0.6,
+      "spec": 0.3,
+      "bump": [
+        80,
+        0.3
+      ]
+    },
+    "twig": {
+      "kind": "plain",
+      "color": [
+        0.22,
+        0.12,
+        0.05
+      ],
+      "rough": 0.7,
+      "spec": 0.25,
+      "bump": [
+        90,
+        0.3
+      ]
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/elder-cave-ent.png",
+    "bytes": 243858,
+    "sha256": "a9b156f011daca0250edb3760669731dafb071dcdd57983a2c60f9f0474c5b3e",
+    "width": 1536,
+    "height": 768,
+    "bpy": "5.3.0"
+  }
+}

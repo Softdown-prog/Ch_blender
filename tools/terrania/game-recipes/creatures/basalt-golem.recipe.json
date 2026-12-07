@@ -1,0 +1,180 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "basalt-golem",
+  "region": "west",
+  "adr": "0244",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/west/basalt_golem.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stomp",
+    "pose": "quatro vistas independentes; seis fases de caminhada, dois preparos",
+    "axisScale": [
+      0.88,
+      1.75,
+      0.8
+    ]
+  },
+  "stage": {
+    "box": 6.6,
+    "targetZ": 1.5
+  },
+  "render": {
+    "resolution": 720,
+    "samples": 64
+  },
+  "registry": {
+    "cell": 240,
+    "pxPerUnit": 1.5,
+    "footX": 120,
+    "footY": 168,
+    "shadowRadius": 24,
+    "barY": -75
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 77.5,
+    "growth": 2.4242424242424243,
+    "rule": "medida do painter atual; calibrar e comparar ao herói antes de promover"
+  },
+  "materials": {
+    "basalt": {
+      "kind": "plain",
+      "color": [
+        0.046665,
+        0.057805,
+        0.064803
+      ],
+      "rough": 0.85,
+      "bump": [
+        70,
+        0.45
+      ],
+      "spec": 0.2
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.162029,
+        0.198069,
+        0.201556
+      ],
+      "rough": 0.85,
+      "bump": [
+        90,
+        0.38
+      ],
+      "spec": 0.22
+    },
+    "fault": {
+      "kind": "plain",
+      "color": [
+        0.008568,
+        0.015209,
+        0.019382
+      ],
+      "rough": 0.85,
+      "bump": [
+        110,
+        0.2
+      ],
+      "spec": 0.12
+    },
+    "mineral": {
+      "kind": "plain",
+      "color": [
+        0.205079,
+        0.242281,
+        0.132868
+      ],
+      "rough": 0.62,
+      "bump": [
+        95,
+        0.2
+      ]
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.074214,
+        0.147027,
+        0.035601
+      ],
+      "rough": 0.85,
+      "bump": [
+        85,
+        0.65
+      ],
+      "spec": 0.1
+    },
+    "rune": {
+      "kind": "glow",
+      "color": [
+        0.270498,
+        0.47932,
+        0.08022
+      ],
+      "strength": 1.15
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.42869,
+        0.036889
+      ],
+      "strength": 1.8
+    }
+  },
+  "lessons": [
+    "Paleta sRGB do painter convertida para RGB linear; estúdio canônico preservado.",
+    "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
+    "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
+    "Preflight rejeitou o preparo após aprofundar o corpo. Enquadramento individual e célula ampliados, sem mudar estúdio ou reduzir resolução por unidade.",
+    "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
+    "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
+    "Inspeção da prévia: afastar o veio luminoso do fundo escuro para ele não ficar encoberto; variação mineral/fuligem vem de ruído de material definido nesta receita.",
+    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0241 para preservar a decisão concorrente do Centro."
+  ],
+  "layoutVersion": 2,
+  "artRevision": 2,
+  "weathering": {
+    "basalt": {
+      "low": [
+        0.021219,
+        0.033105,
+        0.045186
+      ],
+      "high": [
+        0.0865,
+        0.132868,
+        0.144128
+      ],
+      "scale": 5.5,
+      "detail": 3
+    },
+    "edge": {
+      "low": [
+        0.068478,
+        0.111932,
+        0.127438
+      ],
+      "high": [
+        0.242281,
+        0.300544,
+        0.270498
+      ],
+      "scale": 7,
+      "detail": 3
+    }
+  },
+  "provenance": "scripts/sprites3d/west/provenance/basalt-golem.json",
+  "outputs": {
+    "sheet": "public/creatures/basalt-golem.png",
+    "bytes": 163489,
+    "sha256": "948f0b44654e16b2dd371f3f5e65747b3413f216e1887d8a892e07654fdc3c14",
+    "width": 1920,
+    "height": 960,
+    "bpy": "5.3.0"
+  }
+}

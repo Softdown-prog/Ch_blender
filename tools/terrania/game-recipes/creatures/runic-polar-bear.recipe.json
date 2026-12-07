@@ -1,0 +1,153 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "runic-polar-bear",
+  "region": "north",
+  "adr": "0227",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/runic_polar_bear.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "gallop",
+    "pose": "passo pesado de diagonais (trot_pose do kit, amplitude menor); preparo = mordida rúnica: cabeça à frente e baixa, mandíbula aberta, as runas acendem (emissão sobe com o preparo)"
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.3
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.5,
+    "footX": 80,
+    "footY": 114,
+    "shadowRadius": 24,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 77.3,
+    "growth": 1.98,
+    "rule": "o sprite novo ocupa o espaço do desenho antigo: meça a largura na prévia (régua = herói de 37 unidades) e escolha pxPerUnit"
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.68,
+        0.8,
+        0.86
+      ],
+      "tip": [
+        0.97,
+        0.99,
+        1.0
+      ],
+      "scale": 16,
+      "patch": 1.5,
+      "bump": [
+        120,
+        0.35
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.36,
+        0.52,
+        0.62
+      ],
+      "tip": [
+        0.62,
+        0.76,
+        0.84
+      ],
+      "scale": 14,
+      "patch": 1.3,
+      "bump": [
+        110,
+        0.3
+      ]
+    },
+    "rune": {
+      "kind": "glow",
+      "color": [
+        0.2,
+        0.7,
+        1.0
+      ],
+      "strength": 3.0
+    },
+    "crystal": {
+      "kind": "crystal",
+      "color": [
+        0.55,
+        0.85,
+        1.0
+      ],
+      "glow": 0.5
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.03,
+        0.04,
+        0.06
+      ],
+      "rough": 0.45,
+      "spec": 0.4,
+      "bump": [
+        120,
+        0.2
+      ]
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.9,
+        0.93,
+        0.95
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.04,
+        0.07
+      ],
+      "rough": 0.05,
+      "spec": 1.0,
+      "coat": 1.0
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/runic-polar-bear.png",
+    "bytes": 175427,
+    "sha256": "6ff74d360edb7c71064a37803932e1be8394d01b602f96794eec7a0308af62cc",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}
