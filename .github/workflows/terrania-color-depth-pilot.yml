@@ -1,0 +1,22 @@
+name: Terrania - color depth pilot (read only)
+on:
+  pull_request:
+    paths:
+      - 'tools/terrania/color_depth_pilot.py'
+      - 'tools/terrania/test_color_depth_pilot.py'
+      - '.github/workflows/terrania-color-depth-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate deterministic comparison and source SHA checks
+        run: |
+          python3 -m venv /tmp/ch-pilot
+          /tmp/ch-pilot/bin/pip install Pillow==12.0.0
+          /tmp/ch-pilot/bin/python -m unittest discover -s tools/terrania -p 'test_color_depth_pilot.py' -v
