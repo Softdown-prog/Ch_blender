@@ -23,7 +23,7 @@ jobs:
       - run: python3 -m unittest discover -s tools/procedural -p 'test_*.py' -v
   real-map:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Softdown-prog/Terrania
-          ref: a68b053aab2e367229d50ff7c69c2c208648636c
+          ref: 28120c503172584a43865b7456f079f72b25e5a1
           path: game
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -106,6 +106,22 @@ jobs:
             --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
             --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
             --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/visual_audit.py /out
+      - name: Export native ground-only Blender chunks and verify transfer
+        run: |
+          set -euo pipefail
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=15s 300s python -u /src/export_ground.py > out/procedural-test/ground-native.log 2>&1 || { tail -n 30 out/procedural-test/ground-native.log; exit 1; }
+          grep '^CH_NATIVE_GROUND ' out/procedural-test/ground-native.log
+          docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --cpus=2 --memory=1536m --memory-swap=1536m --pids-limit=128 --user=61110:61110 --tmpfs=/tmp:rw,nosuid,nodev,size=128m \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --mount "type=bind,src=$PWD/tools/procedural,dst=/src,readonly" \
+            --mount "type=bind,src=$PWD/out/procedural-test,dst=/out" \
+            --entrypoint timeout "$PROBE_IMAGE" --kill-after=5s 60s python -u /src/audit_ground.py /out
       - name: Checkout exact new hero review assets
         if: matrix.region == 'pilot'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
