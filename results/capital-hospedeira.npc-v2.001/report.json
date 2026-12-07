@@ -1,0 +1,296 @@
+{
+  "contract": "CH_TERRANIA_CANDIDATE_SHEET_V2",
+  "status": "pass",
+  "assetId": "capital-hospedeira",
+  "blender": "5.3.0",
+  "samples": 64,
+  "threads": 2,
+  "frameResolution": [
+    288,
+    288
+  ],
+  "sheet": {
+    "status": "candidate",
+    "bytes": 127026,
+    "sha256": "a26fed3a0ea34aab9230282e8f8fdca4c5f675042e7c1488d85498c016e66574",
+    "size": [
+      768,
+      384
+    ],
+    "poses": 32,
+    "layoutVersion": 2,
+    "rows": 4,
+    "maxBytes": 350000,
+    "budgetStatus": "provisional",
+    "views": [
+      "front",
+      "back",
+      "side",
+      "west"
+    ]
+  },
+  "registryCandidate": {
+    "cell": 96,
+    "pxPerUnit": 1.45,
+    "footX": 48,
+    "footY": 79,
+    "shadowRadius": 13,
+    "barY": -50
+  },
+  "rows": [
+    "front",
+    "back",
+    "side",
+    "west"
+  ],
+  "walkFrames": 6,
+  "windupFrames": 2,
+  "distinctCells": {
+    "front": 8,
+    "back": 7,
+    "side": 7,
+    "west": 7
+  },
+  "frameSha256": {
+    "back_0.png": "2b8877c18980d9878c11c91526b5476c7ac42b5ac4d2df41c299a724c1238590",
+    "back_1.png": "3aa0c6bf184256e23aa21b7589635ef90121341087b4c6ab0df6c368b8dd967e",
+    "back_2.png": "a00a11e4554d4f5fbb2333494c09cac08ba3eec2f02949b38db5cde7a7b9715e",
+    "back_3.png": "ec9317b5051487a28315b163d6100da61059ea4050e3b6467582e4e604a1ed54",
+    "back_4.png": "56cf72a7ebb2b1977dee976538109fc7eb3dc487837005c03b9ff9dac28b9017",
+    "back_5.png": "279a44477f22fb91a49a04820065141bab497f3d68d3d60d5493cf03722166a0",
+    "back_6.png": "8177afb0c39ffa3fb0e200a7b702d2f0c25e3192a30ba81a04ae9ae82e4f3be6",
+    "back_7.png": "b133b014d903993e5d45cf0d13250c2ff6db0e0491e54f8eeac5a9419ba885aa",
+    "front_0.png": "bd9ed57ebd06be947e3eb9b95143a2c5370811d252fe31ba89d146611f6bc0ec",
+    "front_1.png": "736bf4376729b5547378e3dfb9aa9b28a2209baddfb8bc2faafc2a858e479328",
+    "front_2.png": "41a404a567c15f91200816a8f2596edf6893449c4c6fba0d16684b2e5dd32ed9",
+    "front_3.png": "51eb3cf1663d34f514cad8c90b389ad179239404b5773444f1fb17a517f8fc1d",
+    "front_4.png": "fd42c380c4bb23503b408fcaf739e9abfd175472fa2c540a31e48425e44623a5",
+    "front_5.png": "6d871940e52094130a8c52e7ce307af07c995a9f7e2cc09892c18003afe14391",
+    "front_6.png": "d17937912f7770b72c3d6c42f87b7270fb963315e371dd294a67591ea89cfcd2",
+    "front_7.png": "5d38bbb18e10fed2db6e2a1a8ac1a16cd619225a8de766451c66a301ab4de20b",
+    "side_0.png": "963e7e6374562dad47e91a82b4736d7e2a00ccb4b69893231b9c14007994a611",
+    "side_1.png": "80f426ea971306d875ce666dcf41b63e7129ffe8696b5a0a222487aa5b73805c",
+    "side_2.png": "a6f6f15a8e4c0e8d212913ebd24087e37a599cf3fb9e2e8f708dfccc1df8d75f",
+    "side_3.png": "7743396cc4993e4e45e875dc14cc3c02c2d7ea877a1635fc67f9006c5a8bd1ed",
+    "side_4.png": "05a94f5ba2f08ab7431c8e76e90d615f8ffd5af6b5f24a0b4e185eec77f0f41f",
+    "side_5.png": "73e6aa958e0c515356c2f859aafc1430d19be43c65510c332114411021d34414",
+    "side_6.png": "77f27ac13945a89eb7d13a9b0a83e0554cea1faa77a7457a9b2687d5540111f7",
+    "side_7.png": "32438520009226c08ec40ce4cd5c84cf25175925a08f0f893bee01ed50559af1",
+    "west_0.png": "5aaa19dd539647b02615890c785dd8619ae06ce08ea2d73c03948ebfe2543148",
+    "west_1.png": "028e3e6c65b4883399c702c00eaaac8e8c6dc4bd525f1e8ca71695548a2c2232",
+    "west_2.png": "65f2ba2a231f1735eafedb7958c89240a009c24c1d347c62f621c4f98859bd9b",
+    "west_3.png": "607fc4f8f90751d1395100ad3a6f5046ac515a9a8383755668306cde2138c8fd",
+    "west_4.png": "7032260e5f7a47834f498461dcd3da3f4ecb00aa8f40407b806ff0c21156cd24",
+    "west_5.png": "4e8f36dd804a114bb303c32360d653151385c57f55a42517ad375d327fbbc179",
+    "west_6.png": "5b327b1f48c771d0b164d2072b540552f3e506b1976f6e9ce42653e3dcb96931",
+    "west_7.png": "06f9a6b1c5625634f8edc48cd4c62a7dcb8b821bb062eda5887dddad2dc42e52"
+  },
+  "frameBounds": {
+    "back_0.png": [
+      89,
+      59,
+      199,
+      254
+    ],
+    "back_1.png": [
+      88,
+      61,
+      200,
+      257
+    ],
+    "back_2.png": [
+      88,
+      60,
+      199,
+      256
+    ],
+    "back_3.png": [
+      89,
+      59,
+      199,
+      254
+    ],
+    "back_4.png": [
+      89,
+      60,
+      200,
+      256
+    ],
+    "back_5.png": [
+      89,
+      61,
+      200,
+      257
+    ],
+    "back_6.png": [
+      89,
+      59,
+      251,
+      254
+    ],
+    "back_7.png": [
+      89,
+      59,
+      239,
+      254
+    ],
+    "front_0.png": [
+      89,
+      54,
+      199,
+      254
+    ],
+    "front_1.png": [
+      88,
+      57,
+      200,
+      257
+    ],
+    "front_2.png": [
+      89,
+      56,
+      199,
+      256
+    ],
+    "front_3.png": [
+      89,
+      54,
+      199,
+      254
+    ],
+    "front_4.png": [
+      89,
+      56,
+      199,
+      256
+    ],
+    "front_5.png": [
+      88,
+      57,
+      199,
+      257
+    ],
+    "front_6.png": [
+      37,
+      55,
+      199,
+      254
+    ],
+    "front_7.png": [
+      49,
+      55,
+      199,
+      254
+    ],
+    "side_0.png": [
+      91,
+      56,
+      197,
+      254
+    ],
+    "side_1.png": [
+      91,
+      59,
+      197,
+      257
+    ],
+    "side_2.png": [
+      91,
+      58,
+      197,
+      256
+    ],
+    "side_3.png": [
+      91,
+      56,
+      197,
+      254
+    ],
+    "side_4.png": [
+      91,
+      58,
+      197,
+      256
+    ],
+    "side_5.png": [
+      91,
+      59,
+      197,
+      257
+    ],
+    "side_6.png": [
+      91,
+      57,
+      197,
+      254
+    ],
+    "side_7.png": [
+      91,
+      57,
+      197,
+      254
+    ],
+    "west_0.png": [
+      91,
+      56,
+      197,
+      254
+    ],
+    "west_1.png": [
+      91,
+      59,
+      197,
+      257
+    ],
+    "west_2.png": [
+      91,
+      58,
+      197,
+      256
+    ],
+    "west_3.png": [
+      91,
+      56,
+      197,
+      254
+    ],
+    "west_4.png": [
+      91,
+      58,
+      197,
+      256
+    ],
+    "west_5.png": [
+      91,
+      59,
+      197,
+      257
+    ],
+    "west_6.png": [
+      91,
+      56,
+      197,
+      254
+    ],
+    "west_7.png": [
+      91,
+      45,
+      197,
+      254
+    ]
+  },
+  "seconds": 93.809,
+  "processPeakRSSMiB": 469.62,
+  "cgroupPeakBytes": 265220096,
+  "promotion": "candidate-not-approved",
+  "reviewEvidence": {
+    "geometrySha256": "64a9ab7b9e55d01137b04dc2ed185efdabc6ce5fb32bf6372fafd3040eb4e281",
+    "visualSha256": "6f3a8752d26970bdc549cdb6623acc1d95bad8098cc713501ceb0acb33b550bb"
+  },
+  "cache": {
+    "fingerprint": "115f02ceca66925cfcb933404bac00a3e69719812b4b71e888b3beaac0e6f174",
+    "reused": 0,
+    "rendered": 32
+  },
+  "layoutVersion": 2
+}
