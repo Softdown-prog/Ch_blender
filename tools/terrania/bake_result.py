@@ -109,6 +109,18 @@ def verify(root, expected_job=None, expected_asset=None):
             f"Expected exactly {count} frame hashes")
     require({f"frames/{p.name}" for p in (root / "frames").iterdir()} == frames, "Unexpected frame inventory")
     files = [record(root, f"{asset}.png", sheet["sha256"], sheet["bytes"])]
+    # Historical V2 packages have neither the report entry nor this file.
+    gif = root/"walk-preview.gif"
+    if "walkingPreview" in report or gif.exists() or gif.is_symlink():
+        walk = report.get("walkingPreview")
+        require(version==2 and isinstance(walk,dict)
+                and walk.get("path")==gif.name and walk.get("sourceSheetSha256")==sheet["sha256"]
+                and walk.get("views")==list(views) and walk.get("frames")==6
+                and walk.get("durationMs")==100 and walk.get("status")=="review-only"
+                and type(walk.get("bytes")) is int and walk["bytes"]>0
+                and isinstance(walk.get("sha256"),str) and SHA.fullmatch(walk["sha256"]),
+                "Invalid walking preview evidence")
+        files.append(record(root,gif.name,walk["sha256"],walk["bytes"]))
     files += [record(root, p, report["frameSha256"][p.split("/")[1]]) for p in sorted(frames)]
     files += [record(root, p) for p in ("request.json", "report.json", "state.json",
                                        "kit-commit.txt", "image.txt", "inputs.sha256")]

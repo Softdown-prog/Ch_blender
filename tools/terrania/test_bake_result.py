@@ -166,6 +166,26 @@ class BakeResultTests(unittest.TestCase):
                 for name,key in (("geometry-preflight.json","geometrySha256"),("visual-audit.json","visualSha256"))}
         self.json("report.json",self.report)
 
+    def test_v2_walking_preview_in_manifest_and_bound_to_sheet(self):
+        self.v2_package()
+        gif = self.root/"walk-preview.gif"
+        gif.write_bytes(b"test GIF contents")
+        record={"path":gif.name,"sha256":hashlib.sha256(gif.read_bytes()).hexdigest(),
+                "bytes":gif.stat().st_size,"sourceSheetSha256":self.report["sheet"]["sha256"],
+                "views":self.report["rows"],"frames":6,"durationMs":100,"status":"review-only"}
+        with self.assertRaisesRegex(ValueError,"walking preview"):
+            verify(self.root)
+        self.report["walkingPreview"]=record
+        self.json("report.json",self.report)
+        self.assertIn(gif.name,{f["path"] for f in verify(self.root)["files"]})
+        gif.write_bytes(b"tampered bytes")
+        with self.assertRaisesRegex(ValueError,"SHA256 mismatch"):
+            verify(self.root)
+        record["sourceSheetSha256"]="0"*64
+        self.json("report.json",self.report)
+        with self.assertRaisesRegex(ValueError,"walking preview"):
+            verify(self.root)
+
     def test_v2_manifest_and_summary(self):
         self.v2_package()
         manifest=verify(self.root)

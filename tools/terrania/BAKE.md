@@ -78,3 +78,26 @@ Os 33 moradores são UM modelo paramétrico (`npc.py` + `biped.py`, copiados do 
 - Todos, em sequência: `tools/terrania/run_npc_batch.sh <branch> [id ...]` (despacha um pedido, espera terminar e passa ao próximo, porque o grupo de concorrência guarda só um pedido em espera). Um workflow com matriz `max-parallel: 1` seria o caminho natural, mas um arquivo de workflow novo só aceita `workflow_dispatch` depois de existir na main; não foi enviado sem teste.
 - `publish=true` grava a folha verificada e as evidências (sem os 32 quadros) no branch `terrania-bake-output`, em `results/<job>/`, para quem não consegue baixar artefatos: `report.json` e `artifact-manifest.json` trazem os SHA-256. A folha do CH não tem paleta; o jogo reduz para 80 cores com `build_atlas.py palette=80` sobre ela (mesma operação, mesmo resultado).
 - O preflight exige 2 px de margem em todas as 32 poses: a primeira rodada local pegou o cajado do Gorrak e do Khemet cortado no topo (corrigido no `npc.py`). A verificação de movimento exige 4 poses de caminhada distintas em 6 quadros (o `walk` antigo repetia poses: só 3).
+
+## Prancha GIF de caminhada (V2)
+
+Novos bakes canônicos V2 incluem `walk-preview.gif` ao lado da
+spritesheet RGBA. A prancha mostra sul/frente, norte/costas, leste/direita
+e oeste/esquerda, sincronizados em um loop de seis fases. Os dois quadros
+de preparo não entram. A linha indica o pivô, e o ritmo fixo do GIF é só
+para revisão, não define a velocidade de caminhada no jogo.
+
+O GIF é derivado do PNG original, sem novo render, sem espelhar direções
+e sem modificar o PNG. O relatório e o manifesto vinculam tamanho e hash
+ao PNG de origem. O arquivo acompanha a transferência opcional para
+`terrania-bake-output`, não entra no jogo e não aprova o candidato.
+Artefatos V1 e V2 anteriores continuam verificáveis.
+
+Para gerar de uma folha V2 que já existe, sem renderizar outra vez:
+
+```sh
+python tools/terrania/walk_preview.py --sheet dune-rat.png \
+  --foot-y 77 --title "Rato das Dunas" --output walk-preview.gif
+```
+
+Use o `footY` do relatório/receita daquele candidato.

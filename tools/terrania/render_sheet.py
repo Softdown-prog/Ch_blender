@@ -131,6 +131,10 @@ def main():
     audit = analyze(sheet, recipe, args.layout_version)
     (OUT/'visual-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print('CH_VISUAL_AUDIT '+json.dumps(visual_summary(audit),separators=(',', ':')),flush=True)
+    if args.layout_version==2:
+        from walk_preview import FILENAME, write_preview
+        walking_preview = write_preview(
+            sheet, OUT/FILENAME, asset.replace('-', ' ').title(), recipe['registry']['footY'])
     peak = Path('/sys/fs/cgroup/memory.peak')
     report = {'contract':f'CH_TERRANIA_CANDIDATE_SHEET_V{args.layout_version}','status':'pass','assetId':asset,
               'blender':bpy.app.version_string,'samples':samples,'threads':2,
@@ -143,6 +147,7 @@ def main():
               'promotion':'candidate-not-approved', 'reviewEvidence':{'geometrySha256':digest(OUT/'geometry-preflight.json'), 'visualSha256':digest(OUT/'visual-audit.json')}, 'cache':{'fingerprint':args.fingerprint, 'reused':checkpoint.reused, 'rendered':checkpoint.rendered}}
     if args.layout_version==2:
         report['layoutVersion']=2
+        report['walkingPreview']=walking_preview
     (OUT / 'report.json').write_text(json.dumps(report,indent=2)+'\n')
     summary = {k: v for k, v in report.items() if k not in ('frameSha256', 'frameBounds')}
     print('CH_CANDIDATE_SHEET '+json.dumps(summary,sort_keys=True,separators=(',', ':')),flush=True)

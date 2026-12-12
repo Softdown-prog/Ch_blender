@@ -95,7 +95,7 @@ jobs:
           for extra in biped npc; do
             if [[ -f "canonical-terrania/scripts/sprites3d/$extra.py" ]]; then cp "canonical-terrania/scripts/sprites3d/$extra.py" preview-src/; fi
           done
-          cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache,visual_audit,geometry_contract,geometry_preflight}.py preview-src/
+          cp tools/terrania/{runtime_contract,bake_request,render_sheet,frame_cache,visual_audit,geometry_contract,geometry_preflight,walk_preview}.py preview-src/
           cp "$HANDOFF/$MODEL" preview-src/
           cp "$HANDOFF/$RECIPE" preview-src/recipes/
           chmod 0777 out/candidate
@@ -245,6 +245,9 @@ jobs:
             for f in "$ASSET.png" report.json artifact-manifest.json geometry-preflight.json visual-audit.json request.json kit-commit.txt image.txt inputs.sha256; do
               cp "../out/candidate/$f" "$dest/$f"
             done
+            if [[ -f ../out/candidate/walk-preview.gif ]]; then
+              cp ../out/candidate/walk-preview.gif "$dest/"
+            fi
             git add -A "$dest"
             git commit -q -m "terrania bake output: $JOB_ID" || true
             if git -c "http.extraheader=$auth" push -q origin terrania-bake-output; then echo "published $dest"; exit 0; fi
