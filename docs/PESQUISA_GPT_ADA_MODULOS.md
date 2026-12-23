@@ -5,6 +5,10 @@
 Revisão congelada: [`0c80d63059896463f3c5f62969023969cc5a8bc6`](https://github.com/Softdown-prog/Ch_blender/tree/0c80d63059896463f3c5f62969023969cc5a8bc6). **314 arquivos** de implementação inventariados; **31** caminhos com histórico e cabeçalho antigo (primeira revisão retornada). [Inventário CSV por arquivo](PESQUISA_GPT_ADA_INVENTARIO.csv). [Relatório integrado dos três projetos](https://github.com/Softdown-prog/A7-forge-2D-/blob/main/docs/pesquisa-softdown/19-auditoria-modular-gpt-ada.md).
 
 
+## Complemento cronológico — 23/12/2026
+
+[Investigação de datas de desenvolvimento do GPT-Ada e Character Studio (capítulo 21, revisão fixa)](https://github.com/Softdown-prog/A7-forge-2D-/blob/b1d23c4f41563e5726cdee78cda0ad4a48f2b985/docs/pesquisa-softdown/21-cronologia-desenvolvimento-gpt-ada.md). O manifesto CH Character Studio e sua CLI foram confirmados em 29/09/2026; o [PR #12 do City Horizon](https://github.com/Softdown-prog/City-horizon-/pull/12) registra integração no mesmo dia em BRT. O nome externo consta do artigo da OpenAI de 21/12, que descreve ferramenta customizada para expressão de Skye no projeto CRITTERZ, não módulo nativo demonstrado do modelo. O começo de seu desenvolvimento e primeiro uso do nome não foram encontrados. Há também antecedentes independentes: o nome na Autodesk (edição 2025) e demonstrações Astra/Blender em 04/09/2026. A existência de uma versão do Ada em avaliação a partir de 22/11 não data o editor customizado. Ver a matriz de 13 capacidades no capítulo 21 e as fontes oficiais. A precedência ao anúncio não prova uso de código ou treino.
+
 ## Método reproduzível e limite da auditoria
 
 - Data de registro: **23/12/2026**, referência de divulgação pública E1/E2: **21/12/2026**. Cada data Git preserva autoria e integração do commit em UTC; a diferença de dias é calculada pela data do committer convertida para Brasília (UTC−3), não pela hora de publicação externa.
