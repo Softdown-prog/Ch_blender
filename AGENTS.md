@@ -1,5 +1,7 @@
 # CH Blender — entrada para agentes
 
+**Autoria e uso externo:** consulte a [política de atribuição, autorização e participação comercial](docs/ATTRIBUTION_AND_COMMERCIAL_USE.md). Preserve créditos e licenças de terceiros; não conceda autorização comercial em nome do proprietário nem modifique os termos de licenciamento existentes.
+
 Comece aqui, independentemente do modelo de IA. Não leia todos os jobs ou todos os documentos para uma tarefa pequena.
 
 1. Execute `python tools/ch_blender/ch_blender_cli.py capabilities` (sem Blender); se só tiver acesso GitHub, leia `tools/ch_blender/agent_profiles.json`.

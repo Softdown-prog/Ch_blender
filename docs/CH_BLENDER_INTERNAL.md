@@ -19,6 +19,8 @@ The existing GitHub Actions production pipeline remains pinned to the official B
 
 ## License / distribution rule
 
+[Softdown attribution and commercial authorization policy](ATTRIBUTION_AND_COMMERCIAL_USE.md) applies only to rights independently controlled by Softdown and does not restrict use or redistribution rights granted by the Blender GPL or other existing licenses.
+
 The internal fork is based on GPL-licensed Blender source and is intended only for private/internal use by the City Horizon project.
 
 Do not redistribute an internal CH Blender binary outside the project without first reviewing and satisfying the applicable GPL source-distribution obligations and bundled third-party licenses.

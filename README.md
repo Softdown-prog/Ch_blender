@@ -1,5 +1,7 @@
 # CH Blender
 
+> **Autoria e utilização:** criação e desenvolvimento original por Softdown. O uso de material protegido que dependa de autorização da Softdown exige crédito ao criador; a exploração comercial que dependa dessa autorização requer acordo prévio por escrito, com participação nos lucros ou remuneração expressamente acordada. Consulte a [política de atribuição e uso comercial](docs/ATTRIBUTION_AND_COMMERCIAL_USE.md). As licenças existentes, os direitos de terceiros e as exceções legais permanecem respeitados.
+
 Ferramenta de produção de assets pré-renderizados para jogos, com contratos versionados e execução automatizada.
 
 Para agentes e operadores, comece em [AGENTS.md](AGENTS.md). Descoberta rápida (Python, sem Blender):
