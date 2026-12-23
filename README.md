@@ -17,3 +17,8 @@ O catálogo distingue pipelines reais e experimentais. O comando não executa jo
 Interface MCP local opcional: [configuração e ferramentas](tools/ch_blender/mcp/README.md).
 
 Terrania — requisito de quatro direções reais: [migração de sprites V2](docs/TERRANIA_SPRITES_V2.md). O pipeline ainda gera V1; nenhuma conversão definitiva nova no formato espelhado.
+
+## Pesquisa comparativa documentada
+
+- [Auditoria modular de CH Blender e GPT-Ada](docs/PESQUISA_GPT_ADA_MODULOS.md) — código e histórico fixados por revisão, capacidades públicas e limites da comparação.
+- [Inventário rastreável por arquivo](docs/PESQUISA_GPT_ADA_INVENTARIO.csv).
