@@ -22,3 +22,7 @@ Terrania — requisito de quatro direções reais: [migração de sprites V2](do
 
 - [Auditoria modular de CH Blender e GPT-Ada](docs/PESQUISA_GPT_ADA_MODULOS.md) — código e histórico fixados por revisão, capacidades públicas e limites da comparação.
 - [Inventário rastreável por arquivo](docs/PESQUISA_GPT_ADA_INVENTARIO.csv).
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
